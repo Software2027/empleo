@@ -1,0 +1,365 @@
+
+body {
+    font-family: "Ubuntu", sans-serif;
+    min-height: 100vh;
+    background-image: url("../../IMG/3183230.jpg");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-color: #f0f2f5;
+    padding: 10px;
+}
+
+.descargar-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+    padding: 20px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Contenedor principal */
+.success-container {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(51, 140, 51, 0.1);
+    padding: 40px;
+    max-width: 700px;
+    width: 100%;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(51, 140, 51, 0.1);
+}
+
+/* Línea decorativa superior */
+.success-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, #338c33, #4db44d, #338c33);
+}
+
+/* Icono de éxito */
+.success-icon {
+    position: relative;
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 30px;
+    color: #338c33;
+    font-size: 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: bounceIn 1s ease-out;
+}
+
+.success-pulse {
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background-color: rgba(51, 140, 51, 0.1);
+    animation: pulse 2s infinite;
+    z-index: -1;
+}
+
+.success-icon.animated i {
+    animation: checkmark 0.5s ease-out;
+}
+
+/* Títulos */
+.success-title {
+    margin-bottom: 25px;
+}
+
+.success-title-main {
+    display: block;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #338c33;
+    margin-bottom: 10px;
+    line-height: 1.2;
+}
+
+.success-title-sub {
+    display: block;
+    font-size: 1.1rem;
+    color: #666;
+    font-weight: 400;
+}
+
+/* Mensaje */
+.success-message {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #555;
+    margin-bottom: 30px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.success-message strong {
+    color: #338c33;
+    font-weight: 600;
+}
+
+/* Tarjeta de detalles */
+.cv-details-card {
+    background: #f8fafc;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 25px 0;
+    border: 2px solid #e2e8f0;
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.cv-details-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+.cv-details-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 15px;
+    gap: 10px;
+}
+
+.cv-details-header i {
+    font-size: 1.8rem;
+    color: #e63946;
+}
+
+.cv-details-header h3 {
+    margin: 0;
+    color: #2d3748;
+    font-size: 1.3rem;
+}
+
+.cv-details-body {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+}
+
+.detail-label {
+    font-weight: 600;
+    color: #4a5568;
+    text-align: left;
+}
+
+.detail-value {
+    color: #2d3748;
+    font-weight: 500;
+    text-align: right;
+}
+
+/* Botones de acción - SOLO DOS */
+.action-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    margin: 35px 0;
+}
+
+.btn-download, .btn-home {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 35px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 10px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+    gap: 12px;
+    min-width: 220px;
+}
+
+.btn-download {
+    background: linear-gradient(135deg, #338c33, #4db44d);
+    color: white;
+    box-shadow: 0 5px 15px rgba(51, 140, 51, 0.3);
+}
+
+.btn-download:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(51, 140, 51, 0.4);
+    background: linear-gradient(135deg, #2a7a2a, #43a043);
+}
+
+.btn-home {
+    background: white;
+    color: #338c33;
+    border: 2px solid #338c33;
+}
+
+.btn-home:hover {
+    background: #f0f9f0;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(51, 140, 51, 0.15);
+}
+
+/* Información adicional */
+.additional-info {
+    margin-top: 30px;
+    padding-top: 25px;
+    border-top: 1px dashed #e2e8f0;
+}
+
+.info-tip {
+    background: #e8f5e9;
+    border-left: 4px solid #338c33;
+    padding: 15px 20px;
+    border-radius: 8px;
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.info-tip i {
+    color: #338c33;
+    font-size: 1.3rem;
+    margin-top: 3px;
+}
+
+.info-tip p {
+    margin: 0;
+    color: #2d3748;
+    line-height: 1.5;
+    font-size: 0.95rem;
+}
+
+/* Animaciones */
+@keyframes bounceIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.3);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.05);
+    }
+    70% {
+        transform: scale(0.9);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(0.8);
+        opacity: 0.7;
+    }
+    50% {
+        transform: scale(1);
+        opacity: 0.3;
+    }
+    100% {
+        transform: scale(0.8);
+        opacity: 0.7;
+    }
+}
+
+@keyframes checkmark {
+    0% {
+        transform: scale(0);
+    }
+    50% {
+        transform: scale(1.2);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .success-container {
+        padding: 30px 20px;
+        margin: 15px;
+    }
+    
+    .success-title-main {
+        font-size: 1.8rem;
+    }
+    
+    .action-buttons {
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+    }
+    
+    .btn-download, .btn-home {
+        width: 100%;
+        max-width: 300px;
+        padding: 14px 25px;
+    }
+    
+    .cv-details-body {
+        flex-direction: column;
+        gap: 8px;
+    }
+    
+    .detail-row {
+        flex-direction: column;
+        gap: 5px;
+        text-align: center;
+    }
+    
+    .detail-label, .detail-value {
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .success-title-main {
+        font-size: 1.6rem;
+    }
+    
+    .success-title-sub {
+        font-size: 1rem;
+    }
+    
+    .success-message {
+        font-size: 1rem;
+    }
+    
+    .btn-download, .btn-home {
+        padding: 14px 20px;
+        font-size: 1rem;
+    }
+    
+    .info-tip {
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+    }
+    
+    .info-tip i {
+        margin: 0;
+    }
+}

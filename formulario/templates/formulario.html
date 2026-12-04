@@ -1,0 +1,744 @@
+{% extends "base/base_estilo2.html" %}
+{% load static %}
+{% block title %}Empleo Malagueño{% endblock %}
+
+{% block estilo1_css_extra %}
+<link rel="stylesheet" href="{% static 'css/pages/formulario.css' %}">
+{% endblock %}
+
+{% block contenido_principal %}
+<main class="formulario-container">
+
+    <!-- ===== BARRA DE PROGRESO CON ICONOS ===== -->
+    <div class="progreso-container">
+        <div class="progreso-titulo">Completá tu perfil paso a paso</div>
+
+        <!-- Línea de fondo y fill -->
+        <div class="progreso-linea-wrap">
+            <div class="progreso-linea-fondo">
+                <div class="progreso-linea-fill" id="progreso-fill" style="width: 0%"></div>
+            </div>
+
+            <!-- Pasos con iconos -->
+            <div class="progreso-pasos">
+
+                <div class="paso-item activo" data-paso="1" id="paso-nav-1">
+                    <div class="paso-icono-wrap">
+                        <i class="fas fa-search-location"></i>
+                    </div>
+                    <div class="paso-info">
+                        <span class="paso-numero-label">Paso 1</span>
+                        <span class="paso-nombre">Datos de Preferencia</span>
+                    </div>
+                </div>
+
+                <div class="paso-item" data-paso="2" id="paso-nav-2">
+                    <div class="paso-icono-wrap">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="paso-info">
+                        <span class="paso-numero-label">Paso 2</span>
+                        <span class="paso-nombre">Datos Personales</span>
+                    </div>
+                </div>
+
+                <div class="paso-item" data-paso="3" id="paso-nav-3">
+                    <div class="paso-icono-wrap">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="paso-info">
+                        <span class="paso-numero-label">Paso 3</span>
+                        <span class="paso-nombre">Datos de Formación</span>
+                    </div>
+                </div>
+
+                <div class="paso-item" data-paso="4" id="paso-nav-4">
+                    <div class="paso-icono-wrap">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <div class="paso-info">
+                        <span class="paso-numero-label">Paso 4</span>
+                        <span class="paso-nombre">Datos de Experiencia</span>
+                    </div>
+                </div>
+
+                <div class="paso-item" data-paso="5" id="paso-nav-5">
+                    <div class="paso-icono-wrap">
+                        <i class="fas fa-file-upload"></i>
+                    </div>
+                    <div class="paso-info">
+                        <span class="paso-numero-label">Paso 5</span>
+                        <span class="paso-nombre">Cargar Archivo</span>
+                    </div>
+                </div>
+
+            </div><!-- /progreso-pasos -->
+        </div><!-- /progreso-linea-wrap -->
+    </div><!-- /progreso-container -->
+
+
+    <form id="formularioPrincipal" method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <!-- ==================== PASO 1: PREFERENCIA ==================== -->
+        <section id="step-1" class="step step-1 active">
+
+            <div class="step-header">
+                <div class="step-icono-grande"><i class="fas fa-search-location"></i></div>
+                <div class="step-header-texto">
+                    <span class="step-numero-badge">Paso 1 de 5</span>
+                    <h2>¿Qué estás buscando?</h2>
+                </div>
+            </div>
+
+            <div class="paso-descripcion-box">
+                <i class="fas fa-info-circle"></i>
+                <span>Contanos qué tipo de empleo te interesa y tu situación actual. Esta información nos permite mostrarte las ofertas más relevantes para vos.</span>
+            </div>
+
+            <div class="aviso-requeridos">
+                <i class="fas fa-exclamation-triangle"></i>
+                <span>Todos los campos de este paso son <strong>obligatorios</strong> <span class="asterisco-rojo">*</span> para poder avanzar.</span>
+            </div>
+
+            <div class="form-group-row">
+                <div class="form-group">
+                    <div class="label-wrap">
+                        <i class="label-icono fas fa-tag"></i>
+                        {{ preferencia_form.preferencia.label_tag }}
+                        <span class="badge-req">Requerido</span>
+                        <div class="tooltip-wrap">
+                            <span class="tooltip-btn">?</span>
+                            <div class="tooltip-contenido">Elegí el área que mejor describe el tipo de trabajo que buscás. Podés cambiarlo más tarde desde tu perfil.</div>
+                        </div>
+                    </div>
+                    {{ preferencia_form.preferencia }}
+                    <small class="campo-ayuda"><i class="fas fa-lightbulb"></i> Elegí el área que más se ajuste a tu perfil profesional</small>
+                </div>
+
+                <div class="form-group">
+                    <div class="label-wrap">
+                        <i class="label-icono fas fa-user-clock"></i>
+                        <label for="situacion_laboral">Situación Laboral</label>
+                        <span class="badge-req">Requerido</span>
+                        <div class="tooltip-wrap">
+                            <span class="tooltip-btn">?</span>
+                            <div class="tooltip-contenido">Indicanos si estás trabajando actualmente o si estás disponible de inmediato. Esto es importante para los empleadores.</div>
+                        </div>
+                    </div>
+                    {{ preferencia_form.situacion_laboral }}
+                    <small class="campo-ayuda"><i class="fas fa-info-circle"></i> Tu situación laboral actual es importante para filtrar las ofertas</small>
+                </div>
+            </div>
+
+            <div class="btn-group">
+                <button type="button" id="next-1" class="btn btn-primario" disabled>
+                    Siguiente <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </section>
+
+
+        <!-- ==================== PASO 2: DATOS PERSONALES ==================== -->
+        <section id="step-2" class="step step-2">
+
+            <div class="step-header">
+                <div class="step-icono-grande"><i class="fas fa-user"></i></div>
+                <div class="step-header-texto">
+                    <span class="step-numero-badge">Paso 2 de 5</span>
+                    <h2>Contanos sobre vos</h2>
+                </div>
+            </div>
+
+            <div class="paso-descripcion-box azul">
+                <i class="fas fa-info-circle"></i>
+                <span>Completá tus datos personales con información real y actualizada. Estos datos serán visibles para los empleadores que revisen tu CV.</span>
+            </div>
+
+            <div class="aviso-requeridos">
+                <i class="fas fa-exclamation-triangle"></i>
+                <span>Los campos marcados con <span class="asterisco-rojo">*</span> son <strong>obligatorios</strong>. Los opcionales mejoran tu perfil.</span>
+            </div>
+
+            <!-- Nombre y Apellido -->
+            <div class="seccion-grupo">
+                <div class="seccion-grupo-titulo"><i class="fas fa-id-card"></i> Identificación</div>
+
+                <div class="form-group-row">
+                    <div class="form-group">
+                        <div class="label-wrap">
+                            <i class="label-icono fas fa-user"></i>
+                            {{ personales_form.nombre.label_tag }}
+                            <span class="badge-req">Requerido</span>
+                        </div>
+                        {{ personales_form.nombre }}
+                        <small class="campo-ayuda"><i class="fas fa-info-circle"></i> Ingresá tu nombre tal como figura en tu DNI</small>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="label-wrap">
+                            <i class="label-icono fas fa-user"></i>
+                            {{ personales_form.apellido.label_tag }}
+                            <span class="badge-req">Requerido</span>
+                        </div>
+                        {{ personales_form.apellido }}
+                        <small class="campo-ayuda"><i class="fas fa-info-circle"></i> Ingresá tu apellido tal como figura en tu DNI</small>
+                    </div>
+                </div>
+
+                <div class="form-group-row">
+                    <div class="form-group">
+                        <div class="label-wrap">
+                            <i class="label-icono fas fa-id-badge"></i>
+                            {{ personales_form.cuit_dni.label_tag }}
+                            <span class="badge-req">Requerido</span>
+                            <div class="tooltip-wrap">
+                                <span class="tooltip-btn">?</span>
+                                <div class="tooltip-contenido">Ingresá solo números, sin puntos ni guiones. Ejemplo: 20123456789</div>
+                            </div>
+                        </div>
+                        {{ personales_form.cuit_dni }}
+                        <small class="campo-ayuda"><i class="fas fa-shield-alt"></i> Solo números, sin guiones. Ej: 20123456789</small>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="label-wrap">
+                            <i class="label-icono fas fa-birthday-cake"></i>
+                            {{ personales_form.nacimiento.label_tag }}
+                            <span class="badge-req">Requerido</span>
+                        </div>
+                        {{ personales_form.nacimiento }}
+                        <small class="campo-ayuda"><i class="fas fa-calendar"></i> Formato: DD/MM/AAAA</small>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="label-wrap">
+                            <i class="label-icono fas fa-venus-mars"></i>
+                            {{ personales_form.genero.label_tag }}
+                            <span class="badge-req">Requerido</span>
+                        </div>
+                        {{ personales_form.genero }}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Foto -->
+            <div class="seccion-grupo">
+                <div class="seccion-grupo-titulo"><i class="fas fa-camera"></i> Foto de perfil</div>
+                <div class="form-group">
+                    <div class="label-wrap">
+                        <i class="label-icono fas fa-portrait"></i>
+                        {{ personales_form.imagen.label_tag }}
+                        <span class="badge-req">Requerido</span>
+                        <div class="tooltip-wrap">
+                            <span class="tooltip-btn">?</span>
+                            <div class="tooltip-contenido">Una foto profesional aumenta tus chances de ser contactado. Recomendamos fondo liso y buena iluminación.</div>
+                        </div>
+                    </div>
+                    {{ personales_form.imagen }}
+                    <small class="campo-ayuda"><i class="fas fa-lightbulb"></i> Foto profesional, fondo claro, formato JPG o PNG. Máx. 2MB.</small>
+                </div>
+            </div>
+
+            <!-- Contacto -->
+            <div class="seccion-grupo">
+                <div class="seccion-grupo-titulo"><i class="fas fa-address-book"></i> Contacto y domicilio</div>
+
+                <div class="form-group-row">
+                    <div class="form-group">
+                        <div class="label-wrap">
+                            <i class="label-icono fas fa-envelope"></i>
+                            {{ personales_form.correo.label_tag }}
+                            <span class="badge-req">Requerido</span>
+                            <div class="tooltip-wrap">
+                                <span class="tooltip-btn">?</span>
+                                <div class="tooltip-contenido">Los empleadores usarán este mail para contactarte. Asegurate de revisar tu bandeja de entrada.</div>
+                            </div>
+                        </div>
+                        {{ personales_form.correo }}
+                        <small class="campo-ayuda"><i class="fas fa-envelope"></i> Los empleadores te contactarán por este correo</small>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="label-wrap">
+                            <i class="label-icono fas fa-phone"></i>
+                            {{ personales_form.telefono.label_tag }}
+                            <span class="badge-req">Requerido</span>
+                        </div>
+                        {{ personales_form.telefono }}
+                        <small class="campo-ayuda"><i class="fas fa-mobile-alt"></i> Ej: 351 123 4567 (sin el 0 ni el 15)</small>
+                    </div>
+                </div>
+
+                <div class="form-group-row">
+                    <div class="form-group">
+                        <div class="label-wrap">
+                            <i class="label-icono fas fa-city"></i>
+                            {{ personales_form.barrio_ciudad.label_tag }}
+                            <span class="badge-req">Requerido</span>
+                        </div>
+                        {{ personales_form.barrio_ciudad }}
+                        <small class="campo-ayuda"><i class="fas fa-map-marker-alt"></i> Ej: Villa El Libertador, Córdoba</small>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="label-wrap">
+                            <i class="label-icono fas fa-road"></i>
+                            {{ personales_form.calle.label_tag }}
+                            <span class="badge-req">Requerido</span>
+                        </div>
+                        {{ personales_form.calle }}
+                    </div>
+
+                    <div class="form-group">
+                        <div class="label-wrap">
+                            <i class="label-icono fas fa-hashtag"></i>
+                            {{ personales_form.numero.label_tag }}
+                            <span class="badge-req">Requerido</span>
+                        </div>
+                        {{ personales_form.numero }}
+                        <small class="campo-ayuda"><i class="fas fa-info-circle"></i> Número de puerta</small>
+                    </div>
+                </div>
+
+                <div class="form-group-row">
+                    <div class="form-group">
+                        <div class="label-wrap">
+                            <i class="label-icono fas fa-language"></i>
+                            {{ personales_form.idioma.label_tag }}
+                            <span class="badge-req">Requerido</span>
+                        </div>
+                        {{ personales_form.idioma }}
+                        <small class="campo-ayuda"><i class="fas fa-globe"></i> Idioma principal que hablás</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Aptitudes -->
+            <div class="seccion-grupo">
+                <div class="seccion-grupo-titulo"><i class="fas fa-star"></i> Aptitudes</div>
+                <div class="form-group">
+                    <div class="label-wrap">
+                        <i class="label-icono fas fa-check-double"></i>
+                        <label>{{ personales_form.aptitudes.label }}</label>
+                        <span class="badge-opc">Opcional</span>
+                    </div>
+                    <p class="aptitudes-descripcion">Seleccioná todas las aptitudes que tengas — podés elegir varias. Esto enriquece tu perfil.</p>
+                    <div class="aptitudes-group">
+                        {% for checkbox in personales_form.aptitudes %}
+                        <div class="form-check">
+                            {{ checkbox.tag }}
+                            <label class="custom-checkbox form-check-label" for="{{ checkbox.id_for_label }}">
+                                {{ checkbox.choice_label }}
+                            </label>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+
+            <div class="btn-group">
+                <button type="button" id="back-2" class="btn btn-secundario">
+                    <i class="fas fa-arrow-left"></i> Volver
+                </button>
+                <button type="button" id="next-2" class="btn btn-primario" disabled>
+                    Siguiente <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </section>
+
+
+        <!-- ==================== PASO 3: FORMACIÓN ==================== -->
+        <section id="step-3" class="step step-3">
+
+            <div class="step-header">
+                <div class="step-icono-grande"><i class="fas fa-graduation-cap"></i></div>
+                <div class="step-header-texto">
+                    <span class="step-numero-badge">Paso 3 de 5</span>
+                    <h2>Tu formación académica</h2>
+                </div>
+            </div>
+
+            <div class="paso-descripcion-box violeta">
+                <i class="fas fa-info-circle"></i>
+                <span>Completá tu trayectoria educativa. Podés agregar más de una formación. Si todavía estás cursando, usá el botón <strong>"Actual"</strong> en el campo de finalización.</span>
+            </div>
+
+            <div class="aviso-requeridos">
+                <i class="fas fa-exclamation-triangle"></i>
+                <span>Completá al menos <strong>una formación</strong> para poder continuar. Los campos con <span class="asterisco-rojo">*</span> son obligatorios.</span>
+            </div>
+
+            <div id="formacion-container">
+                <div class="formacion-item" data-formacion-id="1">
+                    <div class="item-header">
+                        <h3 class="formacion-titulo">
+                            <i class="fas fa-graduation-cap"></i> Primera formación
+                        </h3>
+                    </div>
+
+                    <input type="hidden" name="campoActual" value="false" id="campoActual-1">
+
+                    <div class="form-group-row">
+                        <div class="form-group">
+                            <div class="label-wrap">
+                                <i class="label-icono fas fa-university"></i>
+                                {{ formacion_form.institucion.label_tag }}
+                                <span class="badge-req">Requerido</span>
+                            </div>
+                            {{ formacion_form.institucion }}
+                            <small class="campo-ayuda"><i class="fas fa-info-circle"></i> Ej: Universidad Nacional de Córdoba, IPEM 45</small>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="label-wrap">
+                                <i class="label-icono fas fa-book"></i>
+                                {{ formacion_form.especialidad.label_tag }}
+                                <span class="badge-req">Requerido</span>
+                            </div>
+                            {{ formacion_form.especialidad }}
+                            <small class="campo-ayuda"><i class="fas fa-info-circle"></i> Ej: Ingeniería en Sistemas, Contador Público</small>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="label-wrap">
+                                <i class="label-icono fas fa-award"></i>
+                                {{ formacion_form.grado.label_tag }}
+                                <span class="badge-req">Requerido</span>
+                            </div>
+                            {{ formacion_form.grado }}
+                        </div>
+                    </div>
+
+                    <div class="form-group-row">
+                        <div class="form-group">
+                            <div class="label-wrap">
+                                <i class="label-icono fas fa-calendar-plus"></i>
+                                {{ formacion_form.inicio.label_tag }}
+                                <span class="badge-req">Requerido</span>
+                            </div>
+                            {{ formacion_form.inicio }}
+                            <small class="campo-ayuda"><i class="fas fa-calendar"></i> Mes y año de inicio</small>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="label-wrap">
+                                <i class="label-icono fas fa-calendar-check"></i>
+                                {{ formacion_form.fin.label_tag }}
+                                <span class="badge-cond">Fecha o "Actual"</span>
+                                <div class="tooltip-wrap">
+                                    <span class="tooltip-btn">?</span>
+                                    <div class="tooltip-contenido">Ingresá la fecha de finalización O hacé clic en "Actual" si todavía estás cursando. Uno de los dos es obligatorio.</div>
+                                </div>
+                            </div>
+                            <div class="input-con-boton">
+                                {{ formacion_form.fin }}
+                                <button type="button" class="btn-actual" data-formacion="1">
+                                    <i class="far fa-calendar-check"></i> Actual
+                                </button>
+                            </div>
+                            <small class="campo-ayuda"><i class="fas fa-info-circle"></i> Ingresá la fecha de finalización o marcá "Actual" si seguís cursando</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="btn-group">
+                <button type="button" id="back-3" class="btn btn-secundario">
+                    <i class="fas fa-arrow-left"></i> Volver
+                </button>
+                <button type="button" id="agregar-formacion" class="btn btn-agregar" disabled>
+                    <i class="fas fa-plus-circle"></i> Agregar otra formación
+                </button>
+                <button type="button" id="next-3" class="btn btn-primario" disabled>
+                    Siguiente <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </section>
+
+
+        <!-- ==================== PASO 4: EXPERIENCIA ==================== -->
+        <section id="step-4" class="step step-4">
+
+            <div class="step-header">
+                <div class="step-icono-grande"><i class="fas fa-briefcase"></i></div>
+                <div class="step-header-texto">
+                    <span class="step-numero-badge">Paso 4 de 5</span>
+                    <h2>Experiencia laboral</h2>
+                </div>
+            </div>
+
+            <div class="paso-descripcion-box amarillo">
+                <i class="fas fa-info-circle"></i>
+                <span>Contanos sobre tus trabajos anteriores o actuales. Si es tu empleo presente, usá el botón <strong>"Actual"</strong> en la fecha de finalización. Podés agregar más de una experiencia.</span>
+            </div>
+
+            <div class="aviso-requeridos">
+                <i class="fas fa-exclamation-triangle"></i>
+                <span>Completá al menos <strong>una experiencia</strong> para poder continuar. Los campos con <span class="asterisco-rojo">*</span> son obligatorios.</span>
+            </div>
+
+            <div id="experiencia-container">
+                <div class="experiencia-item" data-experiencia-id="1">
+                    <div class="item-header">
+                        <h3 class="formacion-titulo">
+                            <i class="fas fa-briefcase"></i> Primera experiencia
+                        </h3>
+                    </div>
+
+                    <input type="hidden" name="campoActual3" value="false" id="campoActual3-1">
+
+                    <div class="form-group-row">
+                        <div class="form-group">
+                            <div class="label-wrap">
+                                <i class="label-icono fas fa-th-large"></i>
+                                {{ experiencia_form.area_experiencia.label_tag }}
+                                <span class="badge-req">Requerido</span>
+                            </div>
+                            {{ experiencia_form.area_experiencia }}
+                            <small class="campo-ayuda"><i class="fas fa-info-circle"></i> Rubro o sector en el que trabajaste</small>
+                        </div>
+                    </div>
+
+                    <div class="form-group-row">
+                        <div class="form-group">
+                            <div class="label-wrap">
+                                <i class="label-icono fas fa-building"></i>
+                                {{ experiencia_form.empresa.label_tag }}
+                                <span class="badge-req">Requerido</span>
+                            </div>
+                            {{ experiencia_form.empresa }}
+                            <small class="campo-ayuda"><i class="fas fa-info-circle"></i> Nombre de la empresa u organización</small>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="label-wrap">
+                                <i class="label-icono fas fa-align-left"></i>
+                                {{ experiencia_form.descripcion.label_tag }}
+                                <span class="badge-req">Requerido</span>
+                            </div>
+                            {{ experiencia_form.descripcion }}
+                            <small class="campo-ayuda"><i class="fas fa-info-circle"></i> Cargo o puesto que ocupaste</small>
+                        </div>
+                    </div>
+
+                    <div class="form-group-row">
+                        <div class="form-group">
+                            <div class="label-wrap">
+                                <i class="label-icono fas fa-tasks"></i>
+                                {{ experiencia_form.tareas.label_tag }}
+                                <span class="badge-req">Requerido</span>
+                                <div class="tooltip-wrap">
+                                    <span class="tooltip-btn">?</span>
+                                    <div class="tooltip-contenido">Describí brevemente qué hacías en ese trabajo. Esto le da más contexto a los empleadores.</div>
+                                </div>
+                            </div>
+                            {{ experiencia_form.tareas }}
+                            <small class="campo-ayuda"><i class="fas fa-lightbulb"></i> Describí brevemente tus principales responsabilidades y logros</small>
+                        </div>
+                    </div>
+
+                    <div class="form-group-row">
+                        <div class="form-group">
+                            <div class="label-wrap">
+                                <i class="label-icono fas fa-calendar-plus"></i>
+                                {{ experiencia_form.desde.label_tag }}
+                                <span class="badge-req">Requerido</span>
+                            </div>
+                            {{ experiencia_form.desde }}
+                            <small class="campo-ayuda"><i class="fas fa-calendar"></i> Mes y año de ingreso</small>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="label-wrap">
+                                <i class="label-icono fas fa-calendar-check"></i>
+                                {{ experiencia_form.hasta.label_tag }}
+                                <span class="badge-cond">Fecha o "Actual"</span>
+                                <div class="tooltip-wrap">
+                                    <span class="tooltip-btn">?</span>
+                                    <div class="tooltip-contenido">Ingresá la fecha de finalización O hacé clic en "Actual" si este es tu trabajo presente. Uno de los dos es obligatorio.</div>
+                                </div>
+                            </div>
+                            <div class="input-con-boton">
+                                {{ experiencia_form.hasta }}
+                                <button type="button" class="btn-actual" data-experiencia="1">
+                                    <i class="far fa-calendar-check"></i> Actual
+                                </button>
+                            </div>
+                            <small class="campo-ayuda"><i class="fas fa-info-circle"></i> Ingresá la fecha de finalización o marcá "Actual" si es tu trabajo presente</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="btn-group">
+                <button type="button" id="back-4" class="btn btn-secundario">
+                    <i class="fas fa-arrow-left"></i> Volver
+                </button>
+                <button type="button" id="agregar-experiencia" class="btn btn-agregar" disabled>
+                    <i class="fas fa-plus-circle"></i> Agregar otra experiencia
+                </button>
+                <button type="button" id="next-4" class="btn btn-primario" disabled>
+                    Siguiente <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </section>
+
+
+        <!-- ==================== PASO 5: ARCHIVO ==================== -->
+        <section id="step-5" class="step step-5">
+
+            <div class="step-header">
+                <div class="step-icono-grande"><i class="fas fa-file-upload"></i></div>
+                <div class="step-header-texto">
+                    <span class="step-numero-badge">Paso 5 de 5 — ¡Último paso!</span>
+                    <h2>Cargar tu CV</h2>
+                </div>
+            </div>
+
+            <div class="paso-descripcion-box teal">
+                <i class="fas fa-info-circle"></i>
+                <span>Ya casi terminamos. Podés subir tu CV en formato PDF o Word. Este paso es <strong>opcional</strong>, pero te recomendamos hacerlo para que los empleadores conozcan mejor tu perfil.</span>
+            </div>
+
+            <div class="mensaje-exito">
+                <i class="fas fa-check-circle"></i>
+                <div>
+                    <strong>¡Tu información está completa!</strong>
+                    <p>Completaste todos los pasos del formulario. Solo falta subir tu CV (opcional) y finalizar el registro.</p>
+                </div>
+            </div>
+
+            <div class="form-group archivo-group">
+                <div class="label-wrap" style="margin-bottom: 10px;">
+                    <i class="label-icono fas fa-file-alt"></i>
+                    {{ archivo_form.archivos.label_tag }}
+                    <span class="badge-opc">Opcional</span>
+                    <div class="tooltip-wrap">
+                        <span class="tooltip-btn">?</span>
+                        <div class="tooltip-contenido">Subí tu CV actualizado en PDF o Word (.doc/.docx). Tamaño máximo recomendado: 5MB.</div>
+                    </div>
+                </div>
+
+                <div class="archivo-formatos-info">
+                    <span class="formato-chip formato-pdf"><i class="fas fa-file-pdf"></i> PDF</span>
+                    <span class="formato-chip formato-word"><i class="fas fa-file-word"></i> Word (.doc / .docx)</span>
+                </div>
+
+                <div class="archivo-input-wrapper">
+                    {{ archivo_form.archivos }}
+                </div>
+
+                <small id="archivo-info" class="archivo-info">
+                    <i class="fas fa-info-circle"></i> Ningún archivo seleccionado
+                </small>
+
+                <div class="archivo-recomendacion">
+                    <i class="fas fa-lightbulb" style="color:#f59e0b; flex-shrink:0; margin-top:2px;"></i>
+                    <span><strong>Tip:</strong> Un CV bien redactado con tu última experiencia y formación aumenta tus posibilidades de ser contactado por empleadores.</span>
+                </div>
+            </div>
+
+            <div class="btn-group">
+                <button type="button" id="back-5" class="btn btn-secundario">
+                    <i class="fas fa-arrow-left"></i> Volver
+                </button>
+                <button type="submit" id="finalizar" class="btn btn-principal">
+                    <i class="fas fa-check"></i> Finalizar y enviar
+                </button>
+            </div>
+        </section>
+
+    </form>
+</main>
+
+
+{% endblock %}
+
+{% block scripts_extra %}
+<script src="{% static 'js/formulario-simplificado.js' %}"></script>
+<script src="{% static 'js/previsualizar_imagen.js' %}"></script>
+<script src="{% static 'js/campo-file.js' %}"></script>
+<script src="{% static 'js/loading-handler.js' %}"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    // ===== PROGRESO CON ICONOS =====
+    const PASOS_TOTAL = 5;
+
+    function actualizarProgreso(pasoActual) {
+        const fill = document.getElementById('progreso-fill');
+        const items = document.querySelectorAll('.paso-item');
+
+        // Porcentaje: al iniciar paso 1 = 10%, al completar paso 5 = 100%
+        const pct = ((pasoActual - 1) / (PASOS_TOTAL - 1)) * 100;
+        fill.style.width = pct + '%';
+
+        items.forEach((item, idx) => {
+            const num = idx + 1;
+            item.classList.remove('activo', 'completado');
+            if (num < pasoActual) item.classList.add('completado');
+            else if (num === pasoActual) item.classList.add('activo');
+        });
+    }
+
+    // Detectar paso activo
+    function getPasoActual() {
+        const steps = document.querySelectorAll('.step');
+        for (let i = 0; i < steps.length; i++) {
+            if (steps[i].classList.contains('active')) return i + 1;
+        }
+        return 1;
+    }
+
+    // Observar cambios de clase en steps
+    const steps = document.querySelectorAll('.step');
+    const observer = new MutationObserver(() => {
+        actualizarProgreso(getPasoActual());
+    });
+    steps.forEach(step => observer.observe(step, { attributes: true }));
+
+    // Inicializar
+    actualizarProgreso(getPasoActual());
+
+    // ===== FEEDBACK VISUAL EN INPUTS =====
+    // Marcar campos como inválidos al perder foco si están vacíos y son requeridos
+    document.querySelectorAll('.form-group input[required], .form-group select[required]').forEach(input => {
+        input.addEventListener('blur', function () {
+            if (!this.value.trim()) {
+                this.classList.add('invalido');
+            } else {
+                this.classList.remove('invalido');
+            }
+        });
+        input.addEventListener('input', function () {
+            if (this.value.trim()) {
+                this.classList.remove('invalido');
+            }
+        });
+    });
+
+    // Actualizar info de archivo seleccionado
+    const inputArchivo = document.querySelector('input[type="file"]');
+    const archivoInfo = document.getElementById('archivo-info');
+    if (inputArchivo && archivoInfo) {
+        inputArchivo.addEventListener('change', function () {
+            if (this.files && this.files[0]) {
+                const nombre = this.files[0].name;
+                const size = (this.files[0].size / 1024).toFixed(0);
+                archivoInfo.innerHTML = '<i class="fas fa-check-circle" style="color:#338c33"></i> ' + nombre + ' (' + size + ' KB)';
+                archivoInfo.style.color = '#338c33';
+                archivoInfo.style.borderColor = '#a8d8a8';
+                archivoInfo.style.background = '#f0fdf4';
+            } else {
+                archivoInfo.innerHTML = '<i class="fas fa-info-circle"></i> Ningún archivo seleccionado';
+                archivoInfo.style.color = '';
+                archivoInfo.style.borderColor = '';
+                archivoInfo.style.background = '';
+            }
+        });
+    }
+});
+</script>
+{% endblock %}

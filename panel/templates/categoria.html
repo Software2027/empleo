@@ -1,0 +1,295 @@
+{% extends "base/base_estilo2.html" %}
+{% load static %}
+{% block title %}Empleo Malagueño{% endblock %}
+
+{% block contenido_principal %}
+<div class="categoria-container">
+    <div class="table-header">
+        <h1>{{ categoria_nombre }}</h1>
+        
+        <!-- Mostrar filtros activos -->
+        {% if filtros_aplicados %}
+        <div class="active-filters">
+            <strong>Filtros aplicados:</strong>
+            {% if parametros_filtros.edad %}
+            <span class="filter-tag">Edad: {{ parametros_filtros.edad }}</span>
+            {% endif %}
+            {% if parametros_filtros.genero %}
+            <span class="filter-tag">Género: {{ parametros_filtros.genero }}</span>
+            {% endif %}
+            {% if parametros_filtros.grado %}
+            <span class="filter-tag">Nivel: {{ parametros_filtros.grado }}</span>
+            {% endif %}
+            {% if parametros_filtros.experiencia %}
+            <span class="filter-tag">Experiencia: {{ parametros_filtros.experiencia }}</span>
+            {% endif %}
+            <a href="?" class="clear-all-filters" title="Quitar todos los filtros">
+                <i class="fas fa-times"></i>
+            </a>
+        </div>
+        {% endif %}
+        
+        <div class="table-actions">
+            <button class="btn-secondary" id="filterToggle">
+                <i class="fas fa-filter"></i> Filtrar
+            </button>
+        </div>
+    </div>
+
+    <!-- Panel de Filtros -->
+    <div class="filters-panel" id="filtersPanel" style="display: none;">
+        <div class="filters-header">
+            <h3>Filtrar Candidatos</h3>
+            <button class="close-filters" id="closeFilters">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="filters-content">
+            <div class="filter-row">
+                <div class="filter-group">
+                    <label for="edad">Edad</label>
+                    <select id="edad" class="filter-select">
+                        <option value="">Todas las edades</option>
+                        <option value="18-25">18 - 25 años</option>
+                        <option value="26-35">26 - 35 años</option>
+                        <option value="36-45">36 - 45 años</option>
+                        <option value="46-55">46 - 55 años</option>
+                        <option value="56+">56+ años</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="empleo">Situación Laboral</label>
+                    <select id="empleo" class="filter-select">
+                        <option value="">Todos</option>
+                        <option value="con_empleo">Con empleo</option>
+                        <option value="desocupado">Desocupado</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="genero">Género</label>
+                    <select id="genero" class="filter-select">
+                        <option value="">Todos</option>
+                        <option value="masculino">Masculino</option>
+                        <option value="femenino">Femenino</option>
+                        <option value="otro">Otro</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="filter-row">
+                <div class="filter-group">
+                    <label for="grado">Nivel Educativo</label>
+                    <select id="grado" class="filter-select">
+                        <option value="">Todos los niveles</option>
+                        <option value="secundario">Secundario</option>
+                        <option value="pregrado">Pre-grado</option>
+                        <option value="terciario">Terciario</option>
+                        <option value="grado">Grado</option>
+                        <option value="postgrado">Post-grado</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="experiencia">Experiencia</label>
+                    <select id="experiencia" class="filter-select">
+                        <option value="">Toda experiencia</option>
+                        <option value="0-1">0-1 año</option>
+                        <option value="1-3">1-3 años</option>
+                        <option value="3-5">3-5 años</option>
+                        <option value="5-10">5-10 años</option>
+                        <option value="10+">10+ años</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="filter-actions">
+                <button class="btn-apply-filters" id="applyFilters">
+                    <i class="fas fa-check"></i> Aplicar Filtros
+                </button>
+                <button class="btn-clear-filters" id="clearFilters">
+                    <i class="fas fa-times"></i> Limpiar Filtros
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="table-responsive">
+        <table class="candidates-table">
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>CV Creado</th>
+                    <th>CV Usuario</th>
+                    <th>Fecha de Creación</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for cv in cvs %}
+                <tr>
+                    <td>
+                        <div class="user-info-cell">
+                            {% if cv.datos_personales.imagen %}
+                                <img src="/media/{{ cv.datos_personales.imagen }}" alt="Usuario" class="user-avatar">
+                            {% else %}
+                                <img src="{% static 'IMG/user_icon.jpg' %}" alt="Usuario" class="user-avatar">
+                            {% endif %}
+                            <div class="user-details">
+                                <span class="user-name">{{ cv.nombre }} {{ cv.apellido }}</span>
+                                <span class="user-email">{{ cv.datos_personales.correo }}</span>
+                                {% if cv.datos_personales.edad %}
+                                <span class="user-age">{{ cv.datos_personales.edad }} años</span>
+                                {% endif %}
+                                {% if cv.datos_personales.genero %}
+                                <span class="user-gender">{{ cv.datos_personales.genero }}</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="file-cell">
+                            {% if cv.curriculo %}
+                                {% with file_extension=cv.curriculo|lower|slice:'-4:' %}
+                                    {% if file_extension == '.pdf' %}
+                                        <i class="fas fa-file-pdf file-icon pdf"></i>
+                                    {% elif file_extension == '.doc' or file_extension == 'docx' %}
+                                        <i class="fas fa-file-word file-icon word"></i>
+                                    {% else %}
+                                        <i class="fas fa-file file-icon"></i>
+                                    {% endif %}
+                                {% endwith %}
+                                <a href="/media/{{ cv.curriculo }}" target="_blank" class="preview-btn" title="Ver en nueva pestaña">
+                                    <i class="fas fa-external-link-alt"></i>
+                                </a>
+                            {% else %}
+                                <span>Sin archivo</span>
+                            {% endif %}
+                        </div>
+                    </td>
+                    <td>
+                        <div class="file-cell">
+                            {% if cv.archivos %}
+                                {% with file_extension=cv.archivos.name|lower|slice:'-4:' %}
+                                    {% if file_extension == '.pdf' %}
+                                        <i class="fas fa-file-pdf file-icon pdf"></i>
+                                    {% elif file_extension == '.doc' or file_extension == 'docx' %}
+                                        <i class="fas fa-file-word file-icon word"></i>
+                                    {% else %}
+                                        <i class="fas fa-file file-icon"></i>
+                                    {% endif %}
+                                {% endwith %}
+                                <a href="/media/{{ cv.archivos.name }}" target="_blank" class="preview-btn" title="Ver en nueva pestaña">
+                                    <i class="fas fa-external-link-alt"></i>
+                                </a>
+                            {% else %}
+                                <span>Sin archivo</span>
+                            {% endif %}
+                        </div>
+                    </td>
+                    <td>{{ cv.fecha_creacion|date:"d/m/Y" }}</td>
+                    <td>
+                        <div class="action-buttons">
+                            {% if cv.curriculo %}
+                                <a href="/media/curriculums/{{ cv.curriculo }}" download class="btn-download" title="Descargar Curriculum">
+                                    <i class="fas fa-download"></i> CV Form
+                                </a>
+                            {% else %}
+                                <button class="btn-download disabled" title="Sin archivo para descargar" disabled>
+                                    <i class="fas fa-download"></i> CV Form
+                                </button>
+                            {% endif %}
+                            {% if cv.archivos %}
+                                <a href="/media/{{ cv.archivos.name }}" download class="btn-download secondary" title="Descargar CV Usuario">
+                                    <i class="fas fa-download"></i> CV User
+                                </a>
+                            {% else %}
+                                <button class="btn-download secondary disabled" title="Sin archivo para descargar" disabled>
+                                    <i class="fas fa-download"></i> CV User
+                                </button>
+                            {% endif %}
+                        </div>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5">
+                        <div class="no-records">
+                            <i class="fas fa-folder-open"></i>
+                            <p>
+                                {% if filtros_aplicados %}
+                                No hay registros que coincidan con los filtros aplicados.
+                                {% elif categoria_nombre == 'Categoría no encontrada' %}
+                                Categoría no encontrada.
+                                {% else %}
+                                No hay registros en esta categoría.
+                                {% endif %}
+                            </p>
+                            {% if filtros_aplicados %}
+                            <a href="?" class="btn-clear-filters-inline">
+                                <i class="fas fa-times"></i> Limpiar filtros
+                            </a>
+                            {% endif %}
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- SOLUCIÓN: Mostrar el footer de paginación solo si existe paginator -->
+    {% if paginator %}
+    <div class="table-footer">
+        <div class="pagination-info">
+            Mostrando {{ page_obj.start_index|default:1 }}-{{ page_obj.end_index|default:paginator.count }} 
+            de {{ paginator.count }} registro{{ paginator.count|pluralize }}
+        </div>
+        <div class="pagination-controls">
+            {% if page_obj.has_previous %}
+                <a href="?{% if filtros_aplicados %}{{ request.GET.urlencode }}&{% endif %}page={{ page_obj.previous_page_number }}" 
+                class="pagination-btn">
+                    <i class="fas fa-chevron-left"></i>
+                </a>
+            {% else %}
+                <button class="pagination-btn disabled" disabled>
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+            {% endif %}
+
+            {% for num in page_range %}
+                {% if page_obj.number == num %}
+                    <span class="pagination-current">{{ num }}</span>
+                {% elif num == paginator.ELLIPSIS %}
+                    <span class="pagination-ellipsis">...</span>
+                {% else %}
+                    <a href="?{% if filtros_aplicados %}{{ request.GET.urlencode }}&{% endif %}page={{ num }}" 
+                    class="pagination-number">{{ num }}</a>
+                {% endif %}
+            {% endfor %}
+
+            {% if page_obj.has_next %}
+                <a href="?{% if filtros_aplicados %}{{ request.GET.urlencode }}&{% endif %}page={{ page_obj.next_page_number }}" 
+                class="pagination-btn">
+                    <i class="fas fa-chevron-right"></i>
+                </a>
+            {% else %}
+                <button class="pagination-btn disabled" disabled>
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            {% endif %}
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block estilo1_css_extra %}
+<link rel="stylesheet" href="{% static 'css/pages/categoria.css' %}">
+{% endblock %}
+
+{% block scripts_extra %}
+<script src="{% static 'js/logout-btn.js' %}"></script>
+<script src="{% static 'js/filtrado.js' %}"></script>
+{% endblock %}

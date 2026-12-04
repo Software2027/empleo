@@ -1,0 +1,684 @@
+/* editar_cv_menu.css - Estilo personalizado sin Bootstrap con Font Awesome */
+:root {
+    --verde-principal: #338c33;
+    --verde-claro: #4CAF50;
+    --verde-oscuro: #2a7a2a;
+    --verde-muy-oscuro: #1f5f1f;
+    --verde-super-claro: #e8f5e9;
+    --blanco: #ffffff;
+    --gris-claro: #f8f9fa;
+    --gris-medio: #6c757d;
+    --gris-oscuro: #333333;
+    --gris-borde: #e0e0e0;
+    --exito: #28a745;
+    --advertencia: #ffc107;
+    --info: #17a2b8;
+    --error: #e74c3c;
+    --purpura: #9c27b0;
+    --azul-claro: #4facfe;
+    --rosa: #fa709a;
+    --amarillo: #fee140;
+    --azul-marino: #667eea;
+}
+
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--gris-claro);
+    font-family: 'Ubuntu', sans-serif;
+    color: var(--gris-oscuro);
+    line-height: 1.6;
+}
+
+/* Tarjeta Principal */
+.editar-menu-card {
+    background: var(--blanco);
+    border-radius: 20px;
+    padding: 2.5rem;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    margin: 1rem auto;
+    max-width: 1200px;
+    width: 95%;
+}
+
+/* Header del Usuario */
+.editar-header {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 3px solid var(--verde-super-claro);
+    margin-bottom: 2rem;
+}
+
+.user-avatar-large {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--verde-principal), var(--verde-claro));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border: 5px solid var(--blanco);
+    box-shadow: 0 5px 15px rgba(51, 140, 51, 0.2);
+}
+
+.user-avatar-large img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.user-avatar-large .avatar-icono {
+    font-size: 4rem;
+    color: var(--blanco);
+}
+
+.user-info h1 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--gris-oscuro);
+    margin-bottom: 0.5rem;
+}
+
+.user-subtitle {
+    font-size: 1.1rem;
+    color: var(--verde-principal);
+    font-weight: 500;
+    margin-bottom: 1rem;
+}
+
+.user-details {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.user-details .badge {
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-weight: 500;
+    font-size: 0.9rem;
+    background: var(--verde-super-claro);
+    color: var(--verde-oscuro);
+    border: 1px solid var(--verde-claro);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.user-details .badge.verde {
+    background: linear-gradient(135deg, var(--verde-principal), var(--verde-claro));
+    color: var(--blanco);
+    border: none;
+}
+
+.user-details .badge.gris {
+    background: #f8f9fa;
+    color: var(--gris-medio);
+    border: 1px solid #dee2e6;
+}
+
+.user-details .badge.exito {
+    background: rgba(40, 167, 69, 0.1);
+    color: var(--exito);
+    border: 1px solid var(--exito);
+}
+
+.user-details .badge i {
+    font-size: 0.9rem;
+}
+
+/* Progress Bar Detallada */
+.detailed-progress {
+    background: var(--verde-super-claro);
+    border-radius: 15px;
+    padding: 1.5rem;
+    border: 2px solid var(--verde-claro);
+}
+
+.detailed-progress h5 {
+    color: var(--verde-oscuro);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    font-size: 1.2rem;
+    gap: 10px;
+}
+
+.detailed-progress h5 i {
+    color: var(--verde-principal);
+    font-size: 1.1rem;
+}
+
+.progress-section {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.progress-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.progress-label {
+    min-width: 140px;
+    font-weight: 600;
+    color: var(--verde-oscuro);
+    font-size: 0.95rem;
+}
+
+.progress-container {
+    flex-grow: 1;
+    height: 10px;
+    background-color: #e9ecef;
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+}
+
+.progress-bar {
+    height: 100%;
+    border-radius: 10px;
+    transition: width 0.5s ease;
+}
+
+.progress-bar.verde {
+    background: linear-gradient(90deg, var(--verde-principal), var(--verde-claro));
+}
+
+.progress-bar.azul {
+    background: linear-gradient(90deg, #4facfe, #00f2fe);
+}
+
+.progress-bar.naranja {
+    background: linear-gradient(90deg, #fa709a, #fee140);
+}
+
+.progress-percent {
+    min-width: 50px;
+    font-weight: 700;
+    color: var(--verde-oscuro);
+    text-align: right;
+    font-size: 0.95rem;
+}
+
+/* Menú de Opciones */
+.section-title {
+    color: var(--gris-oscuro);
+    font-weight: 700;
+    font-size: 1.5rem;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--verde-principal), var(--verde-claro));
+    border-radius: 2px;
+}
+
+.section-title i {
+    color: var(--verde-principal);
+    font-size: 1.3rem;
+}
+
+.menu-opciones-grid {
+    margin-top: 1rem;
+}
+
+.opciones-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1rem;
+}
+
+.opcion-card {
+    display: flex;
+    align-items: center;
+    background: var(--blanco);
+    border-radius: 15px;
+    padding: 1.5rem;
+    text-decoration: none;
+    color: inherit;
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    height: 100%;
+}
+
+.opcion-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--verde-principal);
+    box-shadow: 0 8px 25px rgba(51, 140, 51, 0.2);
+}
+
+.opcion-card.no-pdf {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.card-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 1.5rem;
+    flex-shrink: 0;
+    background: linear-gradient(135deg, var(--verde-principal), var(--verde-claro));
+}
+
+.card-icon i {
+    font-size: 1.8rem;
+    color: var(--blanco);
+}
+
+.card-content {
+    flex-grow: 1;
+}
+
+.card-content h4 {
+    font-weight: 600;
+    color: var(--gris-oscuro);
+    margin-bottom: 0.3rem;
+    font-size: 1.2rem;
+}
+
+.card-content p {
+    color: var(--gris-medio);
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+}
+
+.card-status {
+    font-size: 0.85rem;
+    font-weight: 500;
+    padding: 0.2rem 0.8rem;
+    border-radius: 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.card-status.completado {
+    background: rgba(51, 140, 51, 0.1);
+    color: var(--verde-principal);
+    border: 1px solid var(--verde-claro);
+}
+
+.card-status.pendiente {
+    background: rgba(255, 193, 7, 0.1);
+    color: var(--advertencia);
+    border: 1px solid var(--advertencia);
+}
+
+.card-status.info {
+    background: rgba(23, 162, 184, 0.1);
+    color: var(--info);
+    border: 1px solid var(--info);
+}
+
+.card-status i {
+    font-size: 0.8rem;
+}
+
+.card-arrow {
+    color: var(--gris-medio);
+    font-size: 1.2rem;
+}
+
+/* Acciones Footer */
+.acciones-footer {
+    background: linear-gradient(135deg, rgba(51, 140, 51, 0.05), rgba(76, 175, 80, 0.05));
+    border-radius: 15px;
+    padding: 1.5rem;
+    border: 2px dashed var(--verde-principal);
+    margin-top: 3rem;
+}
+
+.acciones-footer h5 {
+    color: var(--verde-oscuro);
+    margin-bottom: 0.5rem;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.acciones-footer h5 i {
+    color: var(--verde-principal);
+    font-size: 1.1rem;
+}
+
+.acciones-footer p {
+    color: var(--gris-medio);
+    margin-bottom: 0;
+}
+
+.acciones-contenido {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.boton-descarga {
+    background: linear-gradient(135deg, var(--verde-principal), var(--verde-claro));
+    color: var(--blanco);
+    border: none;
+    padding: 0.8rem 2rem;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 1rem;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(51, 140, 51, 0.2);
+}
+
+.boton-descarga:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 20px rgba(51, 140, 51, 0.3);
+}
+
+.boton-descarga i {
+    font-size: 1rem;
+}
+
+/* Mensajes */
+.mensajes-contenedor {
+    margin-bottom: 2rem;
+}
+
+.mensaje {
+    border-radius: 10px;
+    padding: 1rem 1.5rem;
+    margin-bottom: 1rem;
+    border-left: 4px solid transparent;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    animation: fadeIn 0.5s ease;
+}
+
+.mensaje.exito {
+    background: rgba(51, 140, 51, 0.1);
+    color: var(--verde-oscuro);
+    border-left-color: var(--verde-principal);
+}
+
+.mensaje.info {
+    background: rgba(23, 162, 184, 0.1);
+    color: #0c5460;
+    border-left-color: var(--info);
+}
+
+.mensaje.advertencia {
+    background: rgba(255, 193, 7, 0.1);
+    color: #856404;
+    border-left-color: var(--advertencia);
+}
+
+.mensaje.error {
+    background: rgba(231, 76, 60, 0.1);
+    color: #721c24;
+    border-left-color: var(--error);
+}
+
+.boton-cerrar {
+    background: none;
+    border: none;
+    color: inherit;
+    cursor: pointer;
+    font-size: 1.2rem;
+    opacity: 0.7;
+    transition: opacity 0.3s;
+    padding: 0;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.boton-cerrar:hover {
+    opacity: 1;
+}
+
+/* Animaciones */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Barra de progreso mini en cards */
+.card-progress-mini {
+    height: 4px;
+    background-color: #e9ecef;
+    border-radius: 2px;
+    margin-top: 8px;
+    overflow: hidden;
+}
+
+.card-progress-mini .mini-bar {
+    height: 100%;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--verde-principal), var(--verde-claro));
+    transition: width 0.5s ease;
+}
+
+/* Tarjeta de motivación */
+.motivacion-card {
+    display: flex;
+    align-items: center;
+    background: linear-gradient(135deg, rgba(51, 140, 51, 0.05), rgba(76, 175, 80, 0.05));
+    border-radius: 15px;
+    padding: 1.5rem;
+    border: 2px solid var(--verde-principal);
+    margin-top: 2rem;
+    gap: 1.5rem;
+}
+
+.motivacion-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--verde-principal), var(--verde-claro));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.motivacion-icon i {
+    font-size: 2rem;
+    color: var(--blanco);
+}
+
+.motivacion-content h5 {
+    color: var(--verde-oscuro);
+    margin-bottom: 0.5rem;
+    font-size: 1.1rem;
+}
+
+.motivacion-content p {
+    color: var(--gris-medio);
+    margin-bottom: 0;
+    font-size: 0.95rem;
+}
+
+/* Color para barra de progreso purpura */
+.progress-bar.purpura {
+    background: linear-gradient(90deg, var(--purpura), #673ab7);
+}
+
+/* Badge de advertencia y error */
+.user-details .badge.advertencia {
+    background: rgba(255, 193, 7, 0.1);
+    color: var(--advertencia);
+    border: 1px solid var(--advertencia);
+}
+
+.user-details .badge.error {
+    background: rgba(231, 76, 60, 0.1);
+    color: var(--error);
+    border: 1px solid var(--error);
+}
+
+/* Texto pequeño en progress label */
+.progress-label small {
+    font-size: 0.8rem;
+    opacity: 0.7;
+    margin-left: 5px;
+}
+
+/* Botón deshabilitado */
+.boton-descarga:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+
+/* Responsive para tarjeta de motivación */
+@media (max-width: 768px) {
+    .motivacion-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 1rem;
+    }
+    
+    .motivacion-icon {
+        width: 50px;
+        height: 50px;
+    }
+    
+    .motivacion-icon i {
+        font-size: 1.5rem;
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .editar-menu-card {
+        padding: 1.5rem;
+        margin: 0.5rem;
+        width: calc(100% - 1rem);
+    }
+    
+    .editar-header {
+        flex-direction: column;
+        text-align: center;
+        gap: 1.5rem;
+    }
+    
+    .user-details {
+        justify-content: center;
+    }
+    
+    .opciones-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    .opcion-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 1.5rem 1rem;
+    }
+    
+    .card-icon {
+        margin-right: 0;
+        margin-bottom: 1rem;
+    }
+    
+    .card-arrow {
+        display: none;
+    }
+    
+    .progress-item {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+    }
+    
+    .progress-label {
+        min-width: auto;
+        font-size: 0.9rem;
+    }
+    
+    .progress-percent {
+        text-align: left;
+        font-size: 0.9rem;
+    }
+    
+    .acciones-contenido {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+    }
+    
+    .acciones-footer {
+        margin-top: 2rem;
+    }
+    
+    .boton-descarga {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .user-avatar-large {
+        width: 90px;
+        height: 90px;
+    }
+    
+    .user-avatar-large .avatar-icono {
+        font-size: 3rem;
+    }
+    
+    .user-info h1 {
+        font-size: 1.8rem;
+    }
+    
+    .section-title {
+        font-size: 1.3rem;
+    }
+    
+    .card-content h4 {
+        font-size: 1.1rem;
+    }
+    
+    .card-icon {
+        width: 50px;
+        height: 50px;
+    }
+    
+    .card-icon i {
+        font-size: 1.5rem;
+    }
+}

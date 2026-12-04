@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ curriculum.nombre }} {{ curriculum.apellido }} - Curriculum Vitae</title>
+    <style>
+        div, h2, h3 {
+            border: 0px solid;
+        }
+        
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.6;
+            background-color: #FFF;
+            color: #2c3e50;
+            margin: 0;
+            padding: 0;
+            font-size: 16px;
+            position: relative;
+            width: 900px;
+        }
+        
+        table {
+            width: 900px;
+            border-collapse: collapse;
+        }
+        
+        .column-left {
+            width: 35%;
+            background-color: #2d5c2d;
+            color: white;
+            padding: 30px 20px;
+            vertical-align: top;
+        }
+        
+        .column-right {
+            width: 65%;
+            background-color: #fff;
+            padding: 30px 25px;
+            vertical-align: top;
+            border-top: 1px solid #ddd;
+            border-right: 1px solid #ddd;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        /* Foto de perfil */
+        .container-profile-img {
+            text-align: center;
+            margin-bottom: 20px;
+            display: block;
+            border-radius: 25px;
+            overflow: hidden;
+        }
+
+        .cara {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: none;
+            display: block;
+            margin: 0 auto;
+        }
+        
+        /* Nombre */
+        .nombre {
+            color: #FFF;
+            text-align: center;
+            margin: 0 0 25px 0;
+            font-size: 20pt;
+            font-weight: bold;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #338c33;
+        }
+        
+        /* Contenedor datos personales */
+        .container-personales {
+            margin-bottom: 25px;
+        }
+        
+        .container-personales-title {
+            font-size: 14pt;
+            font-weight: bold;
+            color: #5fbd5f;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            padding-bottom: 6px;
+            border-bottom: 2px solid #338c33;
+            letter-spacing: 0.5px;
+        }
+        
+        .texto-narrativo {
+            font-size: 11pt;
+            line-height: 1.8;
+            color: #ecf0f1;
+            text-align: justify;
+        }
+
+        .texto-narrativo strong {
+            color: #5fbd5f;
+            font-weight: bold;
+        }
+        
+        /* Contenedor otros datos */
+        .container-datos-varios {
+            margin-top: 20px;
+        }
+        
+        .container-datos-varios h3 {
+            margin: 0 0 12px 0;
+            color: #5fbd5f;
+            font-size: 14pt;
+            font-weight: bold;
+            text-transform: uppercase;
+            padding-bottom: 6px;
+            border-bottom: 2px solid #338c33;
+            letter-spacing: 0.5px;
+        }
+        
+        .contacto-item {
+            font-size: 11pt;
+            line-height: 1.6;
+            color: #ecf0f1;
+            margin-bottom: 10px;
+        }
+
+        .contacto-item strong {
+            color: #5fbd5f;
+            font-weight: bold;
+            font-size: 10pt;
+        }
+        
+        .aptitudes-item {
+            font-size: 11pt;
+            line-height: 1.6;
+            color: #ecf0f1;
+            margin-top: 15px;
+        }
+        
+        .aptitudes-item strong {
+            color: #5fbd5f;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 8px;
+            font-size: 10pt;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+        
+        /* Secciones del lado derecho */
+        .section {
+            margin-bottom: 25px;
+        }
+        
+        .section:last-child {
+            padding-bottom: 0;
+        }
+        
+        .section h2 {
+            margin-bottom: 15px;
+            color: #338c33;
+            text-align: left;
+            font-size: 16pt;
+            font-weight: bold;
+            text-transform: uppercase;
+            padding-bottom: 8px;
+            border-bottom: 3px solid #338c33;
+            letter-spacing: 0.5px;
+        }
+        
+        .section h3 {
+            margin-top: 20px;
+            margin-bottom: 10px;
+            color: #338c33;
+            font-size: 13pt;
+            font-weight: bold;
+        }
+        
+        .parrafo-seccion {
+            font-size: 12pt;
+            line-height: 1.8;
+            text-align: justify;
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+
+        .parrafo-seccion strong {
+            color: #338c33;
+            font-weight: bold;
+        }
+        
+        hr {
+            border: none;
+            height: 1px;
+            background: #e0e0e0;
+            margin: 20px 0;
+        }
+
+        .tareas-box {
+            word-wrap: break-word;
+            font-size: 11pt;
+            margin-top: 12px;
+            padding: 15px;
+            background-color: #f0f8f0;
+            border-left: 3px solid #338c33;
+            line-height: 1.8;
+            text-align: justify;
+        }
+        
+        /* Footer con logos */
+        .container-imagen {
+            text-align: center;
+            display: block;
+            margin-top: 30px;
+            padding-top: 15px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .nota {
+            font-size: 10pt;
+            color: #7f8c8d;
+            margin-bottom: 10px;
+            font-style: italic;
+        }
+
+        .logo1, .logo2 {
+            display: inline-block;
+            margin: 20px 15px;
+            object-fit: contain;
+        }
+
+        .logo1 { 
+            width: 150px;
+            height: 50px;
+        }
+
+        .logo2 { 
+            width: 100px;
+            height: 90px;
+        }
+    </style> 
+</head>
+<body>
+    <table>
+        <tr>
+            <td class="column-left">
+                <div class="container-profile-img">
+                    {% if imagen_base64 %}
+                    <img class="cara" src="data:image/jpg;base64,{{ imagen_base64 }}" alt="Foto de Perfil">
+                    {% else %}
+                    <div class="cara" style="background: #2d5c2d; display: flex; align-items: center; justify-content: center; color: #95a5a6; font-size: 12pt;">
+                        Sin foto
+                    </div>
+                    {% endif %}
+                </div>
+
+                <h2 class="nombre">{{ curriculum.nombre }} {{ curriculum.apellido }}</h2>
+
+                <div class="container-personales">
+                    <div class="container-personales-title">Datos Personales</div>
+                    <p class="texto-narrativo">
+                        Nací el <strong>{{ curriculum.datos_personales.nacimiento }}</strong> y actualmente resido en 
+                        <strong>{{ curriculum.datos_personales.barrio_ciudad }}</strong>, en el domicilio ubicado en 
+                        <strong>{{ curriculum.datos_personales.calle }} {{ curriculum.datos_personales.numero }}</strong>. 
+                        Me identifico como <strong>{{ curriculum.datos_personales.genero }}</strong>.
+                    </p>
+                </div>
+                
+                <div class="container-datos-varios">
+                    <h3>Contacto</h3>
+                    <div class="contacto-item">
+                        <strong>Teléfono:</strong> {{ curriculum.datos_personales.telefono }}
+                    </div>
+                    <div class="contacto-item">
+                        <strong>Email:</strong> {{ curriculum.datos_personales.correo }}
+                    </div>
+                    <div class="contacto-item">
+                        <strong>Idioma:</strong> {{ curriculum.datos_personales.get_idioma_display }}
+                    </div>
+                    
+                    {% with aptitudes=curriculum.datos_personales.aptitudes %}
+                        {% if aptitudes and aptitudes.strip %}
+                        <div class="aptitudes-item">
+                            <strong>Aptitudes</strong>
+                            {{ aptitudes }}
+                        </div>
+                        {% endif %}
+                    {% endwith %}
+                </div>
+            </td>
+            <td class="column-right">
+                <div class="section"> 
+                    <h2>Educación</h2>
+                    <p class="parrafo-seccion">
+                        Cursé mis estudios en <strong>{{ curriculum.datos_formacion.institucion }}</strong>, 
+                        donde obtuve el grado de <strong>{{ curriculum.datos_formacion.get_grado_display|default:curriculum.datos_formacion.grado }}</strong> 
+                        en la especialidad de <strong>{{ curriculum.datos_formacion.get_especialidad_display|default:curriculum.datos_formacion.especialidad }}</strong>. 
+                        Este proceso formativo se desarrolló desde <strong>{{ curriculum.datos_formacion.inicio }}</strong> 
+                        hasta 
+                        {% if curriculum.datos_formacion.campoActual %}
+                            <strong>la actualidad</strong>, encontrándome actualmente en proceso de formación.
+                        {% else %}
+                            <strong>{{ curriculum.datos_formacion.fin }}</strong>.
+                        {% endif %}
+                    </p>
+
+                    {% if curriculum.datos_formacion.institucion2 %}
+                    <h3>Formación Complementaria</h3>
+                    <p class="parrafo-seccion">
+                        Adicionalmente, realicé estudios en <strong>{{ curriculum.datos_formacion.institucion2 }}</strong>, 
+                        alcanzando el grado de <strong>{{ curriculum.datos_formacion.get_grado2_display|default:curriculum.datos_formacion.grado2 }}</strong> 
+                        en <strong>{{ curriculum.datos_formacion.get_especialidad2_display|default:curriculum.datos_formacion.especialidad2 }}</strong>. 
+                        Esta formación se extendió desde <strong>{{ curriculum.datos_formacion.inicio2 }}</strong> 
+                        hasta 
+                        {% if curriculum.datos_formacion.campoActual2 %}
+                            <strong>la actualidad</strong>.
+                        {% else %}
+                            <strong>{{ curriculum.datos_formacion.fin2 }}</strong>.
+                        {% endif %}
+                    </p>
+                    {% endif %}
+                </div>
+                
+                <hr>
+                
+                <div class="section">
+                    <h2>Experiencia Laboral</h2>
+                    <p class="parrafo-seccion">
+                        Desarrollé mi experiencia profesional en <strong>{{ curriculum.datos_experiencia.empresa }}</strong>, 
+                        desempeñándome en el rol de <strong>{{ curriculum.datos_experiencia.descripcion }}</strong>. 
+                        Esta experiencia laboral se desarrolló desde <strong>{{ curriculum.datos_experiencia.desde }}</strong> 
+                        hasta 
+                        {% if curriculum.datos_experiencia.campoActual3 %}
+                            <strong>la actualidad</strong>, continuando actualmente en esta posición.
+                        {% else %}
+                            <strong>{{ curriculum.datos_experiencia.hasta }}</strong>.
+                        {% endif %}
+                    </p>
+                    <div class="tareas-box">
+                        Durante mi desempeño en esta empresa, mis principales responsabilidades y tareas incluyeron: 
+                        {{ curriculum.datos_experiencia.tareas|linebreaksbr }}
+                    </div>
+
+                    {% if curriculum.datos_experiencia.empresa2 %}
+                    <h3>Experiencia Laboral Adicional</h3>
+                    <p class="parrafo-seccion">
+                        Previamente, trabajé en <strong>{{ curriculum.datos_experiencia.empresa2 }}</strong>, 
+                        ocupando el puesto de <strong>{{ curriculum.datos_experiencia.descripcion2 }}</strong>. 
+                        Este período laboral abarcó desde <strong>{{ curriculum.datos_experiencia.desde2 }}</strong> 
+                        hasta 
+                        {% if curriculum.datos_experiencia.campoActual4 %}
+                            <strong>la actualidad</strong>.
+                        {% else %}
+                            <strong>{{ curriculum.datos_experiencia.hasta2 }}</strong>.
+                        {% endif %}
+                    </p>
+                    <div class="tareas-box">
+                        En esta posición, mis funciones principales consistieron en: 
+                        {{ curriculum.datos_experiencia.tareas2|linebreaksbr }}
+                    </div>
+                    {% endif %}
+                </div>
+                
+                <div class="container-imagen">
+                    <div class="nota">Curriculum Vitae generado desde Plataforma de Empleo</div>
+                    {% if logo1_base64 %}
+                        <img class="logo1" src="data:image/jpg;base64,{{ logo1_base64 }}" alt="Logo Municipalidad">
+                    {% endif %}
+                    {% if logo2_base64 %}
+                        <img class="logo2" src="data:image/jpg;base64,{{ logo2_base64 }}" alt="Logo ISO">
+                    {% endif %}
+                </div>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>

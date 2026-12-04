@@ -1,0 +1,162 @@
+{% extends 'base/base_estilo3.html' %}
+{% block contenido_principal %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/pages/postulaciones_archivadas.css' %}">
+{% endblock %}
+
+<div class="pagina-archivadas">
+
+  <!-- ===== HEADER ===== -->
+  <div class="encabezado-pagina">
+    <div class="encabezado-izquierda">
+      <div class="encabezado-icono">
+        <i class="fas fa-archive"></i>
+      </div>
+      <div>
+        <h2 class="encabezado-titulo">Postulaciones Archivadas</h2>
+        {% if postulaciones %}
+          <p class="encabezado-subtitulo">
+            {{ total_archivadas }} postulación{{ total_archivadas|pluralize:"es" }} archivada{{ total_archivadas|pluralize:"s" }}
+          </p>
+        {% else %}
+          <p class="encabezado-subtitulo">No tenés postulaciones archivadas</p>
+        {% endif %}
+      </div>
+    </div>
+    <div class="encabezado-acciones">
+      <a href="{% url 'mis_postulaciones' %}" class="boton-secundario">
+        <i class="fas fa-arrow-left"></i>
+        <span>Ver activas</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- ===== MENSAJES ===== -->
+  {% if messages %}
+    {% for m in messages %}
+      <div class="alerta alerta-{{ m.tags }}">
+        <i class="fas fa-{% if m.tags == 'success' %}check-circle{% elif m.tags == 'warning' %}exclamation-triangle{% elif m.tags == 'error' %}times-circle{% else %}info-circle{% endif %}"></i>
+        <span>{{ m }}</span>
+        <button class="alerta-cerrar" onclick="this.parentElement.remove()">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+    {% endfor %}
+  {% endif %}
+
+  {% if postulaciones %}
+    <!-- ===== LISTA DE ARCHIVADAS ===== -->
+    <div class="lista-archivadas">
+      {% for p in postulaciones %}
+      <div class="tarjeta-archivada estado-{{ p.estado }}">
+        
+        <!-- Logo empresa -->
+        <div class="tarjeta-logo-empresa">
+          {% if p.oferta.logo_empresa %}
+            <img src="{{ p.oferta.logo_empresa.url }}" alt="Logo">
+          {% else %}
+            <div class="logo-placeholder">
+              <i class="fas fa-building"></i>
+            </div>
+          {% endif %}
+        </div>
+
+        <!-- Info principal -->
+        <div class="tarjeta-contenido">
+          <div class="oferta-titulo">{{ p.oferta.titulo|truncatechars:50 }}</div>
+          <div class="oferta-detalles">
+            <span><i class="fas fa-building"></i> {{ p.oferta.empresa|truncatechars:30 }}</span>
+            <span><i class="fas fa-calendar-alt"></i> Archivada: {{ p.fecha_archivado|date:"d/m/Y H:i" }}</span>
+          </div>
+          
+          <!-- Estado original -->
+          <span class="etiqueta-estado estado-etiqueta-{{ p.estado }}">
+            {% if p.estado == 'pendiente' %}<i class="far fa-clock"></i> Pendiente
+            {% elif p.estado == 'en_revision' %}<i class="far fa-eye"></i> En revisión
+            {% elif p.estado == 'preseleccionado' %}<i class="fas fa-star"></i> Preseleccionado
+            {% elif p.estado == 'no_avanza' %}<i class="fas fa-pause-circle"></i> No continúa
+            {% elif p.estado == 'contratado' %}<i class="fas fa-check-circle"></i> Contratado
+            {% endif %}
+          </span>
+        </div>
+
+        <!-- Acciones -->
+        <div class="tarjeta-acciones">
+          <div class="grupo-botones">
+            <!-- Botón restaurar -->
+            <form method="post" action="{% url 'restaurar_postulacion' p.id %}" class="d-inline">
+              {% csrf_token %}
+              <button type="submit" class="boton-restaurar" title="Restaurar postulación">
+                <i class="fas fa-undo-alt"></i>
+                <span>Restaurar</span>
+              </button>
+            </form>
+
+            <!-- Botón eliminar permanentemente -->
+            <form method="post" action="{% url 'eliminar_postulacion_permanente' p.id %}" class="d-inline" 
+                  onsubmit="return confirm('¿Estás seguro? Esta acción no se puede deshacer.')">
+              {% csrf_token %}
+              <button type="submit" class="boton-eliminar" title="Eliminar permanentemente">
+                <i class="fas fa-trash-alt"></i>
+                <span>Eliminar</span>
+              </button>
+            </form>
+          </div>
+        </div>
+
+      </div>
+      {% endfor %}
+    </div>
+
+    <!-- ===== PAGINACIÓN ===== -->
+    {% if paginator.num_pages > 1 %}
+    <div class="paginacion">
+      <div class="paginacion-info">
+        Mostrando {{ page_obj.start_index }}–{{ page_obj.end_index }} de {{ paginator.count }}
+      </div>
+      <div class="paginacion-controles">
+        {% if page_obj.has_previous %}
+          <a href="?page={{ page_obj.previous_page_number }}" class="paginacion-boton">
+            <i class="fas fa-chevron-left"></i>
+          </a>
+        {% else %}
+          <span class="paginacion-boton deshabilitado"><i class="fas fa-chevron-left"></i></span>
+        {% endif %}
+
+        {% for num in paginator.page_range %}
+          {% if page_obj.number == num %}
+            <span class="paginacion-numero activo">{{ num }}</span>
+          {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+            <a href="?page={{ num }}" class="paginacion-numero">{{ num }}</a>
+          {% endif %}
+        {% endfor %}
+
+        {% if page_obj.has_next %}
+          <a href="?page={{ page_obj.next_page_number }}" class="paginacion-boton">
+            <i class="fas fa-chevron-right"></i>
+          </a>
+        {% else %}
+          <span class="paginacion-boton deshabilitado"><i class="fas fa-chevron-right"></i></span>
+        {% endif %}
+      </div>
+    </div>
+    {% endif %}
+
+  {% else %}
+    <!-- ===== ESTADO VACÍO ===== -->
+    <div class="sin-archivadas">
+      <div class="sin-archivadas-icono">
+        <i class="fas fa-archive"></i>
+      </div>
+      <h4 class="sin-archivadas-titulo">No tenés postulaciones archivadas</h4>
+      <p class="sin-archivadas-texto">Las postulaciones que canceles aparecerán aquí para que puedas restaurarlas o eliminarlas definitivamente.</p>
+      <a href="{% url 'mis_postulaciones' %}" class="boton-primario">
+        <i class="fas fa-arrow-left"></i> Volver a mis postulaciones
+      </a>
+    </div>
+  {% endif %}
+
+</div>
+{% endblock %}

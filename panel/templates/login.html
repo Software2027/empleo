@@ -1,0 +1,69 @@
+{% extends "base/base_estilo4.html" %}
+{% load static %}
+
+{% block contenido_estilo4 %}
+
+    <main>
+        <div class="block-main-1">
+            <img src="{% static 'IMG/malagueño_desde_arriba.JPG' %}" alt="IMAGEN_DE_MALAGUENO">
+        </div>
+        <div class="block-main-2">
+            <div class="login">
+
+                <div class="container-main-1">
+                    <div class="fila-main-1">
+                        <h2>BIENVENIDO</h2>
+                    </div>
+                    <div class="fila-main-2">
+                        <img src=" {% static 'IMG/agregar-usuario.png' %}" alt="AGREGAR_USUARIO">
+                    </div>
+                </div>
+
+                <div class="container-main-2">
+
+                    <div class="fila-main-3">
+                        <h1>Inicio de Sesión</h1>
+                    </div>
+
+                    <form method="POST" action="{% url 'login' %}">
+                        {% csrf_token %}
+
+                        <div class="fila-main-4">
+                            <div class="block-main-3">
+                                <img src="{% static 'IMG/usuario.png' %}">
+                            </div>
+                            <div class="block-main-4">
+                                <input placeholder="Ingresa tu correo" type="email" name="email" value="{{ email|default:'' }}" >
+                            </div>
+                        </div>
+
+                        <div class="fila-main-5">
+                            <div class="block-main-3">
+                                <img src="{% static 'IMG/cerraduras.png' %}">
+                            </div>
+                            <div class="block-main-5">
+                                <input type="password" placeholder="Ingresa tu contraseña" name="password">
+                            </div>
+                        </div>
+                                
+                        <div class="block-main-6">
+                            <button type="submit">Ingresar</button>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </main>
+
+
+{% endblock %}
+
+{% block estilo1_css_extra %}
+<link rel="stylesheet" href="{% static 'css/pages/login.css' %}">
+{% endblock %}
+
+{% block scripts_extra %}
+
+{% endblock %}
+

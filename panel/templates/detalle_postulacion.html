@@ -1,0 +1,168 @@
+{% extends "base/base_estilo2.html" %}
+{% block contenido_principal %}
+
+<div class="container mt-4">
+
+  <div class="mb-4">
+    <a href="{% url 'ver_postulaciones_oferta' oferta.id %}" class="btn btn-sm btn-outline-secondary">
+      <i class="bi bi-arrow-left me-1"></i>Volver a postulaciones
+    </a>
+  </div>
+
+  {% if messages %}
+    {% for m in messages %}
+      <div class="alert alert-{{ m.tags }} alert-dismissible fade show">{{ m }}<button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
+    {% endfor %}
+  {% endif %}
+
+  <div class="row g-4">
+
+    <!-- Columna izquierda: datos del candidato -->
+    <div class="col-lg-8">
+
+      <!-- Datos personales -->
+      <div class="card shadow-sm mb-4">
+        <div class="card-header bg-primary text-white fw-semibold">
+          <i class="bi bi-person-lines-fill me-2"></i>Datos Personales
+        </div>
+        <div class="card-body">
+          {% with p=cv.datos_personales %}
+          {% if p %}
+          <div class="row g-2">
+            <div class="col-sm-6"><strong>Nombre:</strong> {{ cv.nombre }} {{ cv.apellido }}</div>
+            <div class="col-sm-6"><strong>DNI:</strong> {{ p.cuit_dni }}</div>
+            <div class="col-sm-6"><strong>Correo:</strong> {{ p.correo }}</div>
+            <div class="col-sm-6"><strong>Teléfono:</strong> {{ p.telefono }}</div>
+            <div class="col-sm-6"><strong>Género:</strong> {{ p.genero }}</div>
+            <div class="col-sm-6"><strong>Nacimiento:</strong> {{ p.nacimiento|date:"d/m/Y" }}</div>
+            <div class="col-sm-6"><strong>Barrio:</strong> {{ p.get_barrio_ciudad_display }}</div>
+            <div class="col-sm-6"><strong>Idioma:</strong> {{ p.get_idioma_display }}</div>
+            <div class="col-12"><strong>Aptitudes:</strong> {{ p.aptitudes }}</div>
+          </div>
+          {% endif %}
+          {% endwith %}
+        </div>
+      </div>
+
+      <!-- Preferencia laboral -->
+      {% if cv.datos_preferencia %}
+      <div class="card shadow-sm mb-4">
+        <div class="card-header bg-secondary text-white fw-semibold">
+          <i class="bi bi-star-fill me-2"></i>Preferencia Laboral
+        </div>
+        <div class="card-body">
+          <p class="mb-1"><strong>Área:</strong> {{ cv.datos_preferencia.get_preferencia_display }}</p>
+          <p class="mb-0"><strong>Situación laboral:</strong> {{ cv.datos_preferencia.get_situacion_laboral_display }}</p>
+        </div>
+      </div>
+      {% endif %}
+
+      <!-- Formación -->
+      {% if cv.datos_formacion %}
+      <div class="card shadow-sm mb-4">
+        <div class="card-header bg-info text-white fw-semibold">
+          <i class="bi bi-mortarboard-fill me-2"></i>Formación Académica
+        </div>
+        <div class="card-body">
+          {% with f=cv.datos_formacion %}
+          <p class="mb-1"><strong>Institución:</strong> {{ f.institucion }}</p>
+          <p class="mb-1"><strong>Especialidad:</strong> {{ f.especialidad }}</p>
+          <p class="mb-1"><strong>Grado:</strong> {{ f.get_grado_display }}</p>
+          <p class="mb-0"><strong>Período:</strong> {{ f.inicio|date:"m/Y" }} – {% if f.campoActual %}Presente{% else %}{{ f.fin|date:"m/Y" }}{% endif %}</p>
+          {% if f.institucion2 %}
+          <hr>
+          <p class="mb-1"><strong>Institución 2:</strong> {{ f.institucion2 }}</p>
+          <p class="mb-0"><strong>Especialidad 2:</strong> {{ f.especialidad2 }}</p>
+          {% endif %}
+          {% endwith %}
+        </div>
+      </div>
+      {% endif %}
+
+      <!-- Experiencia -->
+      {% if cv.datos_experiencia %}
+      <div class="card shadow-sm mb-4">
+        <div class="card-header bg-warning fw-semibold">
+          <i class="bi bi-briefcase-fill me-2"></i>Experiencia Laboral
+        </div>
+        <div class="card-body">
+          {% with e=cv.datos_experiencia %}
+          <p class="mb-1"><strong>Empresa:</strong> {{ e.empresa }}</p>
+          <p class="mb-1"><strong>Descripción:</strong> {{ e.descripcion }}</p>
+          <p class="mb-0"><strong>Período:</strong> {{ e.desde|date:"m/Y" }} – {% if e.campoActual3 %}Presente{% else %}{{ e.hasta|date:"m/Y" }}{% endif %}</p>
+          {% endwith %}
+        </div>
+      </div>
+      {% endif %}
+
+      <!-- Carta de presentación -->
+      {% if postulacion.mensaje %}
+      <div class="card shadow-sm mb-4">
+        <div class="card-header bg-light fw-semibold">
+          <i class="bi bi-envelope-open-fill me-2"></i>Carta de Presentación
+        </div>
+        <div class="card-body">
+          <p class="mb-0" style="white-space: pre-wrap;">{{ postulacion.mensaje }}</p>
+        </div>
+      </div>
+      {% endif %}
+
+      <!-- CV adjunto -->
+      {% if cv.archivos %}
+      <div class="card shadow-sm mb-4">
+        <div class="card-body d-flex align-items-center gap-3">
+          <i class="bi bi-file-earmark-pdf-fill text-danger fs-3"></i>
+          <div>
+            <div class="fw-semibold">CV adjunto</div>
+            <a href="{{ cv.archivos.url }}" target="_blank" class="btn btn-sm btn-outline-danger mt-1">
+              <i class="bi bi-download me-1"></i>Descargar CV
+            </a>
+          </div>
+        </div>
+      </div>
+      {% endif %}
+
+    </div>
+
+    <!-- Columna derecha: gestión de la postulación -->
+    <div class="col-lg-4">
+      <div class="card shadow-sm sticky-top" style="top: 80px;">
+        <div class="card-header bg-dark text-white fw-semibold">
+          <i class="bi bi-sliders me-2"></i>Gestión de Postulación
+        </div>
+        <div class="card-body">
+          <form method="post">
+            {% csrf_token %}
+
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Estado</label>
+              <select name="estado" class="form-select">
+                {% for val, label in estados %}
+                  <option value="{{ val }}" {% if postulacion.estado == val %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+              </select>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Notas internas</label>
+              <textarea name="notas_internas" rows="4" class="form-control"
+                placeholder="Observaciones solo visibles para el equipo...">{{ postulacion.notas_internas }}</textarea>
+            </div>
+
+            <div class="mb-3 text-muted small">
+              <div><strong>Postulado:</strong> {{ postulacion.fecha_postulacion|date:"d/m/Y H:i" }}</div>
+              <div><strong>Actualizado:</strong> {{ postulacion.fecha_actualizacion|date:"d/m/Y H:i" }}</div>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">
+              <i class="bi bi-save-fill me-1"></i>Guardar cambios
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+{% endblock %}

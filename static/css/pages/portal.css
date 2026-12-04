@@ -1,0 +1,1200 @@
+/* ========================================
+   PORTAL.CSS - ORGANIZADO Y OPTIMIZADO
+   ======================================== */
+
+/* ========================================
+   1. RESET Y CONFIGURACIÓN GENERAL
+   ======================================== */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+}
+
+body {
+    font-family: "Ubuntu", sans-serif;
+    min-height: 100vh;
+    background-image: url("../../IMG/3183230.jpg");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-color: #f0f2f5;
+    padding: 10px;
+    backface-visibility: hidden;
+    -webkit-font-smoothing: antialiased;
+    overflow-y: auto !important;
+    overflow-x: hidden;
+}
+
+
+/* ========================================
+   2. TÍTULOS Y ENCABEZADOS
+   ======================================== */
+
+.conteiner-categorias h1 {
+    font-size: 2.8rem;
+    color: #2c3e50;
+    text-align: center;
+    margin: 40px 0;
+    position: relative;
+    padding-bottom: 20px;
+}
+
+.conteiner-categorias h1::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 4px;
+    background: linear-gradient(90deg, #338c33, #2a7a2a);
+    border-radius: 2px;
+}
+
+
+/* ========================================
+   3. GRID DE CATEGORÍAS
+   ======================================== */
+
+.parent {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+    width: 100%;
+    margin: 0;
+    padding: 20px;
+    box-sizing: border-box;
+    min-height: auto;
+    contain: layout style paint;
+}
+
+.parent > div {
+    position: relative;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    height: 180px;
+    will-change: transform;
+    backface-visibility: hidden;
+    -webkit-font-smoothing: subpixel-antialiased;
+    transform: translateZ(0);
+}
+
+.parent > div:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+
+/* ========================================
+   4. ENLACES Y IMÁGENES DE CATEGORÍAS
+   ======================================== */
+
+.activity-link {
+    display: block;
+    width: 100%;
+    height: 100%;
+    text-decoration: none;
+    color: white;
+    position: relative;
+}
+
+.activity-link img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    transform: translateZ(0);
+    -webkit-transform: translateZ(0);
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+}
+
+.parent > div:hover img {
+    transform: scale(1.05);
+}
+
+
+/* ========================================
+   5. OVERLAY INFERIOR DE CATEGORÍAS
+   ======================================== */
+
+.overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, 
+                rgba(51, 140, 51, 0.9) 0%, 
+                rgba(51, 140, 51, 0.6) 50%, 
+                transparent 100%);
+    padding: 20px 12px 12px 12px;
+    text-align: center;
+    transition: all 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    z-index: 2;
+}
+
+.overlay h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    color: white;
+    letter-spacing: 0.5px;
+    transition: all 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    position: relative;
+}
+
+.overlay h3::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 2px;
+    background: white;
+    transition: width 0.3s ease 0.2s;
+}
+
+.parent > div:hover .overlay {
+    background: rgba(51, 140, 51, 0.1);
+    padding: 15px 12px 8px 12px;
+}
+
+.parent > div:hover .overlay h3 {
+    opacity: 0;
+    transform: translateY(8px);
+}
+
+
+/* ========================================
+   6. TÍTULO CENTRADO AL HOVER
+   ======================================== */
+
+.parent > div::before {
+    content: attr(data-title);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.9);
+    text-align: center;
+    opacity: 0;
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    z-index: 3;
+    pointer-events: none;
+    width: 80%;
+    margin: 0;
+    font-size: 22px;
+    font-weight: 800;
+    color: white;
+    text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.7);
+    letter-spacing: 0.8px;
+    line-height: 1.2;
+    padding: 12px 18px;
+    background: rgba(51, 140, 51, 0.9);
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    will-change: transform, opacity;
+    transform: translate3d(-50%, -50%, 0) scale(0.9);
+}
+
+.parent > div:hover::before {
+    opacity: 1;
+    transform: translate3d(-50%, -50%, 0) scale(1);
+}
+
+
+/* ========================================
+   7. OVERLAY OSCURO AL HOVER
+   ======================================== */
+
+.parent > div::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.3);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 1;
+    pointer-events: none;
+    transform: translateZ(0);
+}
+
+.parent > div:hover::after {
+    opacity: 1;
+}
+
+
+/* ========================================
+   8. EFECTO DE BRILLO AL HOVER
+   ======================================== */
+
+.activity-link::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, 
+                rgba(51, 140, 51, 0.2) 0%, 
+                transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 1;
+    transform: translateZ(0);
+}
+
+.parent > div:hover .activity-link::before {
+    opacity: 0.8;
+}
+
+
+/* ========================================
+   9. SECCIÓN DE RANKING
+   ======================================== */
+
+.ranking {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    contain: content;
+}
+
+.card-ranking {
+    display: flex;
+    align-items: center;
+    background: white;
+    border-radius: 16px;
+    padding: 25px 30px;
+    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.1);
+    transition: all 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    border: 2px solid transparent;
+    position: relative;
+    overflow: hidden;
+    will-change: transform;
+    transform: translateZ(0);
+}
+
+.card-ranking:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    border-color: rgba(51, 140, 51, 0.3);
+}
+
+.card-ranking::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 6px;
+    height: 100%;
+    background: linear-gradient(180deg, #338c33, #2a7a2a);
+    transition: width 0.2s ease;
+}
+
+.card-ranking:hover::before {
+    width: 8px;
+}
+
+.ranking-puesto {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    font-weight: bold;
+    color: white;
+    margin-right: 30px;
+    flex-shrink: 0;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    transition: transform 0.25s ease;
+    transform: translateZ(0);
+}
+
+.card-ranking:hover .ranking-puesto {
+    transform: scale(1.08);
+}
+
+/* Colores para los puestos */
+.card-ranking:nth-child(1) .ranking-puesto { 
+    background: linear-gradient(135deg, #FFD700, #FFA500); 
+}
+
+.card-ranking:nth-child(2) .ranking-puesto { 
+    background: linear-gradient(135deg, #C0C0C0, #A0A0A0); 
+}
+
+.card-ranking:nth-child(3) .ranking-puesto { 
+    background: linear-gradient(135deg, #CD7F32, #A66B2A); 
+}
+
+.card-ranking:nth-child(n+4) .ranking-puesto { 
+    background: linear-gradient(135deg, #338c33, #2a7a2a); 
+}
+
+.ranking-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-grow: 1;
+    gap: 30px;
+}
+
+.ranking-categoria {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex-grow: 1;
+}
+
+.ranking-categoria h2 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    color: #333;
+    letter-spacing: -0.5px;
+}
+
+.ranking-categoria p {
+    margin: 0;
+    font-size: 16px;
+    color: #777;
+    font-weight: 500;
+}
+
+.participants {
+    display: flex;
+    align-items: center;
+    margin-left: auto;
+}
+
+.participants img {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    border: 3px solid white;
+    margin-left: calc(-15px * var(--i));
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+    transition: all 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    cursor: pointer;
+    position: relative;
+    object-fit: cover;
+    transform: translateZ(0);
+}
+
+.participants img:hover {
+    transform: translateY(-4px) scale(1.12);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    z-index: 10;
+}
+
+.card-ranking::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 0 0 40px 40px;
+    border-color: transparent transparent rgba(51, 140, 51, 0.08) transparent;
+    transition: border-width 0.25s ease;
+}
+
+.card-ranking:hover::after {
+    border-width: 0 0 60px 60px;
+}
+
+
+/* ========================================
+   10. GESTIÓN DE OFERTAS - ESTILOS BASE
+   ======================================== */
+
+.gestion-ofertas-section {
+    max-width: 1200px;
+    margin: 60px auto 40px;
+    padding: 0 20px;
+    animation: fadeInUp 0.6s ease-out;
+}
+
+.gestion-ofertas-card {
+    background: white;
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 35px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    border: 2px solid transparent;
+}
+
+/* Estilo base verde para todas las tarjetas */
+.gestion-ofertas-card {
+    border-color: rgba(51, 140, 51, 0.3);
+    background: linear-gradient(135deg, 
+                rgba(51, 140, 51, 0.02) 0%, 
+                white 50%);
+}
+
+.gestion-ofertas-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 50px rgba(51, 140, 51, 0.25);
+    border-color: rgba(51, 140, 51, 0.5);
+}
+
+.gestion-ofertas-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: linear-gradient(90deg, #338c33, #2a7a2a);
+}
+
+.gestion-ofertas-icon {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #338c33, #2a7a2a);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 6px 20px rgba(51, 140, 51, 0.25);
+    transition: all 0.4s ease;
+}
+
+.gestion-ofertas-card:hover .gestion-ofertas-icon {
+    transform: rotate(10deg) scale(1.1);
+    box-shadow: 0 10px 30px rgba(51, 140, 51, 0.4);
+}
+
+.gestion-ofertas-icon i {
+    font-size: 36px;
+    color: white;
+    transition: transform 0.4s ease;
+}
+
+.gestion-ofertas-content {
+    flex: 1;
+}
+
+.gestion-ofertas-content h3 {
+    margin: 0 0 12px 0;
+    font-size: 28px;
+    font-weight: 700;
+    color: #2c3e50;
+    letter-spacing: -0.5px;
+}
+
+.gestion-ofertas-content p {
+    margin: 0 0 20px 0;
+    font-size: 16px;
+    color: #555;
+    line-height: 1.6;
+}
+
+.gestion-ofertas-content p strong {
+    font-weight: 700;
+}
+
+.gestion-ofertas-stats {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.gestion-ofertas-stats .stat {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 18px;
+    background: rgba(51, 140, 51, 0.05);
+    border-radius: 25px;
+    font-size: 14px;
+    color: #444;
+    transition: all 0.3s ease;
+}
+
+.gestion-ofertas-stats .stat:hover {
+    background: rgba(51, 140, 51, 0.15);
+    transform: translateX(5px);
+}
+
+.gestion-ofertas-stats .stat i {
+    font-size: 18px;
+    color: #338c33;
+}
+
+.role-info-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: 15px;
+    transition: all 0.3s ease;
+}
+
+.role-info-badge i {
+    font-size: 14px;
+}
+
+.btn-gestion-moderno {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 16px 32px;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 700;
+    color: white;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    box-shadow: 0 6px 20px rgba(51, 140, 51, 0.25);
+    position: relative;
+    overflow: hidden;
+    letter-spacing: 0.5px;
+    background: linear-gradient(135deg, #338c33, #2a7a2a);
+}
+
+.btn-gestion-moderno::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.6s ease;
+}
+
+.btn-gestion-moderno:hover {
+    transform: translateY(-3px);
+    gap: 16px;
+    box-shadow: 0 12px 30px rgba(51, 140, 51, 0.4);
+}
+
+.btn-gestion-moderno:hover::before {
+    left: 100%;
+}
+
+.btn-gestion-moderno i {
+    transition: transform 0.3s ease;
+}
+
+.btn-gestion-moderno:hover i {
+    transform: translateX(5px);
+}
+
+/* ========================================
+   11. GESTIÓN DE OFERTAS - ADMIN (VARIANTE DISTINTIVA)
+   ======================================== */
+
+.gestion-ofertas-card.role-admin .role-info-badge {
+    background: linear-gradient(135deg, 
+                rgba(220, 53, 69, 0.15), 
+                rgba(220, 53, 69, 0.08));
+    color: #c82333;
+    border: 1px solid rgba(220, 53, 69, 0.3);
+}
+
+.gestion-ofertas-card.role-admin .role-info-badge i {
+    color: #dc3545;
+}
+
+.gestion-ofertas-card.role-admin:hover {
+    box-shadow: 0 15px 50px rgba(220, 53, 69, 0.15);
+}
+
+/* ========================================
+   12. GESTIÓN DE OFERTAS - EMPRESARIO 
+   ======================================== */
+
+.gestion-ofertas-card.role-empresario .role-info-badge {
+    background: linear-gradient(135deg, 
+                rgba(0, 123, 255, 0.15), 
+                rgba(0, 123, 255, 0.08));
+    color: #0056b3;
+    border: 1px solid rgba(0, 123, 255, 0.3);
+}
+
+.gestion-ofertas-card.role-empresario .role-info-badge i {
+    color: #007bff;
+}
+
+
+.gestion-ofertas-card.role-empresario:hover {
+    box-shadow: 0 15px 50px rgba(51, 140, 51, 0.15);
+}
+
+
+/* ========================================
+   13. INFORMACIÓN PARA USUARIOS
+   ======================================== */
+
+.info-usuario-section {
+    max-width: 1200px;
+    margin: 60px auto 40px;
+    padding: 0 20px;
+    animation: fadeInUp 0.6s ease-out;
+}
+
+.info-card.role-usuario {
+    background: linear-gradient(135deg, 
+                rgba(40, 167, 69, 0.03) 0%, 
+                white 50%);
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 35px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    border: 2px solid rgba(40, 167, 69, 0.2);
+}
+
+.info-card.role-usuario:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 50px rgba(40, 167, 69, 0.15);
+    border-color: rgba(40, 167, 69, 0.4);
+}
+
+.info-card.role-usuario::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: linear-gradient(90deg, #28a745, #218838);
+}
+
+.info-icon {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #28a745, #218838);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 6px 20px rgba(40, 167, 69, 0.25);
+    transition: all 0.4s ease;
+}
+
+.info-card.role-usuario:hover .info-icon {
+    transform: rotate(360deg) scale(1.1);
+    box-shadow: 0 10px 30px rgba(40, 167, 69, 0.35);
+}
+
+.info-icon i {
+    font-size: 36px;
+    color: white;
+}
+
+.info-content {
+    flex: 1;
+}
+
+.info-content h3 {
+    margin: 0 0 12px 0;
+    font-size: 28px;
+    font-weight: 700;
+    color: #2c3e50;
+    letter-spacing: -0.5px;
+}
+
+.info-content p {
+    margin: 0 0 20px 0;
+    font-size: 16px;
+    color: #555;
+    line-height: 1.6;
+}
+
+.info-features {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.info-features .feature {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 18px;
+    background: rgba(40, 167, 69, 0.08);
+    border-radius: 25px;
+    font-size: 14px;
+    color: #444;
+    transition: all 0.3s ease;
+    border-left: 3px solid #28a745;
+}
+
+.info-features .feature:hover {
+    background: rgba(40, 167, 69, 0.15);
+    transform: translateX(5px);
+}
+
+.info-features .feature i {
+    font-size: 18px;
+    color: #28a745;
+}
+
+
+/* ========================================
+   14. ANIMACIONES
+   ======================================== */
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ========================================
+   15. RESPONSIVE - TABLETS (max-width: 1024px)
+   ======================================== */
+
+@media (max-width: 1024px) {
+    /* Gestión de Ofertas */
+    .gestion-ofertas-card {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 25px;
+        padding: 30px;
+    }
+    
+    .gestion-ofertas-icon {
+        margin: 0 auto;
+    }
+    
+    .gestion-ofertas-stats {
+        justify-content: center;
+    }
+    
+    .btn-gestion-moderno {
+        justify-self: center;
+        min-width: 180px;
+    }
+
+    /* Info Usuario */
+    .info-card.role-usuario {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .info-icon {
+        margin: 0 auto;
+    }
+
+    .info-features {
+        justify-content: center;
+    }
+
+    /* Ranking */
+    .ranking {
+        padding: 15px;
+    }
+    
+    .card-ranking {
+        padding: 20px 25px;
+    }
+    
+    .ranking-puesto {
+        width: 60px;
+        height: 60px;
+        font-size: 20px;
+        margin-right: 20px;
+    }
+    
+    .ranking-categoria h2 {
+        font-size: 20px;
+    }
+    
+    .participants img {
+        width: 40px;
+        height: 40px;
+    }
+}
+
+/* Deshabilitar efectos complejos en tablets y dispositivos táctiles */
+@media (max-width: 1024px), (hover: none) {
+    .parent > div::before,
+    .parent > div::after,
+    .activity-link::before {
+        display: none !important;
+    }
+    
+    .parent > div:hover {
+        transform: none !important;
+    }
+    
+    .overlay {
+        background: rgba(51, 140, 51, 0.85) !important;
+        backdrop-filter: none !important;
+    }
+    
+    .parent > div:hover .overlay {
+        opacity: 1 !important;
+        transform: none !important;
+        background: rgba(51, 140, 51, 0.9) !important;
+    }
+    
+    .parent > div:hover .overlay h3 {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+    
+    .card-ranking:hover {
+        transform: none !important;
+    }
+    
+    .participants img:hover {
+        transform: none !important;
+    }
+}
+
+
+/* ========================================
+   16. RESPONSIVE - MÓVILES (max-width: 768px)
+   ======================================== */
+
+@media (max-width: 768px) {
+    /* Gestión de Ofertas */
+    .gestion-ofertas-section {
+        margin: 40px auto 20px;
+        padding: 0 15px;
+    }
+    
+    .gestion-ofertas-card {
+        padding: 25px;
+        border-radius: 16px;
+    }
+    
+    .gestion-ofertas-content h3 {
+        font-size: 24px;
+    }
+    
+    .gestion-ofertas-content p {
+        font-size: 15px;
+    }
+    
+    .gestion-ofertas-stats {
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+    }
+    
+    .gestion-ofertas-stats .stat {
+        width: 100%;
+        max-width: 250px;
+        justify-content: center;
+    }
+    
+    .btn-gestion-moderno {
+        width: 100%;
+        max-width: 300px;
+        padding: 14px 28px;
+        font-size: 15px;
+    }
+
+    /* Info Usuario */
+    .info-usuario-section {
+        margin: 40px auto 20px;
+        padding: 0 15px;
+    }
+
+    .info-card.role-usuario {
+        padding: 25px;
+        border-radius: 16px;
+    }
+
+    .info-content h3 {
+        font-size: 24px;
+    }
+
+    .info-content p {
+        font-size: 15px;
+    }
+
+    .info-features {
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .info-features .feature {
+        width: 100%;
+        max-width: 250px;
+        justify-content: center;
+    }
+
+    /* Grid de Categorías */
+    .parent {
+        grid-template-columns: repeat(6, 1fr);
+    }
+    
+    .div1, .div2, .div3, .div4, .div5, 
+    .div6, .div7, .div8, .div9, .div10 {
+        grid-column: span 3;
+    }
+    
+    .parent > div::before {
+        display: none;
+    }
+    
+    .overlay {
+        padding: 15px 8px 8px 8px;
+    }
+    
+    .overlay h3 {
+        font-size: 14px;
+    }
+    
+    /* Ranking */
+    .ranking {
+        gap: 15px;
+        padding: 10px;
+    }
+    
+    .card-ranking {
+        padding: 15px 20px;
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+    }
+    
+    .ranking-item {
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+        width: 100%;
+    }
+    
+    .ranking-puesto {
+        width: 50px;
+        height: 50px;
+        font-size: 18px;
+        margin-right: 0;
+    }
+    
+    .ranking-categoria h2 {
+        font-size: 18px;
+    }
+    
+    .ranking-categoria p {
+        font-size: 14px;
+    }
+    
+    .participants {
+        margin-left: 0;
+        align-self: center;
+    }
+    
+    .participants img {
+        width: 35px;
+        height: 35px;
+    }
+    
+    .card-ranking::after {
+        display: none;
+    }
+}
+
+
+/* ========================================
+   17. RESPONSIVE - MÓVILES PEQUEÑOS (max-width: 480px)
+   ======================================== */
+
+@media (max-width: 480px) {
+    /* Gestión de Ofertas */
+    .gestion-ofertas-section {
+        margin: 30px auto 15px;
+        padding: 0 10px;
+    }
+    
+    .gestion-ofertas-card {
+        padding: 20px;
+        border-radius: 14px;
+    }
+    
+    .gestion-ofertas-icon {
+        width: 70px;
+        height: 70px;
+    }
+    
+    .gestion-ofertas-icon i {
+        font-size: 28px;
+    }
+    
+    .gestion-ofertas-content h3 {
+        font-size: 22px;
+    }
+    
+    .gestion-ofertas-content p {
+        font-size: 14px;
+    }
+
+    /* Info Usuario */
+    .info-usuario-section {
+        margin: 30px auto 15px;
+        padding: 0 10px;
+    }
+
+    .info-card.role-usuario {
+        padding: 20px;
+        border-radius: 14px;
+    }
+
+    .info-icon {
+        width: 70px;
+        height: 70px;
+    }
+
+    .info-icon i {
+        font-size: 28px;
+    }
+
+    .info-content h3 {
+        font-size: 22px;
+    }
+
+    .info-content p {
+        font-size: 14px;
+    }
+
+    /* Grid de Categorías */
+    .parent {
+        grid-template-columns: repeat(2, 1fr);
+        grid-auto-rows: 160px;
+        gap: 12px;
+        padding: 15px;
+    }
+    
+    .div1, .div2, .div3, .div4, .div5, 
+    .div6, .div7, .div8, .div9, .div10 {
+        grid-column: span 1;
+    }
+    
+    .parent > div {
+        height: 160px;
+    }
+    
+    .overlay {
+        padding: 12px 6px 6px 6px;
+    }
+    
+    .overlay h3 {
+        font-size: 10px;
+    }
+    
+    /* Ranking */
+    .ranking {
+        gap: 12px;
+        padding: 5px;
+    }
+    
+    .card-ranking {
+        padding: 12px 15px;
+        border-radius: 12px;
+    }
+    
+    .ranking-puesto {
+        width: 45px;
+        height: 45px;
+        font-size: 16px;
+    }
+
+    .ranking-categoria {
+        display: flex;
+        flex-direction: column;
+    }
+    
+    .ranking-categoria h2 {
+        font-size: 16px;
+    }
+    
+    .ranking-categoria p {
+        font-size: 13px;
+    }
+    
+    .participants img {
+        width: 32px;
+        height: 32px;
+        border-width: 2px;
+    }
+}
+
+
+/* ========================================
+   18. ACCESIBILIDAD
+   ======================================== */
+
+/* Para usuarios que prefieren movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+    
+    .parent > div,
+    .card-ranking,
+    .participants img {
+        transition: none !important;
+    }
+}
+
+
+/* ========================================
+   19. OPTIMIZACIÓN PARA FIREFOX
+   ======================================== */
+
+@-moz-document url-prefix() {
+    .parent > div,
+    .activity-link img,
+    .card-ranking {
+        transform: none;
+    }
+}

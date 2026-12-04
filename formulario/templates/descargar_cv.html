@@ -1,0 +1,106 @@
+{% extends "base/base_estilo2.html" %}
+{% load static %}
+{% block title %}Empleo Malagueño - CV Generado{% endblock %}
+
+{% block estilo1_css_extra %}
+  <link rel="stylesheet" href="{% static 'css/pages/descargar_cv.css' %}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+{% endblock %}
+
+{% block contenido_principal %}
+
+<div class="descargar-wrapper">
+  <!-- Contenedor principal -->
+  <div class="success-container">
+    <!-- Icono de éxito animado -->
+    <div class="success-icon">
+      <i class="fas fa-check-circle"></i>
+      <div class="success-pulse"></div>
+    </div>
+
+    <!-- Título principal -->
+    <h1 class="success-title">
+      <span class="success-title-main">¡Información Guardada!</span>
+      <span class="success-title-sub">Tu CV está listo para descargar</span>
+    </h1>
+
+    <!-- Mensaje descriptivo -->
+    <p class="success-message">
+      Felicitaciones <strong>{{ curriculum.nombre }} {{ curriculum.apellido }}</strong>, 
+      tu currículum ha sido generado exitosamente. 
+      {% if pdf_generado %}
+      <span class="text-success"><i class="fas fa-check"></i> El PDF fue creado automáticamente.</span>
+      {% endif %}
+    </p>
+
+    <!-- Detalles del CV (opcional) -->
+    <div class="cv-details-card">
+      <div class="cv-details-header">
+        <i class="fas fa-file-pdf"></i>
+        <h3>CV Generado</h3>
+      </div>
+      <div class="cv-details-body">
+        <div class="detail-row">
+          <span class="detail-label">Nombre:</span>
+          <span class="detail-value">{{ curriculum.nombre }} {{ curriculum.apellido }}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Estado:</span>
+          <span class="detail-value">
+            {% if pdf_generado %}
+              <span class="text-success"><i class="fas fa-check-circle"></i> PDF disponible</span>
+            {% else %}
+              <span class="text-warning"><i class="fas fa-exclamation-triangle"></i> Error al generar PDF</span>
+            {% endif %}
+          </span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Generado el:</span>
+          <span class="detail-value">{% now "d/m/Y" %} a las {% now "H:i" %}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Botones de acción - SOLO DOS -->
+    <div class="action-buttons">
+      {% if pdf_generado %}
+        <a href="{% url 'descargar_cv_pdf' curriculum.id %}" class="btn-download">
+          <i class="fas fa-download"></i>
+          <span>Descargar CV en PDF</span>
+        </a>
+      {% else %}
+        <a href="{% url 'descargar_cv_pdf' curriculum.id %}" class="btn-download">
+          <i class="fas fa-file-export"></i>
+          <span>Generar y Descargar PDF</span>
+        </a>
+      {% endif %}
+      
+      <a href="/" class="btn-home">
+        <i class="fas fa-home"></i>
+        <span>Volver al Inicio</span>
+      </a>
+    </div>
+
+    <!-- Información adicional simplificada -->
+    <div class="additional-info">
+      <div class="info-tip">
+        <i class="fas fa-lightbulb"></i>
+        <p>Recomendación: Guarda el PDF en tu computadora y compártelo con los empleadores.</p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts_extra %}
+<script>
+  // Animación simple del icono
+  document.addEventListener('DOMContentLoaded', function() {
+    const successIcon = document.querySelector('.success-icon');
+    
+    setTimeout(() => {
+      successIcon.classList.add('animated');
+    }, 300);
+  });
+</script>
+{% endblock %}

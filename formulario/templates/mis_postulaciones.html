@@ -1,0 +1,336 @@
+{% extends 'base/base_estilo3.html' %}
+{% block contenido_principal %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/pages/mis_postulaciones.css' %}">
+{% endblock %}
+
+<div class="pagina-postulaciones">
+
+  <!-- ===== HEADER ===== -->
+  <div class="encabezado-pagina">
+    <div class="encabezado-izquierda">
+      <div class="encabezado-icono">
+        <i class="fas fa-briefcase"></i>
+      </div>
+      <div>
+        <h2 class="encabezado-titulo">Mis Postulaciones</h2>
+        {% if postulaciones %}
+          <p class="encabezado-subtitulo">
+            {{ paginator.count }} postulación{{ paginator.count|pluralize:"es" }} registrada{{ paginator.count|pluralize:"s" }}
+          </p>
+        {% else %}
+          <p class="encabezado-subtitulo">Todavía no te postulaste a ninguna oferta</p>
+        {% endif %}
+      </div>
+    </div>
+    <a href="{% url 'ofertas_laborales' %}" class="boton-ver-ofertas">
+      <i class="fas fa-search"></i>
+      <span>Ver ofertas</span>
+      <i class="fas fa-arrow-right fa-xs"></i>
+    </a>
+    <!-- Agregar después del encabezado o en la barra de estadísticas -->
+    <div class="enlace-archivadas">
+      <a href="{% url 'postulaciones_archivadas' %}" class="enlace-archivo">
+        <i class="fas fa-archive"></i>
+        Ver archivadas ({{ total_archivadas }})
+      </a>
+    </div>
+  </div>
+ 
+  <!-- ===== MENSAJES ===== -->
+  {% if messages %}
+    {% for m in messages %}
+      <div class="alerta alerta-{{ m.tags }}">
+        {% if m.tags == 'success' %}<i class="fas fa-check-circle"></i>
+        {% elif m.tags == 'warning' %}<i class="fas fa-exclamation-triangle"></i>
+        {% elif m.tags == 'error' %}<i class="fas fa-times-circle"></i>
+        {% else %}<i class="fas fa-info-circle"></i>{% endif %}
+        <span>{{ m }}</span>
+        <button class="alerta-cerrar" onclick="this.parentElement.remove()">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+    {% endfor %}
+  {% endif %}
+
+  {% if postulaciones %}
+
+    <!-- ===== ESTADÍSTICAS RÁPIDAS ===== -->
+    <div class="barra-estadisticas">
+      <div class="estadistica-item">
+        <span class="estadistica-numero">{{ paginator.count }}</span>
+        <span class="estadistica-etiqueta">Total</span>
+      </div>
+      <div class="estadistica-separador"></div>
+      <div class="estadistica-item">
+        <span class="estadistica-numero estadistica-pendiente">{{ postulaciones_pendientes }}</span>
+        <span class="estadistica-etiqueta">Pendientes</span>
+      </div>
+      <div class="estadistica-separador"></div>
+      <div class="estadistica-item">
+        <span class="estadistica-numero estadistica-revision">{{ postulaciones_revision }}</span>
+        <span class="estadistica-etiqueta">En revisión</span>
+      </div>
+      <div class="estadistica-separador"></div>
+      <div class="estadistica-item">
+        <span class="estadistica-numero estadistica-contratado">{{ postulaciones_contratado }}</span>
+        <span class="estadistica-etiqueta">Contratado</span>
+      </div>
+    </div>
+
+    <!-- ===== LISTA ===== -->
+    <div class="lista-postulaciones">
+      {% for p in postulaciones %}
+      <div class="tarjeta-postulacion estado-{{ p.estado }}">
+
+        <!-- Línea de color lateral según estado -->
+        <div class="tarjeta-borde-estado"></div>
+
+        <!-- Logo empresa -->
+        <div class="tarjeta-logo-empresa">
+          {% if p.oferta.logo_empresa %}
+            <img src="{{ p.oferta.logo_empresa.url }}" alt="Logo">
+          {% else %}
+            <div class="logo-placeholder">
+              <i class="fas fa-building"></i>
+            </div>
+          {% endif %}
+        </div>
+
+        <!-- Info principal -->
+        <div class="tarjeta-contenido">
+          <div class="oferta-titulo">{{ p.oferta.titulo|truncatechars:50 }}</div>
+          <div class="oferta-detalles">
+            <span><i class="fas fa-building"></i> {{ p.oferta.empresa|truncatechars:30 }}</span>
+            {% if p.oferta.ubicacion %}
+              <span><i class="fas fa-map-marker-alt"></i> {{ p.oferta.ubicacion|truncatechars:25 }}</span>
+            {% endif %}
+            <span><i class="fas fa-tag"></i> {{ p.oferta.get_categoria_display }}</span>
+          </div>
+
+          <!-- Barra de progreso del proceso -->
+          {% if p.estado != 'rechazado' %}
+          <div class="progreso-proceso">
+            <div class="progreso-pasos">
+              <div class="paso {% if p.estado == 'pendiente' or p.estado == 'en_revision' or p.estado == 'preseleccionado' or p.estado == 'contratado' %}paso-activo{% endif %}" title="Postulado">
+                <span>1</span>
+              </div>
+              <div class="paso-linea {% if p.estado == 'en_revision' or p.estado == 'preseleccionado' or p.estado == 'contratado' %}linea-completada{% endif %}"></div>
+              <div class="paso {% if p.estado == 'en_revision' or p.estado == 'preseleccionado' or p.estado == 'contratado' %}paso-activo{% endif %}" title="En revisión">
+                <span>2</span>
+              </div>
+              <div class="paso-linea {% if p.estado == 'preseleccionado' or p.estado == 'contratado' %}linea-completada{% endif %}"></div>
+              <div class="paso {% if p.estado == 'preseleccionado' or p.estado == 'contratado' %}paso-activo{% endif %}" title="Preseleccionado">
+                <span>3</span>
+              </div>
+              <div class="paso-linea {% if p.estado == 'contratado' %}linea-completada{% endif %}"></div>
+              <div class="paso {% if p.estado == 'contratado' %}paso-activo{% endif %}" title="Contratado">
+                <span>4</span>
+              </div>
+            </div>
+            <div class="progreso-etiquetas">
+              <span>Postulado</span>
+              <span>Revisión</span>
+              <span>Preselec.</span>
+              <span>Contratado</span>
+            </div>
+          </div>
+          {% else %}
+          <div class="mensaje-rechazado">
+            <i class="fas fa-times-circle"></i> Esta postulación no avanzó
+          </div>
+          {% endif %}
+        </div>
+
+        <!-- Columna derecha: fecha + estado + acción -->
+        <div class="tarjeta-acciones">
+          <div class="fecha-postulacion">
+            <i class="far fa-calendar-alt"></i>
+            {{ p.fecha_postulacion|date:"d/m/Y" }}
+          </div>
+
+          <span class="etiqueta-estado estado-etiqueta-{{ p.estado }}">
+            {% if p.estado == 'pendiente' %}<i class="far fa-clock"></i> Pendiente
+            {% elif p.estado == 'en_revision' %}<i class="far fa-eye"></i> En revisión
+            {% elif p.estado == 'preseleccionado' %}<i class="fas fa-star"></i> Preseleccionado
+            {% elif p.estado == 'contratado' %}<i class="fas fa-check-circle"></i> Contratado
+            {% elif p.estado == 'rechazado' %}<i class="fas fa-times-circle"></i> Rechazado
+            {% endif %}
+          </span>
+
+          {% if p.estado == 'pendiente' %}
+          <form method="post" action="{% url 'cancelar_postulacion' p.id %}" class="formulario-cancelar">
+            {% csrf_token %}
+            <button type="submit" class="boton-cancelar"
+                    onclick="return confirm('¿Cancelar esta postulación?')">
+              <i class="fas fa-times"></i> Cancelar
+            </button>
+          </form>
+          {% endif %}
+        </div>
+
+      </div>
+      {% endfor %}
+    </div>
+
+    <!-- ===== PAGINACIÓN ===== -->
+    {% if paginator.num_pages > 1 %}
+    <div class="paginacion">
+      <div class="paginacion-info">
+        Mostrando {{ page_obj.start_index }}–{{ page_obj.end_index }} de {{ paginator.count }}
+      </div>
+      <div class="paginacion-controles">
+        {% if page_obj.has_previous %}
+          <a href="?page={{ page_obj.previous_page_number }}" class="paginacion-boton">
+            <i class="fas fa-chevron-left"></i>
+          </a>
+        {% else %}
+          <span class="paginacion-boton deshabilitado"><i class="fas fa-chevron-left"></i></span>
+        {% endif %}
+
+        {% for num in paginator.page_range %}
+          {% if page_obj.number == num %}
+            <span class="paginacion-numero activo">{{ num }}</span>
+          {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+            <a href="?page={{ num }}" class="paginacion-numero">{{ num }}</a>
+          {% endif %}
+        {% endfor %}
+
+        {% if page_obj.has_next %}
+          <a href="?page={{ page_obj.next_page_number }}" class="paginacion-boton">
+            <i class="fas fa-chevron-right"></i>
+          </a>
+        {% else %}
+          <span class="paginacion-boton deshabilitado"><i class="fas fa-chevron-right"></i></span>
+        {% endif %}
+      </div>
+    </div>
+    {% endif %}
+
+  {% else %}
+    <!-- ===== ESTADO VACÍO ===== -->
+    <div class="sin-postulaciones">
+      <div class="sin-postulaciones-icono">
+        <i class="fas fa-folder-open"></i>
+      </div>
+      <h4 class="sin-postulaciones-titulo">No tenés postulaciones aún</h4>
+      <p class="sin-postulaciones-texto">Explorá las ofertas disponibles y postulate a la que más te interese.</p>
+      <a href="{% url 'ofertas_laborales' %}" class="boton-primario">
+        <i class="fas fa-search"></i> Explorar ofertas
+      </a>
+    </div>
+  {% endif %}
+
+</div>
+
+<!-- Botón flotante ayuda -->
+<button class="boton-ayuda-flotante" id="botonAbrirModal" title="Ayuda sobre estados">
+  <i class="fas fa-question"></i>
+</button>
+
+<!-- Modal estados informativos (sin Bootstrap) -->
+<div class="modal-overlay" id="modalEstados" aria-hidden="true" role="dialog" aria-labelledby="modalEstadosTitulo">
+  <div class="modal-estados">
+    <div class="modal-estados-encabezado">
+      <i class="fas fa-info-circle"></i>
+      <span id="modalEstadosTitulo">¿Qué significa cada estado?</span>
+      <button type="button" class="modal-boton-cerrar" id="botonCerrarModal" aria-label="Cerrar">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <div class="modal-estados-cuerpo">
+
+      <div class="estado-info-item">
+        <span class="etiqueta-estado estado-etiqueta-pendiente">
+          <i class="far fa-clock"></i> Pendiente
+        </span>
+        <div class="estado-info-descripcion">
+          <strong>Tu postulación fue recibida.</strong>
+          <small>Estamos esperando que el empleador la revise. Podés cancelarla si cambiás de opinión.</small>
+        </div>
+      </div>
+
+      <div class="estado-info-item">
+        <span class="etiqueta-estado estado-etiqueta-en_revision">
+          <i class="far fa-eye"></i> En revisión
+        </span>
+        <div class="estado-info-descripcion">
+          <strong>El empleador está evaluando tu perfil.</strong>
+          <small>Tu CV y datos están siendo analizados. ¡Es un buen momento para revisar tu perfil!</small>
+        </div>
+      </div>
+
+      <div class="estado-info-item">
+        <span class="etiqueta-estado estado-etiqueta-preseleccionado">
+          <i class="fas fa-star"></i> Preseleccionado
+        </span>
+        <div class="estado-info-descripcion">
+          <strong>Pasaste a la siguiente etapa.</strong>
+          <small>Fuiste seleccionado entre los candidatos. Es probable que el empleador se contacte pronto.</small>
+        </div>
+      </div>
+
+      <div class="estado-info-item">
+        <span class="etiqueta-estado estado-etiqueta-contratado">
+          <i class="fas fa-check-circle"></i> Contratado
+        </span>
+        <div class="estado-info-descripcion">
+          <strong>¡Felicitaciones, conseguiste el trabajo!</strong>
+          <small>El proceso finalizó exitosamente. El empleador se pondrá en contacto para los próximos pasos.</small>
+        </div>
+      </div>
+
+      <div class="estado-info-item">
+        <span class="etiqueta-estado estado-etiqueta-rechazado">
+          <i class="fas fa-times-circle"></i> Rechazado
+        </span>
+        <div class="estado-info-descripcion">
+          <strong>No avanzaste en este proceso.</strong>
+          <small>No te desanimes, hay muchas otras oportunidades disponibles. ¡Seguí explorando ofertas!</small>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    const overlay      = document.getElementById('modalEstados');
+    const btnAbrir     = document.getElementById('botonAbrirModal');
+    const btnCerrar    = document.getElementById('botonCerrarModal');
+
+    function abrirModal() {
+      overlay.classList.add('modal-overlay--visible');
+      overlay.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      btnCerrar.focus();
+    }
+
+    function cerrarModal() {
+      overlay.classList.remove('modal-overlay--visible');
+      overlay.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      btnAbrir.focus();
+    }
+
+    btnAbrir.addEventListener('click', abrirModal);
+    btnCerrar.addEventListener('click', cerrarModal);
+
+    // Cerrar al hacer clic en el fondo
+    overlay.addEventListener('click', function (e) {
+      if (e.target === overlay) cerrarModal();
+    });
+
+    // Cerrar con Escape
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && overlay.classList.contains('modal-overlay--visible')) {
+        cerrarModal();
+      }
+    });
+  })();
+</script>
+
+{% endblock %}

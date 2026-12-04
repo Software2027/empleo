@@ -1,0 +1,36 @@
+# Entorno virtual
+venv/
+.venv/
+env/
+
+# Python cache y compilados
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+
+# Migraciones de Django (ignorar archivos generados, conservar __init__.py)
+**/migrations/*
+!**/migrations/__init__.py
+
+# Documentación local (Obsidian vault)
+docs/
+docs
+
+# Archivos multimedia subidos y generados
+media/
+
+# Estáticos recolectados y bases locales
+staticfiles/
+*.sqlite3
+*.log
+
+# Variables de entorno
+.env
+.env.*
+
+# Editores / Sistema Operativo
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

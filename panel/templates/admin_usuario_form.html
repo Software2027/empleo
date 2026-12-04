@@ -1,0 +1,333 @@
+{% extends "base/base_estilo2.html" %}
+{% load static %}
+
+{% block title %}{{ titulo }} - Panel Admin{% endblock %}
+
+{% block estilo1_css_extra %}
+<link rel="stylesheet" href="{% static 'css/pages/admin_usuario_form.css' %}">
+{% endblock %}
+
+{% block contenido_principal %}
+<div class="usuario-form-container">
+    <div class="usuario-header">
+        <div class="usuario-header-content">
+            <h1 class="usuario-title">
+                <span class="usuario-icon">
+                    <i class="fas fa-user-edit"></i>
+                </span>
+                {{ titulo }}
+            </h1>
+            <p class="usuario-subtitle">
+                {% if es_creacion %}
+                    Completa los datos básicos del usuario.
+                {% else %}
+                    Edita los datos del usuario
+                {% endif %}
+            </p>
+        </div>
+    </div>
+
+    <form method="post" enctype="multipart/form-data" class="usuario-form" id="usuarioForm">
+        {% csrf_token %}
+
+        <div class="form-grid">
+            <!-- Columna principal -->
+            <div class="form-main-column">
+                <!-- Datos Básicos -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <div class="section-icon">
+                            <i class="fas fa-info-circle"></i>
+                        </div>
+                        <div class="section-title">
+                            <h3>Datos Básicos</h3>
+                            <p>Información principal del usuario</p>
+                        </div>
+                    </div>
+                    
+                    <div class="section-content">
+                        <div class="form-row">
+                            <div class="form-group half-width">
+                                <label for="{{ form.username.id_for_label }}" class="form-label">
+                                    <span class="label-text">Nombre de usuario</span>
+                                    <span class="required">*</span>
+                                </label>
+                                <div class="input-container">
+                                    <i class="fas fa-user input-icon"></i>
+                                    {{ form.username }}
+                                </div>
+                                {% if form.username.errors %}
+                                    <div class="error-message">{{ form.username.errors }}</div>
+                                {% endif %}
+                            </div>
+                            
+                            <div class="form-group half-width">
+                                <label for="{{ form.email.id_for_label }}" class="form-label">
+                                    <span class="label-text">Email</span>
+                                    <span class="required">*</span>
+                                </label>
+                                <div class="input-container">
+                                    <i class="fas fa-envelope input-icon"></i>
+                                    {{ form.email }}
+                                </div>
+                                {% if form.email.errors %}
+                                    <div class="error-message">{{ form.email.errors }}</div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        
+                        <!-- Parte modificada del template - Sección del Rol -->
+
+                        <div class="form-row">
+                            <div class="form-group half-width">
+                                <label for="{{ form.role.id_for_label }}" class="form-label">
+                                    <span class="label-text">Rol</span>
+                                    <span class="required">*</span>
+                                </label>
+                                <div class="select-container">
+                                    {{ form.role }}
+                                </div>
+                                {% if form.role.errors %}
+                                    <div class="error-message">{{ form.role.errors }}</div>
+                                {% endif %}
+                                
+                                <!-- Mensajes según el contexto -->
+                                {% if not es_creacion %}
+                                    <small class="help-text role-disabled-msg">
+                                        <i class="fas fa-lock"></i> El rol no se puede modificar en edición.
+                                    </small>
+                                {% endif %}
+                                
+                                {% if es_admin and not es_creacion %}
+                                    <div class="alert-warning" style="margin-top: 10px; padding: 8px; background: #fff3cd; border-left: 3px solid #ffc107; border-radius: 4px;">
+                                        <i class="fas fa-shield-alt"></i>
+                                        <small>Los administradores no pueden ser editados por seguridad.</small>
+                                    </div>
+                                {% endif %}
+                            </div>
+                            
+                            <div class="form-group half-width">
+                                <div class="toggle-container">
+                                    <div class="toggle-switch">
+                                        {{ form.activo }}
+                                        <label for="{{ form.activo.id_for_label }}" class="toggle-slider"></label>
+                                    </div>
+                                    <label class="toggle-label" for="{{ form.activo.id_for_label }}">
+                                        Usuario activo
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group half-width">
+                                <label for="{{ form.password.id_for_label }}" class="form-label">
+                                    <span class="label-text">Contraseña</span>
+                                    {% if es_creacion %}
+                                        <span class="required">*</span>
+                                    {% else %}
+                                        <span class="optional">(Opcional)</span>
+                                    {% endif %}
+                                </label>
+                                <div class="input-container">
+                                    <i class="fas fa-lock input-icon"></i>
+                                    {{ form.password }}
+                                    <i class="fas fa-eye-slash password-toggle"></i>
+                                </div>
+                                {% if form.password.help_text %}
+                                    <small class="help-text">{{ form.password.help_text }}</small>
+                                {% endif %}
+                            </div>
+                            
+                            <div class="form-group half-width">
+                                <label for="{{ form.confirm_password.id_for_label }}" class="form-label">
+                                    <span class="label-text">Confirmar contraseña</span>
+                                    {% if es_creacion %}
+                                        <span class="required">*</span>
+                                    {% else %}
+                                        <span class="optional">(Opcional)</span>
+                                    {% endif %}
+                                </label>
+                                <div class="input-container">
+                                    <i class="fas fa-lock input-icon"></i>
+                                    {{ form.confirm_password }}
+                                    <i class="fas fa-eye-slash password-toggle"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Columna lateral -->
+            <div class="form-side-column">
+                <!-- Imagen de Perfil -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <div class="section-icon">
+                            <i class="fas fa-image"></i>
+                        </div>
+                        <div class="section-title">
+                            <h3>Imagen de Perfil</h3>
+                            <p>Foto del usuario</p>
+                        </div>
+                    </div>
+                    
+                    <div class="section-content">
+                        <div style="display: none;">
+                            {{ form.imagen }}
+                        </div>
+                        
+                        <div class="form-group full-width">
+                            <label class="form-label">
+                                <span class="label-text">Foto de perfil</span>
+                                <span class="optional">(Opcional)</span>
+                            </label>
+                            <div class="file-upload-container">
+                                <input type="file" name="imagen_personalizada" id="imagen_personalizada" accept="image/*" class="file-input-custom">
+                                <div class="file-upload-preview" id="perfil-preview">
+                                    {% if usuario_editar and usuario_editar.imagen %}
+                                        <div class="image-preview-container">
+                                            <img src="{{ usuario_editar.imagen.url }}" alt="Imagen actual" class="preview-image">
+                                            <div class="file-info">
+                                                <div class="file-name">Imagen actual</div>
+                                                <button type="button" class="remove-image-btn" id="removeImageBtn">
+                                                    <i class="fas fa-trash-alt"></i> Eliminar imagen
+                                                </button>
+                                            </div>
+                                        </div>
+                                    {% else %}
+                                        <i class="fas fa-user-circle"></i>
+                                        <span class="file-text">Subir imagen</span>
+                                        <span class="file-help">PNG, JPG, GIF, WEBP (max. 5MB)</span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <input type="hidden" name="eliminar_imagen" id="eliminar_imagen" value="">
+                    </div>
+                </div>
+
+                <!-- PERMISOS - SOLO PARA USUARIOS ROL "usuario" EN EDICIÓN -->
+                {% if perm_form and not es_creacion and usuario_editar.role == 'usuario' %}
+                <div class="form-section" id="permisosSection">
+                    <div class="section-header">
+                        <div class="section-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <div class="section-title">
+                            <h3>Permisos por Categoría</h3>
+                            <p>Selecciona qué categorías puede ver este usuario</p>
+                        </div>
+                    </div>
+                    
+                    <div class="section-content">
+                        <!-- Checkbox TODAS -->
+                        <div class="form-group full-width">
+                            <div class="toggle-container">
+                                <div class="toggle-switch">
+                                    {{ perm_form.todas_categorias }}
+                                    <label for="{{ perm_form.todas_categorias.id_for_label }}" class="toggle-slider"></label>
+                                </div>
+                                <label class="toggle-label" for="{{ perm_form.todas_categorias.id_for_label }}">
+                                    <strong>Todas las categorías</strong>
+                                    <span class="toggle-help">El usuario podrá ver todas las categorías disponibles</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="permiso-divider" id="dividerEspecificas">─ O selecciona categorías específicas ─</div>
+                        
+                        <!-- Grid de categorías -->
+                        <div class="permisos-grid" id="permisosGrid">
+                            {% for field in perm_form %}
+                                {% if field.name != 'todas_categorias' %}
+                                    <label class="checkbox-label">
+                                        {{ field }}
+                                        <span class="checkbox-text">{{ field.label }}</span>
+                                    </label>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                        
+                        {% if perm_form.non_field_errors %}
+                            <div class="error-message" style="margin-top: 15px;">
+                                {{ perm_form.non_field_errors }}
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endif %}
+                
+                <!-- Mensaje para ADMINISTRADORES -->
+                {% if not es_creacion and usuario_editar.role == 'admin' %}
+                <div class="form-section">
+                    <div class="section-header">
+                        <div class="section-icon">
+                            <i class="fas fa-crown"></i>
+                        </div>
+                        <div class="section-title">
+                            <h3>Administrador</h3>
+                            <p>Acceso completo al sistema</p>
+                        </div>
+                    </div>
+                    <div class="section-content">
+                        <div class="alert-info">
+                            <i class="fas fa-info-circle"></i>
+                            <div class="alert-content">
+                                <strong>Acceso Ilimitado</strong>
+                                Los administradores tienen acceso a todas las categorías sin restricciones.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+                
+                <!-- Mensaje para EMPRESARIOS -->
+                {% if not es_creacion and usuario_editar.role == 'empresario' %}
+                <div class="form-section">
+                    <div class="section-header">
+                        <div class="section-icon">
+                            <i class="fas fa-briefcase"></i>
+                        </div>
+                        <div class="section-title">
+                            <h3>Empresario</h3>
+                            <p>Gestión de ofertas laborales</p>
+                        </div>
+                    </div>
+                    <div class="section-content">
+                        <div class="alert-info">
+                            <i class="fas fa-info-circle"></i>
+                            <div class="alert-content">
+                                <strong>Sin acceso a CVs</strong>
+                                Los empresarios no pueden ver los CVs de candidatos, solo gestionar sus ofertas laborales.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Acciones -->
+        <div class="form-actions">
+            <div class="action-buttons">
+                <a href="{% url 'admin_usuarios' %}" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i>
+                    <span>Cancelar</span>
+                </a>
+                
+                <button type="submit" class="btn btn-primary" id="submitBtn">
+                    <i class="fas fa-save"></i>
+                    <span>{% if es_creacion %}Crear Usuario{% else %}Guardar Cambios{% endif %}</span>
+                </button>
+            </div>
+        </div>
+    </form>
+</div>
+{% endblock %}
+
+{% block scripts_extra %}
+<script src="{% static 'js/admin_usuario_form.js' %}"></script>
+{% endblock %}

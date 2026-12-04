@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>{% block title %}Portal de Empleo Malagueño{% endblock %}</title>
+    {% load static %}
+    <link rel="icon" type="image/png" href="{% static 'IMG/Logo_Iso_color.png' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Archivos CSS -->
+    {% block estilo1_css_extra %}{% endblock %}
+    <link rel="stylesheet" href="{% static 'css/headers/header_2.css' %}">
+    <link rel="stylesheet" href="{% static 'css/footers/footer_2.css' %}">
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <link rel="stylesheet" href="{% static 'css/mensajes.css' %}">
+    
+    <!-- Archivos JS -->
+    {% block scripts_extra %}{% endblock %}
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="{% static 'js/header_desplegable.js' %}"></script>
+    <script src="{% static 'js/mensajes.js' %}"></script>
+</head>
+<body>
+    {% include 'mensajes.html' %}
+    <div class="contenedor-principal">
+        {% block header %}
+            {% include "headers/header_2.html" %}
+        {% endblock %}
+
+        <main class="contenido-principal">
+            {% block contenido_principal %}{% endblock %}
+        </main>
+
+        {% block footer %}
+            {% include "footers/footer_2.html" %}
+        {% endblock %}
+    </div>
+</body> 
+</html> 

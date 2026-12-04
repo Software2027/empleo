@@ -1,0 +1,194 @@
+/* Estilos para footer - COMPACTO */
+.footer-estilo1 {
+    background: linear-gradient(135deg, #2a7a2a 0%, #338C33 50%, #2a7a2a 100%);
+    color: white;
+    padding: 2rem 1.5rem 1.5rem;
+    text-align: center;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Efecto decorativo superior - más sutil */
+.footer-estilo1::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, 
+        rgba(255,255,255,0) 0%, 
+        rgba(255,255,255,0.6) 50%, 
+        rgba(255,255,255,0) 100%);
+    z-index: 1;
+}
+
+/* Contenedor principal compacto */
+.footer-estilo1 > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* Primera fila - Información compacta */
+.fila-footer-1 {
+    padding: 0.5rem;
+    max-width: 700px;
+    margin: 0 auto 0.5rem;
+}
+
+.fila-footer-1 h3 {
+    font-size: 1.4rem;
+    margin-bottom: 0.8rem;
+    font-weight: 600;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    letter-spacing: 0.3px;
+}
+
+.fila-footer-1 p {
+    font-size: 0.9rem;
+    font-weight: 300;
+    line-height: 1.5;
+    opacity: 0.95;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+/* Segunda fila - Logo compacto */
+.fila-footer-2 {
+    padding: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+.fila-footer-2 img {
+    height: 60px;
+    width: auto;
+    filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.2));
+    transition: all 0.3s ease;
+}
+
+.fila-footer-2 img:hover {
+    transform: scale(1.05);
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.25));
+}
+
+/* Línea divisoria sutil */
+.fila-footer-1::after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.3);
+    margin: 0.8rem auto;
+}
+
+/* Responsive Design Compacto */
+@media (max-width: 768px) {
+    .footer-estilo1 {
+        padding: 1.5rem 1rem 1rem;
+        min-height: 180px;
+    }
+
+    .fila-footer-1 {
+        padding: 0.3rem;
+        margin-bottom: 0.3rem;
+    }
+
+    .fila-footer-1 h3 {
+        font-size: 1.2rem;
+        margin-bottom: 0.6rem;
+    }
+
+    .fila-footer-1 p {
+        font-size: 0.85rem;
+        line-height: 1.4;
+        padding: 0 0.5rem;
+    }
+
+    .fila-footer-1::after {
+        margin: 0.6rem auto;
+        width: 60px;
+    }
+
+    .fila-footer-2 {
+        padding: 0.3rem;
+        margin-top: 0.3rem;
+    }
+
+    .fila-footer-2 img {
+        height: 50px;
+    }
+}
+
+@media (max-width: 480px) {
+    .footer-estilo1 {
+        padding: 1.2rem 0.8rem 0.8rem;
+        min-height: 160px;
+    }
+
+    .fila-footer-1 h3 {
+        font-size: 1.1rem;
+    }
+
+    .fila-footer-1 p {
+        font-size: 0.8rem;
+        line-height: 1.3;
+    }
+
+    .fila-footer-2 img {
+        height: 45px;
+    }
+}
+
+/* Efecto de entrada más rápido */
+.footer-estilo1 {
+    animation: slideUpCompact 0.4s ease-out;
+}
+
+@keyframes slideUpCompact {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Mejoras de accesibilidad compactas */
+@media (prefers-reduced-motion: reduce) {
+    .footer-estilo1,
+    .fila-footer-2 img {
+        animation: none;
+        transition: none;
+    }
+}
+
+/* Versión ultra compacta para pantallas muy pequeñas */
+@media (max-width: 360px) {
+    .footer-estilo1 {
+        padding: 1rem 0.5rem 0.5rem;
+        min-height: 140px;
+    }
+    
+    .fila-footer-1 h3 {
+        font-size: 1rem;
+        margin-bottom: 0.4rem;
+    }
+    
+    .fila-footer-1 p {
+        font-size: 0.75rem;
+        padding: 0 0.3rem;
+    }
+    
+    .fila-footer-2 img {
+        height: 40px;
+    }
+}

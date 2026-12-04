@@ -1,0 +1,19 @@
+{% if messages %}
+<div class="mensajes">
+    {% for message in messages %}
+    <div class="mensaje {{ message.tags }}" data-id="{{ forloop.counter }}">
+        <span class="mensaje-icono">
+            {% if message.tags == 'success' %}✓{% endif %}
+            {% if message.tags == 'error' %}✗{% endif %}
+            {% if message.tags == 'info' %}ℹ{% endif %}
+            {% if message.tags == 'warning' %}⚠{% endif %}
+            {% if not message.tags or message.tags == 'debug' %}⚙{% endif %}
+        </span>
+        <span class="mensaje-texto">{{ message }}</span>
+        <button class="mensaje-cerrar" aria-label="Cerrar mensaje" onclick="cerrarMensaje(this)">
+            &times;
+        </button>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}

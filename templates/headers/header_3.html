@@ -1,0 +1,133 @@
+{% load static %}
+<header class="header-3">
+    <nav class="nav-header">
+        <div class="nav-container">
+            <!-- SECCIÓN IZQUIERDA - LOGO Y TÍTULO -->
+            <div class="nav-logo-section">
+                <a class="nav-brand" href="#">
+                    <div class="logo-container">
+                        <img class="escudo_blanco_muni" src="{% static 'IMG/escudo_muni.png' %}" alt="Escudo Municipal">
+                    </div>
+                </a>
+                
+                <!-- Título y Subtítulo -->
+                <div class="header-title-container">
+                    <h1 class="header-title">Portal de Gestión de CV</h1>
+                    <p class="header-subtitle">Municipalidad de Malagueño - Sistema de Currículums</p>
+                </div>
+            </div>
+            
+            <!-- Botón Mobile -->
+            <button class="nav-toggle" type="button" id="navToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <!-- SECCIÓN DERECHA - MENÚ DE NAVEGACIÓN -->
+            <div class="nav-menu" id="navMenu">
+                <ul class="nav-list">
+                    <!-- Botón para volver al menú de edición -->
+                    {% if request.session.curriculum_id %}
+                    <li class="nav-item">
+                        <a class="nav-link back-to-edit-link" href="{% url 'editar_cv_menu' pk=request.session.curriculum_id %}">
+                            <div class="back-to-edit-icon">
+                                <i class="fas fa-arrow-left"></i>
+                            </div>
+                            <span class="back-to-edit-text">Volver a Mi CV</span>
+                        </a>
+                    </li>
+                    {% endif %}
+                    
+                    <!-- Enlace a Ofertas Laborales -->
+                    <li class="nav-item">
+                        <a class="nav-link ofertas-link" href="{% url 'ofertas_laborales' %}">
+                            <div class="ofertas-icon-container">
+                                <i class="fas fa-briefcase"></i>
+                                {% if request.ofertas_count and request.ofertas_count > 0 %}
+                                <span class="ofertas-badge">{{ request.ofertas_count }}</span>
+                                {% endif %}
+                            </div>
+                            <span class="ofertas-text">Ofertas Laborales</span>
+                        </a>
+                    </li>
+
+                    <!-- Enlace a Mis Postulaciones -->
+                    <li class="nav-item">
+                        <a class="nav-link postulaciones-link" href="{% url 'mis_postulaciones' %}">
+                            <div class="postulaciones-icon-container">
+                                <i class="fas fa-file-alt"></i>
+                            </div>
+                            <span class="postulaciones-text">Mis Postulaciones</span>
+                        </a>
+                    </li>
+
+                    <!-- 🔹 BOTÓN DE CERRAR SESIÓN (versión completa) -->
+                    {% if request.session.curriculum_id %}
+                    <li class="nav-item">
+                        <a class="nav-link logout-link" href="#" onclick="confirmarCerrarSesion(event)">
+                            <div class="logout-icon-container">
+                                <i class="fas fa-sign-out-alt"></i>
+                            </div>
+                            <span class="logout-text">Cerrar Sesión</span>
+                        </a>
+                    </li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<!-- Scripts -->
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const navToggle = document.getElementById('navToggle');
+        const navMenu = document.getElementById('navMenu');
+        
+        if (navToggle && navMenu) {
+            navToggle.addEventListener('click', function() {
+                navMenu.classList.toggle('nav-menu-active');
+                this.classList.toggle('nav-toggle-active');
+            });
+            
+            document.addEventListener('click', function(event) {
+                if (!navToggle.contains(event.target) && !navMenu.contains(event.target)) {
+                    navMenu.classList.remove('nav-menu-active');
+                    navToggle.classList.remove('nav-toggle-active');
+                }
+            });
+        }
+        
+        // Guardar CV ID en localStorage
+        {% if request.session.curriculum_id %}
+        localStorage.setItem('current_cv_id', '{{ request.session.curriculum_id }}');
+        {% endif %}
+    });
+
+    // Función para confirmar cierre de sesión
+    function confirmarCerrarSesion(event) {
+        event.preventDefault();
+        
+        if (confirm('¿Estás seguro que deseas cerrar la sesión?')) {
+            // Limpiar localStorage
+            localStorage.removeItem('current_cv_id');
+            
+            // Crear formulario para cerrar sesión
+            const form = document.createElement('form');
+            form.method = 'POST';
+            form.action = "{% url 'cerrar_sesion' %}";
+            
+            // Agregar CSRF token
+            const csrfToken = document.querySelector('[name=csrfmiddlewaretoken]')?.value;
+            if (csrfToken) {
+                const csrfInput = document.createElement('input');
+                csrfInput.type = 'hidden';
+                csrfInput.name = 'csrfmiddlewaretoken';
+                csrfInput.value = csrfToken;
+                form.appendChild(csrfInput);
+            }
+            
+            document.body.appendChild(form);
+            form.submit();
+        }
+    }
+</script>

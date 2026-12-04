@@ -1,0 +1,389 @@
+{% extends "base/base_estilo3.html" %}
+{% load static %}
+
+{% block title %}Editar CV - {{ curriculum.nombre }} {{ curriculum.apellido }}{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/pages/editar_cv_menu.css' %}">
+{% endblock %}
+
+{% block contenido_principal %}
+<div class="editar-cv-contenedor">
+    <div class="editar-menu-card">
+        <!-- Header con información del usuario -->
+        <div class="editar-header">
+            <div class="user-avatar-large">
+                {% if curriculum.datos_personales.imagen %}
+                    <img src="{{ curriculum.datos_personales.imagen.url }}" alt="{{ curriculum.nombre }}">
+                {% else %}
+                    <i class="fas fa-user-circle avatar-icono"></i>
+                {% endif %}
+            </div>
+            <div class="user-info">
+                <h1>{{ curriculum.nombre }} {{ curriculum.apellido }}</h1>
+                <p class="user-subtitle">
+                    {% if curriculum.datos_preferencia %}
+                        {{ curriculum.datos_preferencia.get_preferencia_display }}
+                    {% else %}
+                        Actualiza tu información profesional
+                    {% endif %}
+                </p>
+                <div class="user-details">
+                    <span class="badge verde">
+                        <i class="fas fa-id-card"></i> {{ curriculum.datos_personales.cuit_dni }}
+                    </span>
+                    <span class="badge gris">
+                        <i class="fas fa-envelope"></i> {{ curriculum.datos_personales.correo }}
+                    </span>
+                    <span class="badge {% if progreso.total >= 80 %}exito{% elif progreso.total >= 50 %}advertencia{% else %}error{% endif %}">
+                        <i class="fas fa-chart-line"></i> {{ progreso.total }}% Completado
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Progress Bar Detallada -->
+        <div class="detailed-progress">
+            <h5>
+                <i class="fas fa-chart-line"></i> Progreso de tu CV - {{ progreso.total }}% Completado
+            </h5>
+
+            <div class="progress-section">
+
+                <!-- Preferencia -->
+                <div class="progress-item">
+                    <span class="progress-label">
+                        <i class="fas fa-bullseye"></i> Preferencia
+                        <small>({{ progreso.preferencia.campos_completos }}/{{ progreso.preferencia.campos_total }})</small>
+                    </span>
+                    <div class="progress-container">
+                        <div class="progress-bar purpura" style="width: {{ progreso.preferencia.porcentaje }}%"></div>
+                    </div>
+                    <span class="progress-percent">{{ progreso.preferencia.porcentaje }}%</span>
+                </div>
+
+                <!-- Datos Personales -->
+                <div class="progress-item">
+                    <span class="progress-label">
+                        <i class="fas fa-user"></i> Datos Personales
+                        <small>({{ progreso.personales.campos_completos }}/{{ progreso.personales.campos_total }})</small>
+                    </span>
+                    <div class="progress-container">
+                        <div class="progress-bar verde" style="width: {{ progreso.personales.porcentaje }}%"></div>
+                    </div>
+                    <span class="progress-percent">{{ progreso.personales.porcentaje }}%</span>
+                </div>
+                
+                <!-- Formación -->
+                <div class="progress-item">
+                    <span class="progress-label">
+                        <i class="fas fa-graduation-cap"></i> Formación
+                        <small>({{ progreso.formacion.campos_completos }}/{{ progreso.formacion.campos_total }})</small>
+                    </span>
+                    <div class="progress-container">
+                        <div class="progress-bar azul" style="width: {{ progreso.formacion.porcentaje }}%"></div>
+                    </div>
+                    <span class="progress-percent">{{ progreso.formacion.porcentaje }}%</span>
+                </div>
+                
+                <!-- Experiencia -->
+                <div class="progress-item">
+                    <span class="progress-label">
+                        <i class="fas fa-briefcase"></i> Experiencia
+                        <small>({{ progreso.experiencia.campos_completos }}/{{ progreso.experiencia.campos_total }})</small>
+                    </span>
+                    <div class="progress-container">
+                        <div class="progress-bar naranja" style="width: {{ progreso.experiencia.porcentaje }}%"></div>
+                    </div>
+                    <span class="progress-percent">{{ progreso.experiencia.porcentaje }}%</span>
+                </div>
+
+                <!-- Archivo -->
+                <div class="progress-item">
+                    <span class="progress-label">
+                        <i class="fas fa-file-pdf"></i> Archivo CV
+                        <small>({{ progreso.archivo.campos_completos }}/{{ progreso.archivo.campos_total }})</small>
+                    </span>
+                    <div class="progress-container">
+                        <div class="progress-bar {% if progreso.archivo.porcentaje == 100 %}verde{% else %}gris{% endif %}" 
+                             style="width: {{ progreso.archivo.porcentaje }}%"></div>
+                    </div>
+                    <span class="progress-percent">{{ progreso.archivo.porcentaje }}%</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menú de Opciones -->
+        <div class="menu-opciones-grid">
+            <h3 class="section-title">
+                <i class="fas fa-edit"></i> ¿Qué deseas editar?
+            </h3>
+            
+            <div class="opciones-grid">
+                <!-- Preferencia Laboral -->
+                <a href="{% url 'editar_preferencia' curriculum.pk %}" class="opcion-card">
+                    <div class="card-icon" style="background: linear-gradient(135deg, #9c27b0, #673ab7);">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <div class="card-content">
+                        <h4>Preferencia Laboral</h4>
+                        <p>Área de interés y situación laboral</p>
+                        {% if progreso.preferencia.completo %}
+                        <span class="card-status completado">
+                            <i class="fas fa-check-circle"></i> {{ progreso.preferencia.porcentaje }}%
+                        </span>
+                        {% else %}
+                        <span class="card-status pendiente">
+                            <i class="fas fa-exclamation-circle"></i> {{ progreso.preferencia.porcentaje }}%
+                        </span>
+                        {% endif %}
+                        <div class="card-progress-mini">
+                            <div class="mini-bar" style="width: {{ progreso.preferencia.porcentaje }}%"></div>
+                        </div>
+                    </div>
+                    <div class="card-arrow">
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                </a>
+
+                <!-- Datos Personales -->
+                <a href="{% url 'editar_personales' curriculum.pk %}" class="opcion-card">
+                    <div class="card-icon" style="background: linear-gradient(135deg, var(--verde-principal), var(--verde-claro));">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="card-content">
+                        <h4>Datos Personales</h4>
+                        <p>Información de contacto y personal</p>
+                        {% if progreso.personales.completo %}
+                        <span class="card-status completado">
+                            <i class="fas fa-check-circle"></i> {{ progreso.personales.porcentaje }}%
+                        </span>
+                        {% else %}
+                        <span class="card-status pendiente">
+                            <i class="fas fa-exclamation-circle"></i> {{ progreso.personales.porcentaje }}%
+                        </span>
+                        {% endif %}
+                        <div class="card-progress-mini">
+                            <div class="mini-bar" style="width: {{ progreso.personales.porcentaje }}%"></div>
+                        </div>
+                    </div>
+                    <div class="card-arrow">
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                </a>
+
+                <!-- Formación Académica -->
+                <a href="{% url 'editar_formacion' curriculum.pk %}" class="opcion-card">
+                    <div class="card-icon" style="background: linear-gradient(135deg, #4facfe, #00f2fe);">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="card-content">
+                        <h4>Formación Académica</h4>
+                        <p>Estudios y capacitaciones</p>
+                        {% if progreso.formacion.completo %}
+                        <span class="card-status completado">
+                            <i class="fas fa-check-circle"></i> {{ progreso.formacion.porcentaje }}%
+                        </span>
+                        {% else %}
+                        <span class="card-status pendiente">
+                            <i class="fas fa-exclamation-circle"></i> {{ progreso.formacion.porcentaje }}%
+                        </span>
+                        {% endif %}
+                        <div class="card-progress-mini">
+                            <div class="mini-bar" style="width: {{ progreso.formacion.porcentaje }}%"></div>
+                        </div>
+                    </div>
+                    <div class="card-arrow">
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                </a>
+
+                <!-- Experiencia Laboral -->
+                <a href="{% url 'editar_experiencia' curriculum.pk %}" class="opcion-card">
+                    <div class="card-icon" style="background: linear-gradient(135deg, #fa709a, #fee140);">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <div class="card-content">
+                        <h4>Experiencia Laboral</h4>
+                        <p>Trabajos anteriores</p>
+                        {% if progreso.experiencia.completo %}
+                        <span class="card-status completado">
+                            <i class="fas fa-check-circle"></i> {{ progreso.experiencia.porcentaje }}%
+                        </span>
+                        {% else %}
+                        <span class="card-status pendiente">
+                            <i class="fas fa-exclamation-circle"></i> {{ progreso.experiencia.porcentaje }}%
+                        </span>
+                        {% endif %}
+                        <div class="card-progress-mini">
+                            <div class="mini-bar" style="width: {{ progreso.experiencia.porcentaje }}%"></div>
+                        </div>
+                    </div>
+                    <div class="card-arrow">
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                </a>
+
+                <!-- Archivo CV -->
+                <a href="{% url 'editar_archivo' curriculum.pk %}" class="opcion-card">
+                    <div class="card-icon" style="background: linear-gradient(135deg, #667eea, #764ba2);">
+                        <i class="fas fa-file-pdf"></i>
+                    </div>
+                    <div class="card-content">
+                        <h4>Archivo CV</h4>
+                        <p>Subir o reemplazar archivo</p>
+                        {% if progreso.archivo.completo %}
+                        <span class="card-status completado">
+                            <i class="fas fa-check-circle"></i> {{ progreso.archivo.porcentaje }}%
+                        </span>
+                        {% else %}
+                        <span class="card-status pendiente">
+                            <i class="fas fa-exclamation-circle"></i> {{ progreso.archivo.porcentaje }}%
+                        </span>
+                        {% endif %}
+                        <div class="card-progress-mini">
+                            <div class="mini-bar" style="width: {{ progreso.archivo.porcentaje }}%"></div>
+                        </div>
+                    </div>
+                    <div class="card-arrow">
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                </a>
+
+                <!-- Vista Previa -->
+                {% if curriculum.curriculo %}
+                <a href="{{ MEDIA_URL }}{{ curriculum.curriculo }}" target="_blank" class="opcion-card">
+                    <div class="card-icon" style="background: linear-gradient(135deg, #36d1dc, #5b86e5);">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <div class="card-content">
+                        <h4>Vista Previa</h4>
+                        <p>Ver CV en PDF</p>
+                        <span class="card-status info">
+                            <i class="fas fa-external-link-alt"></i> Abrir PDF
+                        </span>
+                    </div>
+                    <div class="card-arrow">
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                </a>
+                {% else %}
+                <div class="opcion-card no-pdf">
+                    <div class="card-icon" style="background: linear-gradient(135deg, #36d1dc, #5b86e5);">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <div class="card-content">
+                        <h4>Vista Previa</h4>
+                        <p>Ver CV en PDF</p>
+                        {% if progreso.total >= 50 %}
+                        <span class="card-status info">
+                            <i class="fas fa-sync-alt"></i> Generar PDF
+                        </span>
+                        {% else %}
+                        <span class="card-status pendiente">
+                            <i class="fas fa-exclamation-circle"></i> Completa al menos 50%
+                        </span>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Mensaje de motivación según progreso -->
+        <div class="motivacion-card">
+            <div class="motivacion-icon">
+                {% if progreso.total >= 90 %}
+                <i class="fas fa-trophy"></i>
+                {% elif progreso.total >= 70 %}
+                <i class="fas fa-star"></i>
+                {% elif progreso.total >= 50 %}
+                <i class="fas fa-rocket"></i>
+                {% else %}
+                <i class="fas fa-seedling"></i>
+                {% endif %}
+            </div>
+            <div class="motivacion-content">
+                <h5>
+                    {% if progreso.total >= 90 %}
+                    ¡Excelente! Tu CV está casi completo
+                    {% elif progreso.total >= 70 %}
+                    ¡Buen trabajo! Tu CV está avanzado
+                    {% elif progreso.total >= 50 %}
+                    ¡Sigue así! Tu CV está a mitad de camino
+                    {% else %}
+                    ¡Comienza a completar tu CV!
+                    {% endif %}
+                </h5>
+                <p>
+                    {% if progreso.total >= 90 %}
+                    Solo faltan algunos detalles para tener un CV perfecto. Las empresas valoran la información completa.
+                    {% elif progreso.total >= 70 %}
+                    Tu CV tiene buena información. Completa las secciones faltantes para destacar más.
+                    {% elif progreso.total >= 50 %}
+                    Has completado la mitad. Agrega más detalles para aumentar tus oportunidades.
+                    {% else %}
+                    Completa más secciones para tener un CV competitivo. Cada información cuenta.
+                    {% endif %}
+                </p>
+            </div>
+        </div>
+
+        <!-- Acciones de Descarga -->
+        <div class="acciones-footer">
+            <div class="acciones-contenido">
+                <div>
+                    <h5>
+                        <i class="fas fa-download"></i> Descargar CV Actualizado
+                    </h5>
+                    <p>Tu CV se actualiza automáticamente después de cada cambio</p>
+                    <small class="text-muted">Progreso actual: {{ progreso.total }}%</small>
+                </div>
+                <div>
+                    {% if curriculum.curriculo %}
+                    <a href="{% url 'descargar_cv_pdf' curriculum.pk %}" class="boton-descarga" download>
+                        <i class="fas fa-file-pdf"></i> Descargar PDF
+                    </a>
+                    {% elif progreso.total >= 50 %}
+                    <a href="{% url 'descargar_cv_pdf' curriculum.pk %}" class="boton-descarga">
+                        <i class="fas fa-sync-alt"></i> Generar PDF
+                    </a>
+                    {% else %}
+                    <button class="boton-descarga" disabled title="Completa al menos el 50% para generar PDF">
+                        <i class="fas fa-lock"></i> Completa más datos
+                    </button>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Script para cerrar mensajes
+    document.addEventListener('DOMContentLoaded', function() {
+        const botonesCerrar = document.querySelectorAll('.boton-cerrar');
+        botonesCerrar.forEach(boton => {
+            boton.addEventListener('click', function() {
+                this.parentElement.style.opacity = '0';
+                this.parentElement.style.transform = 'translateY(-10px)';
+                setTimeout(() => {
+                    this.parentElement.style.display = 'none';
+                }, 300);
+            });
+        });
+        
+        // Auto-ocultar mensajes después de 5 segundos
+        setTimeout(() => {
+            const mensajes = document.querySelectorAll('.mensaje');
+            mensajes.forEach(mensaje => {
+                mensaje.style.opacity = '0';
+                mensaje.style.transform = 'translateY(-10px)';
+                setTimeout(() => {
+                    mensaje.style.display = 'none';
+                }, 300);
+            });
+        }, 5000);
+    });
+</script>
+{% endblock %}

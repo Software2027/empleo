@@ -1,0 +1,533 @@
+{% extends "base/base_estilo2.html" %}
+{% load static %}
+
+{% block title %}Gestión de Ofertas Laborales{% endblock %}
+
+{% block estilo1_css_extra %}
+<link rel="stylesheet" href="{% static 'css/pages/gestion_ofertas.css' %}">
+{% endblock %}
+
+{% block contenido_principal %}
+<div class="gestion-container">
+    <div class="gestion-row">
+        <div class="gestion-col">
+            <!-- Tarjeta Principal -->
+            <div class="gestion-card">
+                <!-- Header -->
+                <div class="page-header">
+                    <div class="page-title">
+                        <h1><i class="fas fa-briefcase me-2"></i>Gestión de Ofertas Laborales</h1>
+                        <p>Administra las ofertas laborales publicadas en el portal</p>
+                    </div>
+                    <a href="{% url 'crear_oferta' %}" class="btn btn-crear">
+                        <i class="fas fa-plus me-2"></i>Nueva Oferta
+                    </a>
+                </div>
+
+                <!-- Mensajes --> 
+                {% if messages %}
+                <div class="messages-container">
+                    {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }}">
+                        {{ message }}
+                        <button type="button" class="btn-close">&times;</button>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+
+                <!-- 🔹 FILTROS RÁPIDOS -->
+                <div class="filtros-rapidos">
+                    <form method="get" class="filtros-form">
+                        <div class="filtros-grid">
+                            <div class="filtro-group">
+                                <label for="estado"><i class="fas fa-filter"></i> Estado</label>
+                                <select name="estado" id="estado" class="form-select">
+                                    <option value="todos" {% if not estado_filtro or estado_filtro == 'todos' %}selected{% endif %}>Todos los estados</option>
+                                    <option value="pendiente" {% if estado_filtro == 'pendiente' %}selected{% endif %}>Pendiente</option>
+                                    <option value="activa" {% if estado_filtro == 'activa' %}selected{% endif %}>Activa</option>
+                                    <option value="inactiva" {% if estado_filtro == 'inactiva' %}selected{% endif %}>Inactiva</option>
+                                    <option value="rechazada" {% if estado_filtro == 'rechazada' %}selected{% endif %}>Rechazada</option>
+                                    <option value="finalizada" {% if estado_filtro == 'finalizada' %}selected{% endif %}>Finalizada</option>
+                                </select>
+                            </div>
+                            
+                            <div class="filtro-group">
+                                <label for="categoria"><i class="fas fa-tag"></i> Categoría</label>
+                                <select name="categoria" id="categoria" class="form-select">
+                                    <option value="todos" {% if not categoria_filtro or categoria_filtro == 'todos' %}selected{% endif %}>Todas las categorías</option>
+                                    {% for valor, nombre in categorias_disponibles %}
+                                    <option value="{{ valor }}" {% if categoria_filtro == valor %}selected{% endif %}>{{ nombre }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            
+                            <div class="filtro-actions">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-search"></i> Filtrar
+                                </button>
+                                {% if filtros_aplicados %}
+                                <a href="{% url 'gestion_ofertas' %}" class="btn btn-secondary">
+                                    <i class="fas fa-times"></i> Limpiar
+                                </a>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- 🔹 INFORMACIÓN DE FILTROS APLICADOS -->
+                {% if filtros_aplicados %}
+                <div class="filtros-info">
+                    <i class="fas fa-info-circle"></i>
+                    <span>
+                        Mostrando ofertas filtradas
+                        {% if estado_filtro and estado_filtro != 'todos' %}
+                        | Estado: <strong>{{ estado_filtro|capfirst }}</strong>
+                        {% endif %}
+                        {% if categoria_filtro and categoria_filtro != 'todos' %}
+                        {% for valor, nombre in categorias_disponibles %}
+                            {% if valor == categoria_filtro %}
+                            | Categoría: <strong>{{ nombre }}</strong>
+                            {% endif %}
+                        {% endfor %}
+                        {% endif %}
+                    </span>
+                </div>
+                {% endif %}
+
+                <!-- Tabla de Ofertas -->
+                <div class="table-card">
+                    {% if ofertas %}
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Título</th>
+                                    <th>Empresa</th>
+                                    <th>Categoría</th>
+                                    <th>Estado</th>
+                                    <th>Fecha Límite</th>
+                                    <th>Postulaciones</th>
+                                    {% if usuario.role == 'admin' %}
+                                    <th>Creado Por</th>
+                                    {% endif %}
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for oferta in ofertas %}
+                                <tr data-oferta-id="{{ oferta.pk }}">
+                                    <td data-label="Título">
+                                        <div class="titulo-cell">
+                                            {% if oferta.logo_empresa %}
+                                                <img src="{{ oferta.logo_empresa.url }}" alt="Logo {{ oferta.empresa }}" class="empresa-logo">
+                                            {% else %}
+                                                <div class="empresa-logo-placeholder">
+                                                    <i class="fas fa-building"></i>
+                                                </div>
+                                            {% endif %}
+                                            <div class="titulo-info">
+                                                <strong>{{ oferta.titulo }}</strong>
+                                                <small class="text-muted">{{ oferta.get_nivel_experiencia_display }}</small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td data-label="Empresa">{{ oferta.empresa }}</td>
+                                    <td data-label="Categoría">
+                                        <span class="badge badge-info">{{ oferta.get_categoria_display }}</span>
+                                    </td>
+                                    <td data-label="Estado">
+                                        {% if oferta.estado == 'activa' %}
+                                            <span class="badge-estado badge-activa">Activa</span>
+                                        {% elif oferta.estado == 'pendiente' %}
+                                            <span class="badge-estado badge-pendiente">Pendiente</span>
+                                        {% elif oferta.estado == 'rechazada' %}
+                                            <span class="badge-estado badge-rechazada">Rechazada</span>
+                                        {% elif oferta.estado == 'inactiva' %}
+                                            <span class="badge-estado badge-inactiva">Inactiva</span>
+                                        {% else %}
+                                            <span class="badge-estado badge-finalizada">Finalizada</span>
+                                        {% endif %}
+                                    </td>
+                                    <td data-label="Fecha Límite">
+                                        {{ oferta.fecha_limite|date:"d/m/Y" }}
+                                        <br>
+                                        <small class="text-muted">{{ oferta.dias_restantes }} días</small>
+                                    </td>
+                                    <td data-label="Postulaciones">
+                                        <span class="badge badge-primary">{{ oferta.postulaciones }}</span>
+                                        <br>
+                                        
+                                    </td>
+                                    {% if usuario.role == 'admin' %}
+                                    <td data-label="Creado Por">
+                                        <div style="display: flex; flex-direction: column; gap: 4px;">
+                                            <strong style="color: #2c3e50;">{{ oferta.creado_por.username }}</strong>
+                                            <small class="text-muted">
+                                                {% if oferta.creado_por.role == 'admin' %}
+                                                    <i class="fas fa-shield-alt" style="color: #dc3545;"></i> Admin
+                                                {% else %}
+                                                    <i class="fas fa-building" style="color: #007bff;"></i> Empresario
+                                                {% endif %}
+                                            </small>
+                                        </div>
+                                    </td>
+                                    {% endif %}
+                                    <td data-label="Acciones">
+                                        <div class="action-buttons">
+                                            
+                                            {# ========== ESTADO PENDIENTE ========== #}
+                                            {% if oferta.estado == 'pendiente' %}
+                                                
+                                                <!-- ADMIN: Editar, Aprobar, Rechazar -->
+                                                {% if usuario.role == 'admin' %}
+                                                    <a href="{% url 'editar_oferta' oferta.pk %}" class="btn-action btn-edit" title="Ver/Editar oferta pendiente">
+                                                        <i class="fas fa-edit"></i>
+                                                    </a>
+                                                    
+                                                    <button class="btn-action btn-approve" 
+                                                            data-url="{% url 'aprobar_oferta' oferta.pk %}"
+                                                            data-accion="aprobar"
+                                                            title="Aprobar oferta">
+                                                        <i class="fas fa-check-circle"></i>
+                                                    </button>
+                                                    
+                                                    <button class="btn-action btn-reject" 
+                                                            data-url="{% url 'aprobar_oferta' oferta.pk %}"
+                                                            data-accion="rechazar"
+                                                            title="Rechazar oferta">
+                                                        <i class="fas fa-times-circle"></i>
+                                                    </button>
+                                                {% endif %}
+                                                
+                                                <!-- EMPRESARIO: Postulaciones, Editar, Eliminar -->
+                                                {% if usuario.role == 'empresario' %}
+                                                    <a href="{% url 'ver_postulaciones_oferta' oferta.pk %}" 
+                                                    class="btn-action btn-applicants" 
+                                                    title="Ver postulaciones ({{ oferta.postulaciones }})">
+                                                        <i class="fas fa-users"></i>
+                                                        {% if oferta.postulaciones > 0 %}
+                                                        <span class="applicants-badge">{{ oferta.postulaciones }}</span>
+                                                        {% endif %}
+                                                    </a>
+                                                    
+                                                    <a href="{% url 'editar_oferta' oferta.pk %}" class="btn-action btn-edit" title="Editar">
+                                                        <i class="fas fa-edit"></i>
+                                                    </a>
+                                                    
+                                                    <button class="btn-action btn-delete" 
+                                                            data-url="{% url 'eliminar_oferta' oferta.pk %}"
+                                                            data-oferta-id="{{ oferta.pk }}"
+                                                            data-oferta-titulo="{{ oferta.titulo }}"
+                                                            data-oferta-empresa="{{ oferta.empresa }}"
+                                                            title="Eliminar oferta pendiente">
+                                                        <i class="fas fa-trash"></i>
+                                                    </button>
+                                                {% endif %}
+                                                
+                                            {# ========== ESTADO ACTIVA ========== #}
+                                            {% elif oferta.estado == 'activa' %}
+                                                
+                                                <!-- ADMIN: acciones completas -->
+                                                {% if usuario.role == 'admin' %}
+                                                    <a href="{% url 'ver_postulaciones_oferta' oferta.pk %}" 
+                                                    class="btn-action btn-applicants" 
+                                                    title="Ver postulaciones ({{ oferta.postulaciones }})">
+                                                        <i class="fas fa-users"></i>
+                                                        {% if oferta.postulaciones > 0 %}
+                                                        <span class="applicants-badge">{{ oferta.postulaciones }}</span>
+                                                        {% endif %}
+                                                    </a>
+                                                    
+                                                    <a href="{% url 'editar_oferta' oferta.pk %}" class="btn-action btn-edit" title="Editar">
+                                                        <i class="fas fa-edit"></i>
+                                                    </a>
+                                                    
+                                                    <a href="{% url 'cambiar_estado_oferta' oferta.pk 'inactiva' %}" class="btn-action btn-deactivate" title="Desactivar">
+                                                        <i class="fas fa-pause"></i>
+                                                    </a>
+                                                    
+                                                    <button class="btn-action btn-delete" 
+                                                            data-url="{% url 'eliminar_oferta' oferta.pk %}"
+                                                            data-oferta-id="{{ oferta.pk }}"
+                                                            data-oferta-titulo="{{ oferta.titulo }}"
+                                                            data-oferta-empresa="{{ oferta.empresa }}"
+                                                            title="Eliminar">
+                                                        <i class="fas fa-trash"></i>
+                                                    </button>
+                                                {% endif %}
+                                                
+                                                <!-- EMPRESARIO: solo ver postulaciones y editar -->
+                                                {% if usuario.role == 'empresario' %}
+                                                    <a href="{% url 'ver_postulaciones_oferta' oferta.pk %}" 
+                                                    class="btn-action btn-applicants" 
+                                                    title="Ver postulaciones ({{ oferta.postulaciones }})">
+                                                        <i class="fas fa-users"></i>
+                                                        {% if oferta.postulaciones > 0 %}
+                                                        <span class="applicants-badge">{{ oferta.postulaciones }}</span>
+                                                        {% endif %}
+                                                    </a>
+                                                    
+                                                    <a href="{% url 'editar_oferta' oferta.pk %}" class="btn-action btn-edit" title="Editar">
+                                                        <i class="fas fa-edit"></i>
+                                                    </a>
+                                                {% endif %}
+                                                
+                                            {# ========== ESTADO INACTIVA ========== #}
+                                            {% elif oferta.estado == 'inactiva' %}
+                                                
+                                                <!-- ADMIN: acciones completas -->
+                                                {% if usuario.role == 'admin' %}
+                                                    <a href="{% url 'ver_postulaciones_oferta' oferta.pk %}" 
+                                                    class="btn-action btn-applicants" 
+                                                    title="Ver postulaciones ({{ oferta.postulaciones }})">
+                                                        <i class="fas fa-users"></i>
+                                                        {% if oferta.postulaciones > 0 %}
+                                                        <span class="applicants-badge">{{ oferta.postulaciones }}</span>
+                                                        {% endif %}
+                                                    </a>
+                                                    
+                                                    <a href="{% url 'editar_oferta' oferta.pk %}" class="btn-action btn-edit" title="Editar">
+                                                        <i class="fas fa-edit"></i>
+                                                    </a>
+                                                    
+                                                    <a href="{% url 'cambiar_estado_oferta' oferta.pk 'activa' %}" class="btn-action btn-activate" title="Activar">
+                                                        <i class="fas fa-play"></i>
+                                                    </a>
+                                                    
+                                                    <button class="btn-action btn-delete" 
+                                                            data-url="{% url 'eliminar_oferta' oferta.pk %}"
+                                                            data-oferta-id="{{ oferta.pk }}"
+                                                            data-oferta-titulo="{{ oferta.titulo }}"
+                                                            data-oferta-empresa="{{ oferta.empresa }}"
+                                                            title="Eliminar">
+                                                        <i class="fas fa-trash"></i>
+                                                    </button>
+                                                {% endif %}
+                                                
+                                                <!-- EMPRESARIO: solo ver postulaciones y editar -->
+                                                {% if usuario.role == 'empresario' %}
+                                                    <a href="{% url 'ver_postulaciones_oferta' oferta.pk %}" 
+                                                    class="btn-action btn-applicants" 
+                                                    title="Ver postulaciones ({{ oferta.postulaciones }})">
+                                                        <i class="fas fa-users"></i>
+                                                        {% if oferta.postulaciones > 0 %}
+                                                        <span class="applicants-badge">{{ oferta.postulaciones }}</span>
+                                                        {% endif %}
+                                                    </a>
+                                                    
+                                                    <a href="{% url 'editar_oferta' oferta.pk %}" class="btn-action btn-edit" title="Editar">
+                                                        <i class="fas fa-edit"></i>
+                                                    </a>
+                                                {% endif %}
+                                                
+                                            {# ========== ESTADO RECHAZADA ========== #}
+                                            {% elif oferta.estado == 'rechazada' %}
+                                                
+                                                <!-- ADMIN: Editar, Postulaciones, Eliminar -->
+                                                {% if usuario.role == 'admin' %}
+                                                    <a href="{% url 'editar_oferta' oferta.pk %}" class="btn-action btn-edit" title="Editar">
+                                                        <i class="fas fa-edit"></i>
+                                                    </a>
+                                                    
+                                                    <a href="{% url 'ver_postulaciones_oferta' oferta.pk %}" 
+                                                    class="btn-action btn-applicants" 
+                                                    title="Ver postulaciones ({{ oferta.postulaciones }})">
+                                                        <i class="fas fa-users"></i>
+                                                        {% if oferta.postulaciones > 0 %}
+                                                        <span class="applicants-badge">{{ oferta.postulaciones }}</span>
+                                                        {% endif %}
+                                                    </a>
+                                                    
+                                                    <button class="btn-action btn-delete" 
+                                                            data-url="{% url 'eliminar_oferta' oferta.pk %}"
+                                                            data-oferta-id="{{ oferta.pk }}"
+                                                            data-oferta-titulo="{{ oferta.titulo }}"
+                                                            data-oferta-empresa="{{ oferta.empresa }}"
+                                                            title="Eliminar">
+                                                        <i class="fas fa-trash"></i>
+                                                    </button>
+                                                {% endif %}
+                                                
+                                                <!-- EMPRESARIO: solo ver postulaciones y editar -->
+                                                {% if usuario.role == 'empresario' %}
+                                                    <a href="{% url 'ver_postulaciones_oferta' oferta.pk %}" 
+                                                    class="btn-action btn-applicants" 
+                                                    title="Ver postulaciones ({{ oferta.postulaciones }})">
+                                                        <i class="fas fa-users"></i>
+                                                        {% if oferta.postulaciones > 0 %}
+                                                        <span class="applicants-badge">{{ oferta.postulaciones }}</span>
+                                                        {% endif %}
+                                                    </a>
+                                                    
+                                                    <a href="{% url 'editar_oferta' oferta.pk %}" class="btn-action btn-edit" title="Editar">
+                                                        <i class="fas fa-edit"></i>
+                                                    </a>
+                                                {% endif %}
+                                                
+                                            {# ========== ESTADO FINALIZADA ========== #}
+                                            {% else %}
+                                                
+                                                <!-- ADMIN: Editar, Postulaciones, Eliminar -->
+                                                {% if usuario.role == 'admin' %}
+                                                    <a href="{% url 'editar_oferta' oferta.pk %}" class="btn-action btn-edit" title="Editar">
+                                                        <i class="fas fa-edit"></i>
+                                                    </a>
+                                                    
+                                                    <a href="{% url 'ver_postulaciones_oferta' oferta.pk %}" 
+                                                    class="btn-action btn-applicants" 
+                                                    title="Ver postulaciones ({{ oferta.postulaciones }})">
+                                                        <i class="fas fa-users"></i>
+                                                        {% if oferta.postulaciones > 0 %}
+                                                        <span class="applicants-badge">{{ oferta.postulaciones }}</span>
+                                                        {% endif %}
+                                                    </a>
+                                                    
+                                                    <button class="btn-action btn-delete" 
+                                                            data-url="{% url 'eliminar_oferta' oferta.pk %}"
+                                                            data-oferta-id="{{ oferta.pk }}"
+                                                            data-oferta-titulo="{{ oferta.titulo }}"
+                                                            data-oferta-empresa="{{ oferta.empresa }}"
+                                                            title="Eliminar">
+                                                        <i class="fas fa-trash"></i>
+                                                    </button>
+                                                {% endif %}
+                                                
+                                                <!-- EMPRESARIO: solo ver postulaciones y editar -->
+                                                {% if usuario.role == 'empresario' %}
+                                                    <a href="{% url 'ver_postulaciones_oferta' oferta.pk %}" 
+                                                    class="btn-action btn-applicants" 
+                                                    title="Ver postulaciones ({{ oferta.postulaciones }})">
+                                                        <i class="fas fa-users"></i>
+                                                        {% if oferta.postulaciones > 0 %}
+                                                        <span class="applicants-badge">{{ oferta.postulaciones }}</span>
+                                                        {% endif %}
+                                                    </a>
+                                                    
+                                                    <a href="{% url 'editar_oferta' oferta.pk %}" class="btn-action btn-edit" title="Editar">
+                                                        <i class="fas fa-edit"></i>
+                                                    </a>
+                                                {% endif %}
+                                                
+                                            {% endif %}
+                                            
+                                        </div>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- 🔹 SECCIÓN DE PAGINACIÓN -->
+                    {% if ofertas.paginator.num_pages > 1 %}
+                    <div class="table-footer">
+                        <div class="pagination-info">
+                            Mostrando {{ ofertas.start_index }}-{{ ofertas.end_index }} de {{ ofertas.paginator.count }} ofertas
+                        </div>
+                        
+                        <div class="pagination-controls">
+                            <!-- Botón Anterior -->
+                            {% if ofertas.has_previous %}
+                                <a href="?page={{ ofertas.previous_page_number }}{% if estado_filtro and estado_filtro != 'todos' %}&estado={{ estado_filtro }}{% endif %}{% if categoria_filtro and categoria_filtro != 'todos' %}&categoria={{ categoria_filtro }}{% endif %}" 
+                                   class="pagination-btn">
+                                    <i class="fas fa-chevron-left"></i>
+                                </a>
+                            {% else %}
+                                <span class="pagination-btn disabled">
+                                    <i class="fas fa-chevron-left"></i>
+                                </span>
+                            {% endif %}
+                            
+                            <!-- Números de página -->
+                            <div class="page-numbers">
+                                {% for num in ofertas.paginator.page_range %}
+                                    {% if num == ofertas.number %}
+                                        <span class="pagination-current">{{ num }}</span>
+                                    {% elif num > ofertas.number|add:'-3' and num < ofertas.number|add:'3' %}
+                                        <a href="?page={{ num }}{% if estado_filtro and estado_filtro != 'todos' %}&estado={{ estado_filtro }}{% endif %}{% if categoria_filtro and categoria_filtro != 'todos' %}&categoria={{ categoria_filtro }}{% endif %}" 
+                                           class="pagination-btn">
+                                            {{ num }}
+                                        </a>
+                                    {% endif %}
+                                {% endfor %}
+                            </div>
+                            
+                            <!-- Botón Siguiente -->
+                            {% if ofertas.has_next %}
+                                <a href="?page={{ ofertas.next_page_number }}{% if estado_filtro and estado_filtro != 'todos' %}&estado={{ estado_filtro }}{% endif %}{% if categoria_filtro and categoria_filtro != 'todos' %}&categoria={{ categoria_filtro }}{% endif %}" 
+                                   class="pagination-btn">
+                                    <i class="fas fa-chevron-right"></i>
+                                </a>
+                            {% else %}
+                                <span class="pagination-btn disabled">
+                                    <i class="fas fa-chevron-right"></i>
+                                </span>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% endif %}
+                    
+                    {% else %}
+                    <!-- Estado vacío -->
+                    <div class="empty-state">
+                        <i class="fas fa-inbox"></i>
+                        <h3>No hay ofertas laborales</h3>
+                        <p>
+                            {% if filtros_aplicados %}
+                            No se encontraron ofertas con los filtros aplicados.
+                            {% else %}
+                            Comienza creando tu primera oferta laboral.
+                            {% endif %}
+                        </p>
+                        <a href="{% url 'crear_oferta' %}" class="btn btn-primary">
+                            <i class="fas fa-plus me-2"></i>Crear Primera Oferta
+                        </a>
+                        {% if filtros_aplicados %}
+                        <a href="{% url 'gestion_ofertas' %}" class="btn btn-secondary mt-2">
+                            <i class="fas fa-redo me-2"></i>Ver todas las ofertas
+                        </a>
+                        {% endif %}
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 🔹 MODAL DE CONFIRMACIÓN -->
+<div id="deleteModal" class="modal-overlay">
+    <div class="modal-content">
+        <div class="modal-header">
+            <div class="modal-icon">
+                <i class="fas fa-exclamation-triangle"></i>
+            </div>
+            <div class="modal-title">
+                <h3>Confirmar Eliminación</h3>
+            </div>
+        </div>
+        <div class="modal-body">
+            <p>¿Estás seguro de que deseas eliminar esta oferta? Esta acción no se puede deshacer.</p>
+            <div class="oferta-info">
+                <strong id="modalOfertaTitulo"></strong>
+                <span id="modalOfertaEmpresa" style="color: #6c757d;"></span>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="modal-btn modal-btn-cancel" id="cancelDelete">
+                Cancelar
+            </button>
+            <button type="button" class="modal-btn modal-btn-confirm" id="confirmDelete">
+                <i class="fas fa-trash me-2"></i>Eliminar Oferta
+            </button>
+        </div>
+    </div>
+</div>
+
+{% block scripts_extra %}
+<script  src="{% static 'js/gestion_ofertas.js' %}"></script>
+{% endblock %}
+
+{% endblock %}

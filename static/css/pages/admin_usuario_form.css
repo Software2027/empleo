@@ -1,0 +1,1054 @@
+/* admin_usuario_form.css - Sin variables :root */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background-color: #f9f9f9;
+    color: #333333;
+    line-height: 1.6;
+    background-image: url("../../IMG/3183230.jpg");
+    background-size: cover;
+    background-attachment: fixed;
+    background-position: center;
+}
+
+/* ============================================
+   CONTENEDOR PRINCIPAL
+   ============================================ */
+.usuario-form-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+/* ============================================
+   ENCABEZADO
+   ============================================ */
+.usuario-header {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 32px;
+    margin-bottom: 32px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+}
+
+.usuario-header-content {
+    flex: 1;
+}
+
+.usuario-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: #343a40;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.usuario-icon {
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, #338c33, #2a7a2a);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 20px;
+}
+
+.usuario-subtitle {
+    color: #666666;
+    font-size: 16px;
+    margin: 0;
+}
+
+/* ============================================
+   LAYOUT DEL FORMULARIO
+   ============================================ */
+.form-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 24px;
+    margin-bottom: 32px;
+}
+
+.form-main-column,
+.form-side-column {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* ============================================
+   SECCIONES DEL FORMULARIO
+   ============================================ */
+.form-section {
+    background: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    border: 1px solid #e0e0e0;
+}
+
+.form-section:hover {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.section-header {
+    padding: 24px;
+    background: linear-gradient(135deg, rgba(51, 140, 51, 0.1), transparent);
+    border-bottom: 1px solid #e0e0e0;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.section-icon {
+    width: 40px;
+    height: 40px;
+    background: #338c33;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 16px;
+}
+
+.section-title h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #343a40;
+    margin-bottom: 4px;
+}
+
+.section-title p {
+    font-size: 14px;
+    color: #666666;
+    margin: 0;
+}
+
+.section-content {
+    padding: 24px;
+}
+
+/* ============================================
+   LAYOUT DE FILAS
+   ============================================ */
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.form-row:last-child {
+    margin-bottom: 0;
+}
+
+.half-width {
+    width: 100%;
+}
+
+.full-width {
+    width: 100%;
+}
+
+/* ============================================
+   GRUPOS DE FORMULARIO
+   ============================================ */
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group:last-child {
+    margin-bottom: 0;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #333333;
+}
+
+.label-text {
+    display: inline-block;
+    margin-right: 4px;
+}
+
+.required {
+    color: #dc3545;
+    font-weight: 600;
+}
+
+.optional {
+    color: #999999;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+/* ============================================
+   CONTENEDORES DE ENTRADA
+   ============================================ */
+.input-container,
+.select-container {
+    position: relative;
+}
+
+.input-icon {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #999999;
+    font-size: 14px;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Estilos para campos dentro de contenedores con iconos */
+.input-container input,
+.input-container select {
+    padding-left: 44px !important;
+    width: 100%;
+}
+
+.select-arrow {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #999999;
+    pointer-events: none;
+    font-size: 12px;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: #999999;
+    z-index: 10;
+    transition: color 0.2s ease;
+}
+
+.password-toggle:hover {
+    color: #338c33;
+}
+
+/* ============================================
+   CAMPOS DE ENTRADA
+   ============================================ */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+select,
+textarea {
+    width: 100%;
+    padding: 12px 16px;
+    font-size: 14px;
+    font-family: inherit;
+    color: #333333;
+    background-color: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+select:focus,
+textarea:focus {
+    border-color: #338c33;
+    box-shadow: 0 0 0 3px rgba(51, 140, 51, 0.1);
+}
+
+/* Select deshabilitado (para admin en edición) */
+select:disabled {
+    background-color: #e9ecef;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+/* ============================================
+   TOGGLE SWITCH
+   ============================================ */
+.toggle-container {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-top: 4px;
+}
+
+.toggle-switch {
+    position: relative;
+    display: inline-block;
+    width: 52px;
+    height: 26px;
+    flex-shrink: 0;
+}
+
+.toggle-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.toggle-slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: 0.3s;
+    border-radius: 34px;
+}
+
+.toggle-slider:before {
+    position: absolute;
+    content: "";
+    height: 20px;
+    width: 20px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: 0.3s;
+    border-radius: 50%;
+}
+
+input:checked + .toggle-slider {
+    background-color: #338c33;
+}
+
+input:checked + .toggle-slider:before {
+    transform: translateX(26px);
+}
+
+/* Estilos para toggle disabled */
+.toggle-switch input:disabled + .toggle-slider {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.toggle-label {
+    flex: 1;
+    font-size: 14px;
+    color: #333333;
+    cursor: pointer;
+}
+
+.toggle-label.disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+.toggle-help {
+    display: block;
+    font-size: 12px;
+    color: #999999;
+    font-weight: 400;
+    margin-top: 4px;
+}
+
+/* ============================================
+   HELP TEXT
+   ============================================ */
+.help-text {
+    font-size: 12px;
+    color: #999999;
+    margin-top: 6px;
+    display: block;
+}
+
+/* ============================================
+   CHECKBOX PARA PERMISOS
+   ============================================ */
+.permisos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+    margin-top: 16px;
+    max-height: 300px;
+    overflow-y: auto;
+    padding: 4px;
+}
+
+.permisos-grid::-webkit-scrollbar {
+    width: 6px;
+}
+
+.permisos-grid::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+.permisos-grid::-webkit-scrollbar-thumb {
+    background: #338c33;
+    border-radius: 10px;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 1px solid #e0e0e0;
+}
+
+.checkbox-label:hover {
+    background: rgba(51, 140, 51, 0.1);
+    border-color: #338c33;
+}
+
+.checkbox-label.disabled,
+.checkbox-label:has(input:disabled) {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.checkbox-label input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    accent-color: #338c33;
+    margin: 0;
+    flex-shrink: 0;
+}
+
+.checkbox-label input[type="checkbox"]:disabled {
+    cursor: not-allowed;
+}
+
+.checkbox-text {
+    font-size: 14px;
+    color: #333333;
+    cursor: pointer;
+    flex: 1;
+    word-break: break-word;
+}
+
+.checkbox-label.disabled .checkbox-text,
+.checkbox-label:has(input:disabled) .checkbox-text {
+    cursor: not-allowed;
+}
+
+.permiso-divider {
+    text-align: center;
+    color: #999999;
+    font-size: 13px;
+    margin: 20px 0;
+    position: relative;
+}
+
+/* ============================================
+   FILE UPLOAD
+   ============================================ */
+.file-upload-container {
+    position: relative;
+    width: 100%;
+}
+
+.file-input-custom {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+    z-index: 2;
+}
+
+.file-upload-preview {
+    width: 100%;
+    padding: 32px;
+    border: 2px dashed #e0e0e0;
+    border-radius: 12px;
+    background-color: #f8f9fa;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    min-height: 200px;
+}
+
+.file-upload-preview:hover {
+    border-color: #338c33;
+    background-color: rgba(51, 140, 51, 0.1);
+}
+
+.file-upload-preview i {
+    font-size: 48px;
+    color: #999999;
+    margin-bottom: 16px;
+}
+
+.file-text {
+    font-size: 14px;
+    font-weight: 500;
+    color: #333333;
+    margin-bottom: 4px;
+}
+
+.file-help {
+    font-size: 12px;
+    color: #999999;
+}
+
+/* Vista previa de imágenes */
+.preview-image {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #338c33;
+    padding: 3px;
+    background: white;
+}
+
+.image-preview-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.file-info {
+    text-align: center;
+}
+
+.file-name {
+    font-size: 13px;
+    color: #666666;
+    margin-bottom: 4px;
+    font-weight: 500;
+    word-break: break-all;
+}
+
+.file-size {
+    font-size: 11px;
+    color: #999999;
+}
+
+.remove-image-btn {
+    background: none;
+    border: 1px solid #dc3545;
+    color: #dc3545;
+    font-size: 12px;
+    cursor: pointer;
+    padding: 6px 14px;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+    margin-top: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.remove-image-btn:hover {
+    background-color: #dc3545;
+    color: white;
+}
+
+/* ============================================
+   ALERTAS Y MENSAJES
+   ============================================ */
+.alert {
+    padding: 16px;
+    border-radius: 10px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.alert:last-child {
+    margin-bottom: 0;
+}
+
+.alert i {
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+.alert-content {
+    flex: 1;
+}
+
+.alert-content strong {
+    display: block;
+    margin-bottom: 6px;
+}
+
+.alert-content small {
+    display: block;
+    margin-top: 8px;
+    font-size: 12px;
+    opacity: 0.8;
+}
+
+.alert-info {
+    background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+    border-left: 4px solid #338c33;
+    color: #1b5e20;
+}
+
+.alert-info i {
+    color: #338c33;
+}
+
+/* ============================================
+   BOTONES
+   ============================================ */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 24px;
+    font-size: 14px;
+    font-weight: 500;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    font-family: inherit;
+}
+
+.btn i {
+    font-size: 14px;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #338c33, #2a7a2a);
+    color: white;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(51, 140, 51, 0.3);
+}
+
+.btn-secondary {
+    background-color: #f8f9fa;
+    color: #333333;
+    border: 1px solid #e0e0e0;
+}
+
+.btn-secondary:hover {
+    background-color: #e9ecef;
+    transform: translateY(-2px);
+}
+
+/* ============================================
+   ACCIONES DEL FORMULARIO
+   ============================================ */
+.form-actions {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    margin-top: 32px;
+}
+
+.action-buttons {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.primary-actions {
+    display: flex;
+    gap: 16px;
+}
+
+.form-help {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #999999;
+    padding-top: 16px;
+    border-top: 1px solid #e0e0e0;
+}
+
+.form-help i {
+    color: #338c33;
+}
+
+/* ============================================
+   MENSAJES DE ERROR
+   ============================================ */
+.error-message {
+    font-size: 12px;
+    color: #dc3545;
+    margin-top: 6px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.error-message ul {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.obligatorio {
+    color: #28a745;
+}
+
+/* ============================================
+   TOAST NOTIFICATIONS
+   ============================================ */
+.toast-error {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: linear-gradient(135deg, #dc3545, #c82333);
+    color: white;
+    padding: 14px 20px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    z-index: 9999;
+    transform: translateX(400px);
+    transition: transform 0.3s ease;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.toast-error.show {
+    transform: translateX(0);
+}
+
+.toast-error i {
+    font-size: 20px;
+}
+
+/* ============================================
+   ESTILOS PARA SELECT DESHABILITADO (ROL)
+   ============================================ */
+
+/* Select deshabilitado */
+select#id_role:disabled {
+    background: linear-gradient(135deg, #f0f0f0 0%, #e9ecef 100%);
+    border-color: #ced4da;
+    color: #6c757d;
+    cursor: not-allowed;
+    opacity: 0.85;
+}
+
+/* Mensaje de ayuda para rol deshabilitado */
+.role-disabled-msg {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 8px;
+    color: #6c757d;
+    font-size: 12px;
+}
+
+.role-disabled-msg i {
+    font-size: 11px;
+    color: #338c33;
+}
+
+/* Icono en select deshabilitado */
+.select-container:has(select:disabled) .input-icon {
+    color: #adb5bd;
+}
+
+.select-container:has(select:disabled) .select-arrow {
+    color: #adb5bd;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+@media (max-width: 1200px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+    
+    .usuario-header {
+        flex-direction: column;
+        text-align: center;
+        gap: 16px;
+    }
+    
+    .usuario-title {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 768px) {
+    .usuario-form-container {
+        padding: 16px;
+    }
+    
+    .usuario-header,
+    .form-section,
+    .form-actions {
+        padding: 16px;
+    }
+    
+    .section-header {
+        padding: 16px;
+        flex-direction: column;
+        text-align: center;
+        gap: 12px;
+    }
+    
+    .section-content {
+        padding: 16px;
+    }
+    
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+    
+    .action-buttons {
+        flex-direction: column;
+    }
+    
+    .primary-actions {
+        width: 100%;
+        flex-direction: column;
+    }
+    
+    .btn {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .permisos-grid {
+        grid-template-columns: 1fr;
+        max-height: 250px;
+    }
+    
+    .preview-image {
+        width: 100px;
+        height: 100px;
+    }
+    
+    .toggle-container {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .input-icon,
+    .select-arrow {
+        display: none;
+    }
+    
+    .input-container input,
+    .input-container select {
+        padding-left: 16px !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .usuario-title {
+        font-size: 22px;
+        flex-direction: column;
+        gap: 8px;
+        text-align: center;
+    }
+    
+    .usuario-icon {
+        align-self: center;
+    }
+    
+    .usuario-subtitle {
+        font-size: 13px;
+    }
+    
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    select,
+    textarea {
+        padding: 10px 12px;
+        font-size: 13px;
+    }
+    
+    .file-upload-preview {
+        padding: 20px;
+        min-height: 150px;
+    }
+    
+    .file-upload-preview i {
+        font-size: 36px;
+    }
+    
+    .preview-image {
+        width: 80px;
+        height: 80px;
+    }
+    
+    .checkbox-label {
+        padding: 8px 12px;
+    }
+    
+    .checkbox-text {
+        font-size: 13px;
+    }
+}
+
+/* ============================================
+   ANIMACIONES
+   ============================================ */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.form-section {
+    animation: fadeInUp 0.4s ease forwards;
+}
+
+.form-section:nth-child(1) { animation-delay: 0.05s; }
+.form-section:nth-child(2) { animation-delay: 0.1s; }
+.form-section:nth-child(3) { animation-delay: 0.15s; }
+
+/* ============================================
+   UTILIDADES
+   ============================================ */
+.text-center {
+    text-align: center;
+}
+
+.mt-2 {
+    margin-top: 8px;
+}
+
+.mb-2 {
+    margin-bottom: 8px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ============================================
+   ESTILOS ESPECÍFICOS PARA EL SELECT DE ROL
+   ============================================ */
+
+/* Contenedor del select de rol */
+.select-container {
+    position: relative;
+}
+
+/* Estilo específico para el select de rol */
+select#id_role {
+    background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+    border: 2px solid #338c33;
+    border-radius: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    padding: 14px 16px 14px 44px;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+/* Estados del select de rol */
+select#id_role:hover {
+    background: linear-gradient(135deg, #e9ecef 0%, #ffffff 100%);
+    border-color: #2a7a2a;
+    box-shadow: 0 2px 8px rgba(51, 140, 51, 0.2);
+}
+
+select#id_role:focus {
+    border-color: #2a7a2a;
+    box-shadow: 0 0 0 4px rgba(51, 140, 51, 0.1);
+    outline: none;
+}
+
+/* Select de rol cuando está deshabilitado */
+select#id_role:disabled {
+    background: #e9ecef;
+    border-color: #999999;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+/* Opciones dentro del select */
+select#id_role option {
+    padding: 12px;
+    font-weight: normal;
+    background-color: white;
+    color: #333333;
+}
+
+select#id_role option:checked {
+    background: linear-gradient(135deg, #338c33, #2a7a2a);
+    color: white;
+}
+
+/* Icono personalizado para el select de rol */
+.select-container .input-icon {
+    color: #338c33;
+    font-size: 16px;
+    left: 16px;
+}
+
+/* Flecha personalizada */
+.select-container .select-arrow {
+    color: #338c33;
+    font-size: 14px;
+    right: 16px;
+    transition: transform 0.3s ease;
+}
+
+.select-container:hover .select-arrow {
+    transform: translateY(-50%) rotate(180deg);
+}
+
+/* Valor por defecto (placeholder visual) */
+select#id_role option[value=""] {
+    color: #999999;
+    font-style: italic;
+}

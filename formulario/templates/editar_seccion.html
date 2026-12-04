@@ -1,0 +1,604 @@
+{% extends "base/base_estilo3.html" %}
+{% load static %}
+
+{% block title %}{{ titulo }}{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/pages/editar_seccion.css' %}">
+{% endblock %}
+
+{% block contenido_principal %}
+<main class="formulario-container">
+    <div class="editar-seccion-box">
+        <h2>{{ titulo }}</h2>
+
+        <form method="POST" {% if tiene_archivos %}enctype="multipart/form-data"{% endif %} id="editarForm">
+            {% csrf_token %}
+            
+            {% if 'Preferencia' in titulo %}
+            <!-- PREFERENCIA -->
+            <div class="form-group-row">
+                <div class="form-group">
+                    {{ form.preferencia.label_tag }}
+                    {{ form.preferencia }}
+                    {% if form.preferencia.errors %}
+                    <div class="error-message">{{ form.preferencia.errors.0 }}</div>
+                    {% endif %}
+                </div>
+                <div class="form-group">
+                    {{ form.situacion_laboral.label_tag }}
+                    {{ form.situacion_laboral }}
+                    {% if form.situacion_laboral.errors %}
+                    <div class="error-message">{{ form.situacion_laboral.errors.0 }}</div>
+                    {% endif %}
+                </div>
+            </div>
+            {% endif %}
+
+            {% if 'Datos Personales' in titulo %}
+            <!-- DATOS PERSONALES -->
+            <div class="form-group-row">
+                <div class="form-group">
+                    {{ form.nombre.label_tag }}
+                    {{ form.nombre }}
+                    {% if modo_edicion %}
+                    <small class="readonly-note">(No editable)</small>
+                    {% endif %}
+                    {% if form.nombre.errors %}
+                    <div class="error-message">{{ form.nombre.errors.0 }}</div>
+                    {% endif %}
+                </div>
+                <div class="form-group">
+                    {{ form.apellido.label_tag }}
+                    {{ form.apellido }}
+                    {% if modo_edicion %}
+                    <small class="readonly-note">(No editable)</small>
+                    {% endif %}
+                    {% if form.apellido.errors %}
+                    <div class="error-message">{{ form.apellido.errors.0 }}</div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="form-group">
+                {{ form.imagen.label_tag }}
+                
+                <!-- 🔹 Campo de archivo modificado para mostrar información -->
+                <div class="file-input-wrapper">
+                    {{ form.imagen }}
+                    
+                    <!-- 🔹 Mostrar información de la imagen actual -->
+                    {% if imagen_actual %}
+                    <div class="imagen-actual-info">
+                        <small class="info-label">📷 Imagen actual:</small>
+                        <div class="imagen-actual-container">
+                            <div class="imagen-preview-wrapper">
+                                <img src="{{ imagen_actual.url }}" alt="Imagen actual" class="imagen-preview-actual" 
+                                    onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'imagen-error\'>❌ Imagen no encontrada</span>'" 
+                                    id="previewImagen">
+                            </div>
+                            <div class="imagen-info-texto">
+                                <span class="imagen-nombre" id="nombreImagenActual">
+                                    {% if imagen_actual.name|length > 30 %}
+                                        {{ imagen_actual.name|slice:":30" }}...
+                                    {% else %}
+                                        {{ imagen_actual.name }}
+                                    {% endif %}
+                                </span>
+                                <small class="imagen-ayuda" id="ayudaImagen">
+                                    💡 <strong>Imagen actual</strong> - Si subes una nueva, se reemplazará automáticamente
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+                    {% else %}
+                    <div class="imagen-actual-info" style="display: none;">
+                        <small class="info-label">📷 Imagen seleccionada:</small>
+                        <div class="imagen-actual-container">
+                            <div class="imagen-preview-wrapper">
+                                <img src="" alt="Previsualización" class="imagen-preview-actual" id="previewImagen" style="display: none;">
+                            </div>
+                            <div class="imagen-info-texto">
+                                <span class="imagen-nombre" id="nombreImagenActual">Ninguna imagen seleccionada</span>
+                                <small class="imagen-ayuda" id="ayudaImagen">
+                                    💡 Selecciona una imagen (máx. 2MB, JPG/PNG/GIF)
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+                
+                {% if form.imagen.errors %}
+                <div class="error-message">{{ form.imagen.errors.0 }}</div>
+                {% endif %}
+            </div>
+
+            <br>
+
+            <div class="form-group-row">
+                <div class="form-group">
+                    {{ form.cuit_dni.label_tag }}
+                    {{ form.cuit_dni }}
+                    {% if modo_edicion %}
+                    <small class="readonly-note">(No editable)</small>
+                    {% endif %}
+                    {% if form.cuit_dni.errors %}
+                    <div class="error-message">{{ form.cuit_dni.errors.0 }}</div>
+                    {% endif %}
+                </div>
+                <div class="form-group">
+                    {{ form.nacimiento.label_tag }}
+                    {{ form.nacimiento }}
+                    {% if modo_edicion %}
+                    <small class="readonly-note">(No editable)</small>
+                    {% endif %}
+                    {% if form.nacimiento.errors %}
+                    <div class="error-message">{{ form.nacimiento.errors.0 }}</div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="form-group-row">
+                <div class="form-group">
+                    {{ form.genero.label_tag }}
+                    {{ form.genero }}
+                    {% if form.genero.errors %}
+                    <div class="error-message">{{ form.genero.errors.0 }}</div>
+                    {% endif %}
+                </div>
+                <div class="form-group">
+                    {{ form.correo.label_tag }}
+                    {{ form.correo }}
+                    {% if form.correo.errors %}
+                    <div class="error-message">{{ form.correo.errors.0 }}</div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="form-group-row">
+                <div class="form-group">
+                    {{ form.barrio_ciudad.label_tag }}
+                    {{ form.barrio_ciudad }}
+                    {% if form.barrio_ciudad.errors %}
+                    <div class="error-message">{{ form.barrio_ciudad.errors.0 }}</div>
+                    {% endif %}
+                </div>
+                <div class="form-group">
+                    {{ form.calle.label_tag }}
+                    {{ form.calle }}
+                    {% if form.calle.errors %}
+                    <div class="error-message">{{ form.calle.errors.0 }}</div>
+                    {% endif %}
+                </div>
+                <div class="form-group">
+                    {{ form.numero.label_tag }}
+                    {{ form.numero }}
+                    {% if form.numero.errors %}
+                    <div class="error-message">{{ form.numero.errors.0 }}</div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="form-group-row">
+                <div class="form-group">
+                    {{ form.telefono.label_tag }}
+                    {{ form.telefono }}
+                    {% if form.telefono.errors %}
+                    <div class="error-message">{{ form.telefono.errors.0 }}</div>
+                    {% endif %}
+                </div>
+                <div class="form-group">
+                    {{ form.idioma.label_tag }}
+                    {{ form.idioma }}
+                    {% if form.idioma.errors %}
+                    <div class="error-message">{{ form.idioma.errors.0 }}</div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>{{ form.aptitudes.label }}</label>
+                <div class="aptitudes-group">
+                {% for checkbox in form.aptitudes %}
+                <div class="form-check">
+                    {{ checkbox.tag }}
+                    <label class="custom-checkbox form-check-label" for="{{ checkbox.id_for_label }}">
+                    {{ checkbox.choice_label }}
+                    </label>
+                </div>
+                {% endfor %}
+                </div>
+                {% if form.aptitudes.errors %}
+                <div class="error-message">{{ form.aptitudes.errors.0 }}</div>
+                {% endif %}
+            </div>
+            {% endif %}
+
+            {% if 'Archivo' in titulo %}
+            <!-- ARCHIVO CV -->
+            <div class="form-group">
+                <label for="{{ form.archivos.id_for_label }}" class="form-label">
+                    📄 Archivo PDF o documento
+                </label>
+                {% if form.archivos.errors %}
+                <div class="error-message">{{ form.archivos.errors.0 }}</div>
+                {% endif %}
+                
+                {% if archivo_actual and curriculum.archivos %}
+                <!-- Hay archivo actual -->
+                <div class="archivo-actual-info">
+                    <div class="archivo-actual-header">
+                        <small>📎 Archivo actual:</small>
+                    </div>
+                    <div class="archivo-actual-container">
+                        <div class="archivo-icono">
+                            {% if curriculum.archivos.url|slice:"-4:" == ".pdf" %}
+                            <i class="fas fa-file-pdf"></i>
+                            {% elif curriculum.archivos.url|slice:"-4:" == ".doc" or curriculum.archivos.url|slice:"-5:" == ".docx" %}
+                            <i class="fas fa-file-word"></i>
+                            {% else %}
+                            <i class="fas fa-file"></i>
+                            {% endif %}
+                        </div>
+                        <div class="archivo-info-texto">
+                            <span class="archivo-nombre">{{ archivo_actual }}</span>
+                            <small class="imagen-ayuda">
+                                Tamaño: {{ curriculum.archivos.size|filesizeformat|default:"-" }}
+                            </small>
+                        </div>
+                        <a href="{{ curriculum.archivos.url }}" target="_blank" class="btn-ver-archivo" title="Ver archivo">
+                            <i class="fas fa-eye"></i> Ver
+                        </a>
+                    </div>
+                    
+                    <!-- Opciones -->
+                    <div class="opciones-archivo">
+
+                        <!-- Opción 1: Reemplazar -->
+                        <div class="opcion-reemplazar">
+                            <label class="opcion-titulo" id="label-opcion-reemplazar">
+                                <input type="radio" name="opcion_archivo" value="reemplazar" checked>
+                                <span class="opcion-icono">🔄</span>
+                                <span class="opcion-texto">Reemplazar con un nuevo archivo</span>
+                            </label>
+                            <div class="campo-nuevo-archivo" id="campo-subir-archivo">
+                                {{ form.archivos }}
+                                <small class="form-text text-muted">
+                                    PDF, DOC o DOCX — máx. 10MB
+                                </small>
+                                <div id="archivo-info" class="archivo-info">
+                                    Ningún archivo seleccionado
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="separador-opciones">
+                            <span>o</span>
+                        </div>
+
+                        <!-- Opción 2: Eliminar -->
+                        <div class="opcion-eliminar">
+                            <label class="opcion-titulo" id="label-opcion-eliminar">
+                                <input type="radio" name="opcion_archivo" value="eliminar">
+                                <span class="opcion-icono">🗑️</span>
+                                <span class="opcion-texto">Eliminar el archivo actual</span>
+                            </label>
+                            <!-- Mensaje de confirmación que aparece al seleccionar -->
+                            <div class="eliminar-confirmacion" id="eliminar-confirmacion" style="display:none;">
+                                <div class="eliminar-aviso">
+                                    <span class="eliminar-aviso-icono">⚠️</span>
+                                    <div>
+                                        <strong>¿Estás seguro?</strong>
+                                        <p>El archivo será eliminado permanentemente al guardar los cambios.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Campo oculto de Django para procesar en el servidor -->
+                        <div style="display:none;">{{ form.eliminar_archivo }}</div>
+
+                    </div>
+                </div>
+                {% else %}
+                <!-- No hay archivo actual -->
+                <div class="sin-archivo-actual">
+                    <small class="text-muted">No hay archivo actual</small>
+                    <div class="campo-nuevo-archivo mt-2">
+                        {{ form.archivos }}
+                        <small class="form-text text-muted">
+                            Selecciona un archivo PDF, DOC o DOCX (máx. 10MB)
+                        </small>
+                        <div id="archivo-info" class="archivo-info">
+                            Ningún archivo seleccionado
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+            {% endif %}
+            
+            {% if 'Formación' in titulo %}
+            <!-- FORMACIÓN -->
+            <div class="formacion-item" data-formacion-id="1">
+                <h3 class="formacion-titulo">Primera formación</h3>
+                
+                <input type="hidden" name="campoActual" value="{% if form.campoActual.value %}true{% else %}false{% endif %}">
+                
+                <div class="form-group-row">
+                    <div class="form-group">
+                        {{ form.institucion.label_tag }}
+                        {{ form.institucion }}
+                        {% if form.institucion.errors %}
+                        <div class="error-message">{{ form.institucion.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                    <div class="form-group">
+                        {{ form.especialidad.label_tag }}
+                        {{ form.especialidad }}
+                        {% if form.especialidad.errors %}
+                        <div class="error-message">{{ form.especialidad.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                    <div class="form-group">
+                        {{ form.grado.label_tag }}
+                        {{ form.grado }}
+                        {% if form.grado.errors %}
+                        <div class="error-message">{{ form.grado.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="form-group-row">
+                    <div class="form-group">
+                        {{ form.inicio.label_tag }}
+                        {{ form.inicio }}
+                        {% if form.inicio.errors %}
+                        <div class="error-message">{{ form.inicio.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="form-group">
+                        {{ form.fin.label_tag }}
+                        <div class="input-con-boton">
+                            {{ form.fin }}
+                            <button type="button" class="btn-actual" data-formacion="1">
+                                {% if form.campoActual.value %}Quitar{% else %}Actual{% endif %}
+                            </button>
+                        </div>
+                        {% if form.fin.errors %}
+                        <div class="error-message">{{ form.fin.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- FORMACIÓN 2 (dinámica) -->
+            <div id="formacion-container" style="{% if not tiene_segunda %}display: none;{% endif %}">
+                <div class="formacion-item" data-formacion-id="2">
+                    <h3 class="formacion-titulo">Segunda formación</h3>
+                    
+                    <input type="hidden" name="campoActual2" value="{% if form.campoActual2.value %}true{% else %}false{% endif %}">
+                    
+                    <div class="form-group-row">
+                        <div class="form-group">
+                            {{ form.institucion2.label_tag }}
+                            {{ form.institucion2 }}
+                            {% if form.institucion2.errors %}
+                            <div class="error-message">{{ form.institucion2.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="form-group">
+                            {{ form.especialidad2.label_tag }}
+                            {{ form.especialidad2 }}
+                            {% if form.especialidad2.errors %}
+                            <div class="error-message">{{ form.especialidad2.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="form-group">
+                            {{ form.grado2.label_tag }}
+                            {{ form.grado2 }}
+                            {% if form.grado2.errors %}
+                            <div class="error-message">{{ form.grado2.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="form-group-row">
+                        <div class="form-group">
+                            {{ form.inicio2.label_tag }}
+                            {{ form.inicio2 }}
+                            {% if form.inicio2.errors %}
+                            <div class="error-message">{{ form.inicio2.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="form-group">
+                            {{ form.fin2.label_tag }}
+                            <div class="input-con-boton">
+                                {{ form.fin2 }}
+                                <button type="button" class="btn-actual" data-formacion="2">
+                                    {% if form.campoActual2.value %}Quitar{% else %}Actual{% endif %}
+                                </button>
+                            </div>
+                            {% if form.fin2.errors %}
+                            <div class="error-message">{{ form.fin2.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    <button type="button" id="eliminar-segunda" class="btn btn-peligro">
+                        <i class="fas fa-trash"></i> Eliminar segunda formación
+                    </button>
+                </div>
+            </div>
+
+            <!-- 🔹 BOTÓN SIEMPRE VISIBLE (fuera del contenedor condicional) -->
+            <button type="button" id="agregar-formacion" class="btn btn-secundario agregar-btn" 
+            {% if tiene_segunda %}style="display: none;"{% endif %}>
+                <i class="fas fa-plus"></i> Agregar otra formación
+            </button>
+            {% endif %}
+
+            {% if 'Experiencia' in titulo %}
+            <!-- EXPERIENCIA -->
+            <div class="experiencia-item" data-experiencia-id="1">
+                <h3 class="formacion-titulo">Primera experiencia</h3>
+                
+                <input type="hidden" name="campoActual3" value="{% if form.campoActual3.value %}true{% else %}false{% endif %}">
+                
+                <div class="form-group">
+                    {{ form.area_experiencia.label_tag }}
+                    {{ form.area_experiencia }}
+                    {% if form.area_experiencia.errors %}
+                    <div class="error-message">{{ form.area_experiencia.errors.0 }}</div>
+                    {% endif %}
+                </div>
+                <br> 
+                <div class="form-group-row">
+                    <div class="form-group">
+                        {{ form.empresa.label_tag }}
+                        {{ form.empresa }}
+                        {% if form.empresa.errors %}
+                        <div class="error-message">{{ form.empresa.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                    <div class="form-group">
+                        {{ form.descripcion.label_tag }}
+                        {{ form.descripcion }}
+                        {% if form.descripcion.errors %}
+                        <div class="error-message">{{ form.descripcion.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    {{ form.tareas.label_tag }}
+                    {{ form.tareas }}
+                    {% if form.tareas.errors %}
+                    <div class="error-message">{{ form.tareas.errors.0 }}</div>
+                    {% endif %}
+                </div>
+                <br>
+                <div class="form-group-row">
+                    <div class="form-group">
+                        {{ form.desde.label_tag }}
+                        {{ form.desde }}
+                        {% if form.desde.errors %}
+                        <div class="error-message">{{ form.desde.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="form-group">
+                        {{ form.hasta.label_tag }}
+                        <div class="input-con-boton">
+                            {{ form.hasta }}
+                            <button type="button" class="btn-actual" data-experiencia="1">
+                                {% if form.campoActual3.value %}Quitar{% else %}Actual{% endif %}
+                            </button>
+                        </div>
+                        {% if form.hasta.errors %}
+                        <div class="error-message">{{ form.hasta.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div> 
+
+            <!-- EXPERIENCIA 2 (dinámica) -->
+            <div id="experiencia-container" style="{% if not tiene_segunda %}display: none;{% endif %}">
+                <div class="experiencia-item" data-experiencia-id="2">
+                    <h3 class="formacion-titulo">Segunda experiencia</h3>
+                    
+                    <input type="hidden" name="campoActual4" value="{% if form.campoActual4.value %}true{% else %}false{% endif %}">
+                    
+                    <div class="form-group">
+                        {{ form.area_experiencia2.label_tag }}
+                        {{ form.area_experiencia2 }}
+                        {% if form.area_experiencia2.errors %}
+                        <div class="error-message">{{ form.area_experiencia2.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                    <br>
+                    <div class="form-group-row">
+                        <div class="form-group">
+                            {{ form.empresa2.label_tag }}
+                            {{ form.empresa2 }}
+                            {% if form.empresa2.errors %}
+                            <div class="error-message">{{ form.empresa2.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="form-group">
+                            {{ form.descripcion2.label_tag }}
+                            {{ form.descripcion2 }}
+                            {% if form.descripcion2.errors %}
+                            <div class="error-message">{{ form.descripcion2.errors.0 }}</div>
+                        {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        {{ form.tareas2.label_tag }}
+                        {{ form.tareas2 }}
+                        {% if form.tareas2.errors %}
+                        <div class="error-message">{{ form.tareas2.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                    <br>
+                    <div class="form-group-row">
+                        <div class="form-group">
+                            {{ form.desde2.label_tag }}
+                            {{ form.desde2 }}
+                            {% if form.desde2.errors %}
+                            <div class="error-message">{{ form.desde2.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="form-group">
+                            {{ form.hasta2.label_tag }}
+                            <div class="input-con-boton">
+                                {{ form.hasta2 }}
+                                <button type="button" class="btn-actual" data-experiencia="2">
+                                    {% if form.campoActual4.value %}Quitar{% else %}Actual{% endif %}
+                                </button>
+                            </div>
+                            {% if form.hasta2.errors %}
+                            <div class="error-message">{{ form.hasta2.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    <button type="button" id="eliminar-segunda" class="btn btn-peligro">
+                        <i class="fas fa-trash"></i> Eliminar segunda experiencia
+                    </button>
+                </div>
+            </div>
+
+            <!-- 🔹 BOTÓN SIEMPRE VISIBLE (fuera del contenedor condicional) -->
+            <button type="button" id="agregar-experiencia" class="btn btn-secundario agregar-btn"
+            {% if tiene_segunda %}style="display: none;"{% endif %}>
+                <i class="fas fa-plus"></i> Agregar otra experiencia
+            </button>
+            {% endif %}
+
+            <!-- Agrega esto justo antes del botón de guardar -->
+            <div class="btn-group">
+                <a href="{% url 'editar_cv_menu' curriculum_id %}" class="btn btn-volver">
+                    ← Volver al menú
+                </a>
+                <!-- Este div se agregará dinámicamente por JavaScript -->
+                <button type="submit" class="btn btn-principal" id="btn-guardar" disabled>
+                    💾 Guardar cambios
+                </button>
+            </div>
+        </form>
+    </div>
+</main>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/campo-file.js' %}"></script>
+<script src="{% static 'js/editar_seccion_validacion.js' %}"></script>
+<script src="{% static 'js/editar_imagen.js' %}"></script>
+{% endblock %}

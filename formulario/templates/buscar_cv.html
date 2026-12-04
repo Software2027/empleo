@@ -1,0 +1,238 @@
+{% extends "base/base_estilo1.html" %}
+{% load static %}
+
+{% block estilo1_css_extra %}
+<link rel="stylesheet" href="{% static 'css/pages/buscar_cv.css' %}">
+<link rel="stylesheet" href="{% static 'css/mensajes.css' %}">
+{% endblock %}
+
+{% block contenido_estilo1 %}
+<div class="buscar-cv-container">
+    <div class="search-card">
+        <!-- Encabezado -->
+        <div class="card-header-buscar">
+            <!-- Fila superior con texto e imagen -->
+            <div class="header-top-row">
+                <div class="header-badge-buscar">
+                    <span class="badge-text">Portal de Empleo</span>
+                </div>
+                <div class="header-logo">
+                    <img src="{% static 'IMG/logo_muni_blanco.png' %}" alt="Logo Municipalidad de Malagueño">
+                </div>
+            </div>
+            
+            <!-- Contenido central con ícono y título -->
+            <div class="card-header-content">
+                <div class="header-title-container">
+                    <div class="header-icon-buscar">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h2 class="header-title-buscar">Buscar o Crear CV</h2>
+                </div>
+                <p class="header-subtitle-buscar">Encuentra tu currículum o comienza tu trayectoria profesional con nosotros</p>
+            </div>
+        </div>
+        <div class="contenido-principal-buscar">
+            <!-- 🔹 INCLUIR MENSAJES -->
+
+            
+            <!-- Cuerpo -->
+            <div class="card-body-buscar">
+                <!-- Avatar -->
+                <div class="avatar-buscar">
+                    <i class="fas fa-user-tie"></i>
+                </div>
+                
+                <!-- Títulos -->
+                <h1 class="title-buscar">Accede a tu Currículum</h1>
+                <p class="subtitle-buscar">
+                    Si ya tienes un CV registrado, búscalo con tu DNI.<br>
+                    Si es tu primera vez, puedes crear uno nuevo.
+                </p>
+                
+                <!-- Formulario de Búsqueda por DNI (PASO 1) -->
+                <form method="POST" class="form-buscar" id="buscarCvForm">
+                    {% csrf_token %}
+                    <input type="hidden" name="busqueda_tipo" value="dni">
+                    
+                    <div class="form-group-buscar">
+                        <label class="form-label-buscar">
+                            <i class="fas fa-id-card"></i>
+                            DNI
+                        </label>
+                        <div class="input-group-buscar">
+                            <i class="input-icon-buscar fas fa-key"></i>
+                            <input type="text" 
+                                class="input-buscar" 
+                                id="dni" 
+                                name="dni" 
+                                placeholder="Ej: 12345678"
+                                required
+                                autofocus
+                                value="{{ dni_buscado|default:'' }}">
+                            <button type="button" class="input-clear-buscar" id="clearBtn">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        <div class="input-help-buscar">
+                            <small>
+                                <i class="fas fa-info-circle"></i>
+                                Solo números, sin puntos ni guiones
+                            </small>
+                        </div>
+                    </div>
+                    
+                    <!-- Botones -->
+                    <div class="button-group-buscar">
+                        <button type="submit" class="btn-buscar">
+                            <i class="fas fa-search"></i>
+                            Buscar mi CV por DNI
+                        </button>
+                        
+                        <div class="separator-buscar">
+                            <span class="separator-texto-buscar">O</span>
+                        </div>
+                        
+                        <a href="{% url 'formulario' %}" class="btn-buscar btn-secondary-buscar">
+                            <i class="fas fa-plus-circle"></i>
+                            Crear CV Nuevo
+                        </a>
+                    </div>
+                </form>
+                
+                <!-- Información -->
+                <div class="info-card-buscar">
+                    <h3 class="info-title-buscar">
+                        <i class="fas fa-lightbulb"></i>
+                        ¿No recuerdas tu DNI?
+                    </h3>
+                    <ul class="info-list-buscar">
+                        <li>
+                            <i class="fas fa-check"></i>
+                            Usa el número de documento con el que te registraste
+                        </li>
+                        <li>
+                            <i class="fas fa-check"></i>
+                            Si no lo encuentras, usa la búsqueda por correo
+                        </li>
+                        <li>
+                            <i class="fas fa-check"></i>
+                            Tu DNI quedará guardado para futuras búsquedas
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="card-footer-buscar">
+            <div class="security-badge-buscar">
+                <i class="fas fa-shield-alt"></i>
+                <span>Municipalidad de Malagueño</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 🔹 MODAL PARA BÚSQUEDA POR CORREO -->
+{% if mostrar_modal_correo %}
+<div id="modalCorreo" class="modal-correo show">
+    <div class="modal-correo-content">
+        <div class="modal-correo-header">
+            <h3 class="modal-correo-title">
+                <i class="fas fa-envelope"></i>
+                Buscar por Correo Electrónico
+            </h3>
+            <button type="button" class="modal-correo-close" onclick="cerrarModalCorreo()">
+                &times;
+            </button>
+        </div>
+        <div class="modal-correo-body">
+            <p class="modal-correo-text">
+                No encontramos tu CV con el DNI <strong>{{ dni_buscado }}</strong>.<br>
+                Si ya tienes un CV, búscalo con tu correo electrónico y fecha de nacimiento.
+            </p>
+            
+            <form method="POST" class="form-modal-correo" id="buscarCorreoForm">
+                {% csrf_token %}
+                <input type="hidden" name="busqueda_tipo" value="correo">
+                <input type="hidden" name="dni_buscado" value="{{ dni_buscado }}">
+                
+                <div class="form-group-modal">
+                    <label class="form-label-modal">
+                        <i class="fas fa-envelope"></i>
+                        Correo Electrónico
+                    </label>
+                    <input type="email" 
+                        class="input-modal" 
+                        name="correo" 
+                        placeholder="tucorreo@ejemplo.com"
+                        required>
+                </div>
+                
+                <div class="form-group-modal">
+                    <label class="form-label-modal">
+                        <i class="fas fa-calendar"></i>
+                        Fecha de Nacimiento
+                    </label>
+                    <input type="date" 
+                        class="input-modal" 
+                        name="fecha_nacimiento" 
+                        required>
+                </div>
+                
+                <div class="modal-correo-actions">
+                    <button type="submit" class="btn-modal btn-modal-primary">
+                        <i class="fas fa-search"></i>
+                        Buscar por Correo
+                    </button>
+                    <button type="button" class="btn-modal btn-modal-secondary" onclick="cerrarModalCorreo()">
+                        Cancelar
+                    </button>
+                </div>
+            </form>
+            
+            <div class="modal-correo-footer">
+                <small>
+                    <i class="fas fa-info-circle"></i>
+                    Si no tienes un CV, puedes 
+                    <a href="{% url 'formulario' %}">crear uno nuevo</a>
+                </small>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %}
+
+{% block scripts_extra %}
+    <script src="{% static 'js/buscar_cv.js' %}"></script>
+    <script src="{% static 'js/mensajes.js' %}"></script>
+    
+    <script>
+    // Función para cerrar el modal de correo
+    function cerrarModalCorreo() {
+        const modal = document.getElementById('modalCorreo');
+        if (modal) {
+            modal.classList.remove('show');
+            modal.classList.add('hide');
+            
+            // Después de la animación, remover del DOM
+            setTimeout(() => {
+                modal.style.display = 'none';
+                // Limpiar el campo DNI
+                document.getElementById('dni').value = '';
+                document.getElementById('dni').focus();
+            }, 300);
+        }
+    }
+    
+    // Mostrar modal si hay parámetro en la URL
+    document.addEventListener('DOMContentLoaded', function() {
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.has('mostrar_correo')) {
+            document.getElementById('modalCorreo').classList.add('show');
+        }
+    });
+    </script>
+{% endblock %}

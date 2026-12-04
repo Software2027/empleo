@@ -1,0 +1,29 @@
+{% load static %}
+<header class="header-estilo1">
+    <div class="fila-header-1">
+        <h1>Municipalidad de Malagueño</h1>
+    </div>
+    <div class="fila-header-2">
+        <div class="block-header-1">
+            <a href="{% url 'index' %}" class="btn-volver">
+                <img class="logo-img" src="{% static 'IMG/ISOLOGO_MUNICIPAL.png' %}" alt="Municipalidad de Malagueño">
+            </a>    
+            <h2>Portal del Empleo</h2>
+        </div>
+        {% if not nav %}
+        <div class="block-header-2">
+            <!-- Botón hamburguesa -->
+            <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú">
+                &#9776;
+            </button>
+        </div>
+        
+        <nav class="navbar" id="navbar">
+            <ul class="nav-lista">
+                <li><a href="{% url 'buscar_cv' %}">Buscar CV</a></li>
+                <li><a href="{% url 'login' %}">Portal Empresa</a></li>
+            </ul>
+        </nav>
+        {% endif %}
+    </div>
+</header>

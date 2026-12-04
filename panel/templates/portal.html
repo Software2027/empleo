@@ -1,0 +1,228 @@
+{% extends "base/base_estilo2.html" %}
+{% load static %}
+
+{% block title %}Empleo Malagueño{% endblock %}
+
+{% block contenido_principal %}
+<div class="conteiner-categorias">
+    <h1>Categorías</h1>
+
+    <div class="parent">
+        {% if usuario.role == 'admin' %}
+            {# ADMIN: mostrar todas las categorías #}
+            {% for categoria in todas_categorias %}
+            <div class="{{ categoria.clase }}" data-title="{{ categoria.nombre }}">
+                <a href="{% url 'categoria' categoria.slug %}" class="activity-link">
+                    <img src="{% static categoria.imagen %}" alt="{{ categoria.nombre }}" />
+                    <div class="overlay">
+                        <h3>{{ categoria.nombre }}</h3>
+                    </div>
+                </a>
+            </div>
+            {% endfor %}
+            
+        {% elif usuario.role == 'usuario' %}
+            {# USUARIO NORMAL: mostrar según permisos #}
+            {% with categorias_permitidas=usuario.get_categorias_permitidas %}
+                {% if categorias_permitidas is None %}
+                    {# Sin restricciones: mostrar todas #}
+                    {% for categoria in todas_categorias %}
+                    <div class="{{ categoria.clase }}" data-title="{{ categoria.nombre }}">
+                        <a href="{% url 'categoria' categoria.slug %}" class="activity-link">
+                            <img src="{% static categoria.imagen %}" alt="{{ categoria.nombre }}" />
+                            <div class="overlay">
+                                <h3>{{ categoria.nombre }}</h3>
+                            </div>
+                        </a>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    {# Con restricciones: mostrar solo permitidas #}
+                    {% for categoria in todas_categorias %}
+                        {% if categoria.slug in categorias_permitidas %}
+                        <div class="{{ categoria.clase }}" data-title="{{ categoria.nombre }}">
+                            <a href="{% url 'categoria' categoria.slug %}" class="activity-link">
+                                <img src="{% static categoria.imagen %}" alt="{{ categoria.nombre }}" />
+                                <div class="overlay">
+                                    <h3>{{ categoria.nombre }}</h3>
+                                </div>
+                            </a>
+                        </div>
+                        {% endif %}
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+            
+        {% else %}
+            {# EMPRESARIO (aunque debería redirigir, por si acaso) #}
+            {% for categoria in todas_categorias %}
+            <div class="{{ categoria.clase }}" data-title="{{ categoria.nombre }}">
+                <a href="{% url 'categoria' categoria.slug %}" class="activity-link">
+                    <img src="{% static categoria.imagen %}" alt="{{ categoria.nombre }}" />
+                    <div class="overlay">
+                        <h3>{{ categoria.nombre }}</h3>
+                    </div>
+                </a>
+            </div>
+            {% endfor %}
+        {% endif %}
+    </div>
+
+    <h1>Registros por Categorías</h1>
+
+    <div class="ranking">
+        {% for categoria in ranking_categorias %}
+        <div class="card-ranking">
+            <div class="ranking-puesto">{{ categoria.puesto }}</div>
+            <div class="ranking-item">
+                <div class="ranking-categoria">
+                    <h2>{{ categoria.categoria_nombre }}</h2>
+                    <p>{{ categoria.total_ofertas }} ofertas</p>
+                </div>
+                <div class="participants">
+                    {% for imagen_url in categoria.imagenes_usuarios %}
+                    <img src="{{ imagen_url }}" style="--i: {{ forloop.counter }}" alt="Usuario {{ forloop.counter }}" />
+                    {% endfor %}
+                    {% if categoria.imagenes_usuarios|length == 0 %}
+                    <img src="{% static 'IMG/default-user.png' %}" style="--i: 1" alt="Usuario por defecto" />
+                    <img src="{% static 'IMG/default-user.png' %}" style="--i: 2" alt="Usuario por defecto" />
+                    <img src="{% static 'IMG/default-user.png' %}" style="--i: 3" alt="Usuario por defecto" />
+                    <img src="{% static 'IMG/default-user.png' %}" style="--i: 4" alt="Usuario por defecto" />
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <p>No hay datos de ranking disponibles.</p>
+        {% endfor %}
+    </div>
+
+    {# 🔹 BOTÓN DE GESTIÓN DE OFERTAS - SOLO PARA ADMIN Y EMPRESARIO #}
+    {% if usuario.role == 'admin' or usuario.role == 'empresario' %}
+    <div class="gestion-ofertas-section">
+        <div class="gestion-ofertas-card role-{{ usuario.role }}">
+            <div class="gestion-ofertas-icon">
+                <i class="fas fa-briefcase"></i>
+            </div>
+            <div class="gestion-ofertas-content">
+                <h3>
+                    {% if usuario.role == 'admin' %}
+                        Panel de Gestión Global
+                    {% else %}
+                        Panel de Gestión de Ofertas
+                    {% endif %}
+                </h3>
+                <p>
+                    {% if usuario.role == 'admin' %}
+                        <strong>Acceso Completo:</strong> Administra todas las ofertas laborales del portal. Crea, edita, elimina y gestiona las postulaciones de todas las empresas.
+                    {% else %}
+                        <strong>Panel de Empresario:</strong> Administra tus ofertas laborales. Crea, edita, elimina y gestiona las postulaciones de tu empresa.
+                    {% endif %}
+                </p>
+                <div class="gestion-ofertas-stats">
+                    <div class="stat">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Estadísticas en tiempo real</span>
+                    </div>
+                    <div class="stat">
+                        <i class="fas fa-users"></i>
+                        <span>
+                            {% if usuario.role == 'admin' %}
+                                Gestión de todas las empresas
+                            {% else %}
+                                Gestión de candidatos
+                            {% endif %}
+                        </span>
+                    </div>
+                    <div class="stat">
+                        <i class="fas fa-cogs"></i>
+                        <span>Herramientas avanzadas</span>
+                    </div>
+                </div>
+                
+                <div class="role-info-badge">
+                    {% if usuario.role == 'admin' %}
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Acceso de Administrador</span>
+                    {% else %}
+                        <i class="fas fa-building"></i>
+                        <span>Acceso de Empresario</span>
+                    {% endif %}
+                </div>
+            </div>
+            <a href="{% url 'gestion_ofertas' %}" class="btn-gestion-moderno role-{{ usuario.role }}">
+                <span>
+                    {% if usuario.role == 'admin' %}
+                        Ir al Panel Global
+                    {% else %}
+                        Ir a Mis Ofertas
+                    {% endif %}
+                </span>
+                <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+    {% endif %}
+
+    {# 🔹 INFORMACIÓN PARA USUARIOS NORMALES #}
+    {% if usuario.role == 'usuario' %}
+    <div class="info-usuario-section">
+        <div class="info-card role-{{ usuario.role }}">
+            <div class="info-icon">
+                <i class="fas fa-info-circle"></i>
+            </div>
+            <div class="info-content">
+                <h3>Bienvenido al Portal de Empleo</h3>
+                <p>Como usuario registrado, puedes explorar todas las categorías y ver los CVs disponibles. Navega por las diferentes categorías para encontrar los perfiles que te interesan.</p>
+                <div class="info-features">
+                    <div class="feature">
+                        <i class="fas fa-search"></i>
+                        <span>Explora CVs por categoría</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-filter"></i>
+                        <span>Filtra por experiencia y educación</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>Consulta estadísticas actualizadas</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    {# 🔹 ADMINISTRACIÓN DE USUARIOS - SOLO PARA ADMIN #}
+    {% if usuario.role == 'admin' %}
+    <div class="gestion-ofertas-section" style="margin-top: 20px;">
+        <div class="gestion-ofertas-card role-admin">
+            <div class="gestion-ofertas-icon">
+                <i class="fas fa-users-cog"></i>
+            </div>
+            <div class="gestion-ofertas-content">
+                <h3>Administración de Usuarios</h3>
+                <p>
+                    <strong>Panel de Administración:</strong> Gestiona todos los usuarios del sistema. 
+                    Crea, edita, activa/desactiva cuentas y configura permisos por categoría.
+                </p>
+            </div>
+            <a href="{% url 'admin_usuarios' %}" class="btn-gestion-moderno role-admin">
+                <span>Ir a Administración</span>
+                <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+    {% endif %}
+
+</div>
+{% endblock %}
+
+{% block estilo1_css_extra %}
+<link rel="stylesheet" href="{% static 'css/pages/portal.css' %}">
+{% endblock %}
+
+{% block scripts_extra %}
+<script src="{% static 'js/estadisticas-modal.js' %}"></script>
+<script src="{% static 'js/estadisticas-detalle.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,694 @@
+{% extends "base/base_estilo1.html" %}
+{% load static %}
+
+{% block contenido_estilo1 %}
+
+<main> 
+
+    <!-- =================================== -->
+    <!-- SECCIÓN 1 - HERO -->
+    <!-- =================================== -->
+    <section id="section1" class="section1">
+        <div class="content">
+            <div class="content-text">
+                <!-- Badge destacado -->
+                <div class="hero-badge">
+                    <span class="badge-icon">🚀</span>
+                    <span class="badge-text">OPORTUNIDADES DE EMPLEO</span>
+                </div>
+                
+                <!-- Contenedor icono y título mejorado -->
+                <div class="container-icon-text">
+                    <div class="title-container">
+                        <i class="fa-solid fa-greater-than"></i>
+                        <h2 class="hero-title">Portal del Empleo <span class="highlight">Malagueño</span></h2>
+                    </div>
+                    <div class="title-decoration">
+                        <span class="decoration-line"></span>
+                        <span class="decoration-dot">●</span>
+                        <span class="decoration-line"></span>
+                    </div>
+                </div>
+                
+                <!-- Párrafo con iconos de verificación -->
+                <div class="container-text">
+                    <p class="hero-description">
+                        <span class="hero-highlight">Conectamos talento con oportunidades</span><br>
+                        El portal del empleo de Malagueño es tu puente directo hacia el éxito profesional
+                    </p>
+                    
+                    <!-- Lista de beneficios destacados -->
+                    <div class="benefits-list">
+                        <div class="benefit-item">
+                            <div class="benefit-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="benefit-text">
+                                <strong>Publicación de Ofertas:</strong> Empresas encuentran el talento ideal
+                            </div>
+                        </div>
+                        <div class="benefit-item">
+                            <div class="benefit-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="benefit-text">
+                                <strong>Aplicación Directa:</strong> Postulate a empleos locales en minutos
+                            </div>
+                        </div>
+                        <div class="benefit-item">
+                            <div class="benefit-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="benefit-text">
+                                <strong>CV Inteligente:</strong> Crea y gestiona tu currículum profesional
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- CTA (Call to Action) -->
+                    <div class="hero-cta">
+                        <a href="{% url 'buscar_cv' %}" class="cta-button primary">
+                            <i class="fas fa-rocket"></i>
+                            <span>¡Comienza Ahora!</span>
+                        </a>
+                        <a href="#section2" class="cta-button secondary">
+                            <i class="fas fa-info-circle"></i>
+                            <span>Ver Beneficios</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Contador animado 
+        <div class="stats-counter">
+            <div class="stat-item">
+                <div class="stat-number" data-count="500">0</div>
+                <div class="stat-label">Oportunidades</div>
+            </div>
+            <div class="stat-divider">|</div>
+            <div class="stat-item">
+                <div class="stat-number" data-count="150">0</div>
+                <div class="stat-label">Empresas</div>
+            </div>
+            <div class="stat-divider">|</div>
+            <div class="stat-item">
+                <div class="stat-number" data-count="95">0</div>
+                <div class="stat-label">% Éxito</div>
+            </div>
+        </div>
+        -->
+    </section>
+
+    <section id="section2" class="section2">
+        <div class="section2-header">
+            <div class="section2-badge">
+                <i class="fas fa-star"></i>
+                <span>FUNCIONALIDADES AVANZADAS</span>
+            </div>
+            <h2 class="section2-title">
+                Todo lo que puedes hacer en nuestro 
+                <span class="section2-highlight">Portal del Empleo</span>
+            </h2>
+            <p class="section2-subtitle">
+                Una plataforma integral diseñada para conectar talento con oportunidades laborales en Malagueño
+            </p>
+        </div>
+
+        <div class="section2-grid">
+            <!-- Para Ciudadanos - Card más ancha -->
+            <div class="function-card function-card-citizen">
+                <div class="card-header">
+                    <div class="function-icon">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <h3>Para Ciudadanos</h3>
+                </div>
+                <div class="card-body">
+                    <div class="function-list">
+                        <div class="function-item">
+                            <div class="function-item-icon">
+                                <i class="fas fa-file-alt"></i>
+                            </div>
+                            <div class="function-item-content">
+                                <h4>CV Inteligente Digital</h4>
+                                <p>Crea y actualiza tu currículum digital con tus datos personales, experiencia, formación y habilidades profesionales</p>
+                            </div>
+                        </div>
+                        <div class="function-item">
+                            <div class="function-item-icon">
+                                <i class="fas fa-id-card"></i>
+                            </div>
+                            <div class="function-item-content">
+                                <h4>Actualización por DNI</h4>
+                                <p>Busca y actualiza tu información fácilmente utilizando tu número de documento como referencia principal</p>
+                            </div>
+                        </div>
+                        <div class="function-item">
+                            <div class="function-item-icon">
+                                <i class="fas fa-upload"></i>
+                            </div>
+                            <div class="function-item-content">
+                                <h4>Carga de Documentos</h4>
+                                <p>Sube tu CV en formato PDF, certificados, diplomas, referencias laborales y otros documentos de respaldo</p>
+                            </div>
+                        </div>
+                        <div class="function-item">
+                            <div class="function-item-icon">
+                                <i class="fas fa-briefcase"></i>
+                            </div>
+                            <div class="function-item-content">
+                                <h4>Postulación a Ofertas</h4>
+                                <p>Aplica directamente a las oportunidades laborales publicadas por empresas locales con un solo click</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Para Empresas - Card más ancha -->
+            <div class="function-card function-card-company">
+                <div class="card-header">
+                    <div class="function-icon">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <h3>Para Empresas</h3>
+                </div>
+                <div class="card-body">
+                    <div class="function-list">
+                        <div class="function-item">
+                            <div class="function-item-icon">
+                                <i class="fas fa-plus-circle"></i>
+                            </div>
+                            <div class="function-item-content">
+                                <h4>Publicación de Ofertas</h4>
+                                <p>Publica oportunidades laborales detallando requisitos, condiciones y beneficios del puesto disponible</p>
+                            </div>
+                        </div>
+                        <div class="function-item">
+                            <div class="function-item-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="function-item-content">
+                                <h4>Búsqueda de Candidatos</h4>
+                                <p>Accede a una base de datos completa de perfiles profesionales con filtros avanzados de búsqueda</p>
+                            </div>
+                        </div>
+                        <div class="function-item">
+                            <div class="function-item-icon">
+                                <i class="fas fa-search"></i>
+                            </div>
+                            <div class="function-item-content">
+                                <h4>Filtros Inteligentes</h4>
+                                <p>Filtra candidatos por experiencia, formación, ubicación, habilidades y disponibilidad horaria</p>
+                            </div>
+                        </div>
+                        <div class="function-item">
+                            <div class="function-item-icon">
+                                <i class="fas fa-download"></i>
+                            </div>
+                            <div class="function-item-content">
+                                <h4>Descarga de CVs</h4>
+                                <p>Descarga currículums completos en PDF y documentación adjunta de candidatos preseleccionados</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Botón de contacto para empleadores -->
+                    <div class="company-contact-btn">
+                        <a href="tel:3518596292" class="btn-whatsapp-empresas">
+                            <i class="fab fa-whatsapp"></i>
+                            <span>Contactanos por WhatsApp</span>
+                        </a>
+                        <p class="company-contact-text">📞 3518596292 - Asesoramiento personalizado para empresas</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ventajas - Card separada -->
+            <div class="function-card function-card-advantages">
+                <div class="card-header">
+                    <div class="function-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <h3>Ventajas</h3>
+                </div>
+                <div class="card-body">
+                    <div class="advantage-grid">
+                        <div class="advantage-item">
+                            <div class="advantage-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <div class="advantage-content">
+                                <h4>100% Gratuito</h4>
+                                <p>Sin costos ocultos ni suscripciones para usar todas las funcionalidades</p>
+                            </div>
+                        </div>
+                        <div class="advantage-item">
+                            <div class="advantage-icon">
+                                <i class="fas fa-lock"></i>
+                            </div>
+                            <div class="advantage-content">
+                                <h4>Seguro y Confiable</h4>
+                                <p>Tus datos están protegidos con los más altos estándares de seguridad</p>
+                            </div>
+                        </div>
+                        <div class="advantage-item">
+                            <div class="advantage-icon">
+                                <i class="fas fa-mobile-alt"></i>
+                            </div>
+                            <div class="advantage-content">
+                                <h4>Acceso Móvil</h4>
+                                <p>Gestiona tu perfil desde cualquier dispositivo, en cualquier momento</p>
+                            </div>
+                        </div>
+                        <div class="advantage-item">
+                            <div class="advantage-icon">
+                                <i class="fas fa-headset"></i>
+                            </div>
+                            <div class="advantage-content">
+                                <h4>Soporte Local</h4>
+                                <p>Asistencia personalizada del municipio para resolver tus consultas</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- =================================== -->
+            <!-- CARD 4: GUÍA DE POSTULACIÓN (INFORMATIVA) -->
+            <!-- =================================== -->
+            <div class="function-card function-card-guia">
+                <div class="card-header">
+                    <div class="function-icon">
+                        <i class="fas fa-compass"></i>
+                    </div>
+                    <h3>Guía de Postulación</h3>
+                </div>
+                <div class="card-body">
+                    <p class="guia-intro">
+                        Postulate a las ofertas laborales de empresas de Malagueño en simples pasos:
+                    </p>
+                    
+                    <div class="guia-pasos">
+                        <!-- Paso 1 -->
+                        <div class="guia-paso">
+                            <div class="paso-numero">1</div>
+                            <div class="paso-contenido">
+                                <h4>Buscá tu CV</h4>
+                                <p>Ingresá tu DNI en el buscador para recuperar tu currículum. Si es tu primera vez, completá el formulario de creación.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Paso 2 -->
+                        <div class="guia-paso">
+                            <div class="paso-numero">2</div>
+                            <div class="paso-contenido">
+                                <h4>Explorá las ofertas</h4>
+                                <p>Navegá por las diferentes oportunidades laborales publicadas por empresas locales.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Paso 3 -->
+                        <div class="guia-paso">
+                            <div class="paso-numero">3</div>
+                            <div class="paso-contenido">
+                                <h4>Elegí tu oferta ideal</h4>
+                                <p>Seleccioná la oferta que mejor se adapte a tu perfil y aspiraciones profesionales.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Paso 4 -->
+                        <div class="guia-paso">
+                            <div class="paso-numero">4</div>
+                            <div class="paso-contenido">
+                                <h4>Completá tu postulación</h4>
+                                <p>Agregá un mensaje de presentación (opcional) y confirmá. ¡Listo! La empresa recibirá tu CV.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="guia-nota">
+                        <i class="fas fa-lightbulb"></i>
+                        <p>Podés seguir el estado de tus postulaciones en "Mis Postulaciones" una vez que te hayas registrado.</p>
+                    </div>
+                    
+                    <div class="guia-cta">
+                        <a href="{% url 'buscar_cv' %}" class="guia-boton">
+                            <i class="fas fa-rocket"></i>
+                            <span>Comenzar mi postulación</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+    </section>
+
+    <section id="section3" class="section3">
+        <div class="section3-header">
+            <div class="section3-badge">
+                <i class="fas fa-chart-line"></i>
+                <span>Resultados Comprobados</span>
+            </div>
+            <h2 class="section3-title">
+                Impulsá tu carrera con nuestro 
+                <span class="section3-highlight">Portal del Empleo</span>
+            </h2>
+            <p class="section3-subtitle">
+                Potenciá tu futuro profesional conectándote con las mejores oportunidades de empleo en Malagueño
+            </p>
+        </div>
+ 
+        <div class="section3-container">
+            <div class="section3-grid">
+                <!-- Tarjeta 1 - Oportunidades -->
+                <div class="section3-card">
+                    <div class="section3-card-icon">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <div class="section3-card-content">
+                        <h3>Oportunidades Laborales</h3>
+                        <div class="section3-card-number">500+</div>
+                        <p class="section3-card-description">
+                            Publicamos cientos de ofertas de trabajo mensualmente, adaptadas a diversos perfiles profesionales para que encuentres la oportunidad que buscas.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 2 - Gestión -->
+                <div class="section3-card">
+                    <div class="section3-card-icon">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <div class="section3-card-content">
+                        <h3>Gestión Integral</h3>
+                        <div class="section3-card-number">100%</div>
+                        <p class="section3-card-description">
+                            Administrá fácilmente tus datos, CV, postulaciones y seguimiento de procesos de selección desde un único lugar accesible 24/7.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 3 - Crecimiento -->
+                <div class="section3-card">
+                    <div class="section3-card-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <div class="section3-card-content">
+                        <h3>Crecimiento Profesional</h3>
+                        <div class="section3-card-number">95%</div>
+                        <p class="section3-card-description">
+                            Accedé a programas de capacitación, talleres y recursos que potencian tus habilidades y aumentan tus posibilidades de éxito laboral.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Banner de cierre -->
+            <div class="section3-banner">
+                <div class="section3-banner-content">
+                    <h3>¿Listo para dar el siguiente paso en tu carrera?</h3>
+                    <p>
+                        Únete a nuestra comunidad de profesionales y descubre cómo podemos ayudarte a alcanzar tus metas laborales. 
+                        Miles de personas ya encontraron su trabajo ideal a través de nuestro portal.
+                    </p>
+                    <a href="{% url 'buscar_cv' %}" class="section3-cta">
+                        <span>Comienza Ahora</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="section4" class="section4">
+        <div class="section4-header">
+            <div class="section4-badge">
+                <i class="fas fa-briefcase"></i>
+                <span>OPORTUNIDADES LABORALES</span>
+            </div>
+            <h2 class="section4-title">
+                Encontrá el empleo que <span class="section4-highlight">buscás</span>
+            </h2>
+            <p class="section4-subtitle">
+                Explorá las últimas ofertas publicadas por empresas de Malagueño y postulate en minutos
+            </p>
+        </div>
+
+        <div class="section4-container">
+            <!-- Filtros rápidos por categoría -->
+            <div class="filtros-rapidos">
+                <a href="{% url 'ofertas_laborales' %}" class="filtro-chip filtro-chip-active">
+                    <i class="fas fa-th-large"></i>
+                    Todas ({{ total_ofertas }})
+                </a>
+                {% for cat_value, cat_count in categorias_conteo.items|slice:":5" %}
+                <a href="{% url 'ofertas_laborales' %}?categoria={{ cat_value }}" class="filtro-chip">
+                    <i class="fas fa-tag"></i>
+                    {{ cat_value|title }} ({{ cat_count }})
+                </a>
+                {% endfor %}
+            </div>
+
+            <!-- Grid de ofertas (más grandes que en la card) -->
+            <div class="ofertas-grid-principal">
+                {% for oferta in ofertas_recientes %}
+                <div class="oferta-card-principal {% if oferta.dias_restantes <= 3 %}oferta-urgente{% endif %}">
+                    {% if oferta.dias_restantes <= 3 %}
+                    <div class="urgente-flotante">
+                        <i class="fas fa-bolt"></i> ÚLTIMOS DÍAS
+                    </div>
+                    {% endif %}
+                    
+                    <div class="oferta-card-header">
+                        {% if oferta.logo_empresa %}
+                            <img src="{{ oferta.logo_empresa.url }}" class="oferta-logo-grande">
+                        {% else %}
+                            <div class="oferta-logo-placeholder-grande">
+                                <i class="fas fa-building"></i>
+                            </div>
+                        {% endif %}
+                        
+                        <div class="oferta-titulo-empresa">
+                            <h3>{{ oferta.titulo }}</h3>
+                            <span class="empresa-nombre">
+                                <i class="fas fa-building"></i> {{ oferta.empresa }}
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <div class="oferta-card-body">
+                        <p class="oferta-descripcion-corta">
+                            {{ oferta.descripcion|truncatewords:20 }}
+                        </p>
+                        
+                        <div class="oferta-detalles-grid">
+                            <div class="detalle-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>{{ oferta.get_modalidad_display }}</span>
+                            </div>
+                            <div class="detalle-item">
+                                <i class="fas fa-clock"></i>
+                                <span>{{ oferta.get_tipo_contrato_display }}</span>
+                            </div>
+                            <div class="detalle-item">
+                                <i class="fas fa-briefcase"></i>
+                                <span>{{ oferta.get_categoria_display|truncatechars:15 }}</span>
+                            </div>
+                            {% if oferta.mostrar_salario %}
+                            <div class="detalle-item salario">
+                                <i class="fas fa-money-bill-wave"></i>
+                                <span>${{ oferta.salario_min|floatformat:0 }} - ${{ oferta.salario_max|floatformat:0 }}</span>
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    <div class="oferta-card-footer">
+                        <div class="fecha-info">
+                            <i class="far fa-calendar-alt"></i>
+                            <span>Publicado: {{ oferta.fecha_publicacion|date:"d/m/Y" }}</span>
+                        </div>
+                        <div class="dias-info {% if oferta.dias_restantes <= 3 %}text-urgente{% endif %}">
+                            <i class="far fa-hourglass"></i>
+                            <span>{{ oferta.dias_restantes }} días restantes</span>
+                        </div>
+                        <a href="{% url 'postularse' oferta.id %}" class="boton-postular">
+                            <span>Postularme</span>
+                            <i class="fas fa-paper-plane"></i>
+                        </a>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="no-ofertas-disponibles">
+                    <i class="fas fa-briefcase-slash"></i>
+                    <h3>No hay ofertas disponibles por ahora</h3>
+                    <p>Pronto las empresas publicarán nuevas oportunidades. ¡Volvé a visitarnos!</p>
+                </div>
+                {% endfor %}
+            </div>
+
+            <!-- Botón para ver todas -->
+            <div class="ver-todas-container">
+                <a href="{% url 'ofertas_laborales' %}" class="boton-ver-todas-grande">
+                    <span>Explorar todas las ofertas</span>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+                <p class="texto-actualizacion">
+                    <i class="fas fa-sync-alt"></i> Las ofertas se actualizan diariamente
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="section5" class="section5">
+
+        <!-- Header de la sección -->
+        <div class="section5-header">
+            <div class="section5-badge">
+                <i class="fas fa-graduation-cap"></i>
+                <span>RECURSOS Y HERRAMIENTAS</span>
+            </div>
+            <h2 class="section5-title">
+                Todo lo que necesitás para 
+                <span class="section5-highlight">crecer profesionalmente</span>
+            </h2>
+            <p class="section5-subtitle">
+                Capacitaciones, empleos y servicios municipales al alcance de un clic
+            </p>
+        </div>
+
+        <div class="carousel">
+            <button class="carousel-button prev" aria-label="Slide anterior">&#10094;</button>
+            <div class="carousel-wrapper">
+                <div class="carousel-container">
+                    <!-- Tarjetas del carrusel -->
+                    <div class="grupo1">
+                        <div class="container-contenido">
+                            <div class="card-icon-sec5">
+                                <i class="fas fa-search"></i>
+                            </div>
+                            <h4>Búsqueda de Empleo</h4>
+                            <p>Podrás explorar y aplicar a diversas ofertas de trabajo filtrando por ubicación, tipo de empleo y sector, facilitando tu búsqueda de la oportunidad perfecta.</p>
+                        </div>
+                    </div>
+                    <div class="grupo1">
+                        <div class="container-contenido">
+                            <div class="card-icon-sec5">
+                                <i class="fas fa-file-alt"></i>
+                            </div>
+                            <h4>Creación de Currículum</h4>
+                            <p>Crea y personaliza tu currículum directamente en la plataforma, añadiendo tus experiencias, habilidades y formación académica de manera sencilla y rápida.</p>
+                        </div>
+                    </div>
+                    <div class="grupo1">
+                        <div class="container-contenido">
+                            <div class="card-icon-sec5">
+                                <i class="fas fa-laptop"></i>
+                            </div>
+                            <h4>Capacitaciones Online</h4>
+                            <p>Accede a cursos y talleres de capacitación para mejorar tus habilidades y aumentar tus posibilidades de empleabilidad, todo desde la comodidad de tu hogar.</p>
+                        </div>
+                    </div>
+                    <div class="grupo1">
+                        <div class="container-contenido-boton">
+                            <div class="card-icon-sec5">
+                                <i class="fas fa-chalkboard-teacher"></i>
+                            </div>
+                            <h4>Academia 3E</h4>
+                            <p>Capacitate 100% online con nuestros cursos y capacitaciones en diferentes oficios y habilidades blandas con rápida salida laboral.</p>
+                            <a href="https://academia3e.com/ingreso-malagueno/" class="link-boton" target="_blank">Ver Más <i class="fas fa-external-link-alt"></i></a>
+                        </div>
+                    </div>
+                    <div class="grupo1">
+                        <div class="container-contenido-boton">
+                            <div class="card-icon-sec5">
+                                <i class="fas fa-award"></i>
+                            </div>
+                            <h4>¡Formate y crecé profesionalmente!</h4>
+                            <p>Explora cursos diseñados para impulsar tus habilidades y mejorar tus oportunidades. Haz clic aquí para acceder a la plataforma y comenzar tu aprendizaje hoy mismo.</p>
+                            <a href="https://www.formacion.malagueno.gob.ar/" class="link-boton" target="_blank">Ver Más <i class="fas fa-external-link-alt"></i></a>
+                        </div>
+                    </div>
+                    <div class="grupo1">
+                        <div class="container-contenido-boton">
+                            <div class="card-icon-sec5">
+                                <i class="fas fa-city"></i>
+                            </div>
+                            <h4>Accede a nuestro Portal Ciudadano</h4>
+                            <p>Nuestro portal ofrece acceso integral a servicios municipales, permitiéndote gestionar trámites, consultar información personal y mucho más.
+                            ¡Conéctate con nosotros y descubrí todo lo que puedes hacer online!</p>
+                            <a href="https://www.malagueno.gob.ar/" class="link-boton" target="_blank">Ver Más <i class="fas fa-external-link-alt"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-button next" aria-label="Slide siguiente">&#10095;</button>
+        </div>
+        <!-- Contenedor para los puntos de navegación -->
+        <div class="carousel-indicators"></div>
+    </section>
+
+    <section id="section6" class="section6">
+        <!-- Elementos decorativos flotantes -->
+        <div class="floating-element floating-element-1"></div>
+        <div class="floating-element floating-element-2"></div>
+        <div class="floating-element floating-element-3"></div>
+        
+        <div class="section6-content">
+            <div class="section6-part1">
+                <div class="text-container">
+                    <h2>¡Nueva APP!</h2>
+                    <p>Accede desde tu dispositivo móvil con una sola aplicación con acceso a todos los servicios</p>
+                </div>
+                <div class="conteiner-img-text">
+                    <div class="image-container">
+                        <img src="{% static 'IMG/logo app.png' %}" alt="Logo de la aplicación" class="section6-image1">
+                    </div>
+                    <div class="text-container-section3">
+                        <p>
+                            <span>+</span> DINÁMICO<br>
+                            <span>+</span> SENCILLO<br>
+                            <span>+</span> EFECTIVO
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="section6-part2">
+                <img src="{% static 'IMG/IMAGENES APP.png' %}" alt="Dispositivos móviles mostrando la aplicación" class="section6-image2">
+
+                <div class="container-text-boton">
+                    <div class="conteiner-text">
+                        <p>
+                            www.portal.malagueno.gob.ar<br>
+                            Trámites Unificados
+                        </p>
+                    </div>
+                    
+                    <div class="conteiner-boton">
+                        <a href="https://play.google.com/store/apps/details?id=com.munidigital.malaguenodigital" target="_blank" class="boton-play">
+                            <i class="fab fa-google-play"></i>
+                            <span>PLAY STORE</span>
+                        </a>
+                        <a href="#" class="boton-app">
+                            <i class="fab fa-apple"></i>
+                            <span>APP STORE</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    </main>
+
+{% endblock %}
+
+{% block estilo1_css_extra %}
+<link rel="stylesheet" href="{% static 'css/pages/index.css' %}">
+{% endblock %}
+
+{% block scripts_extra %}
+<script src="{% static 'js/popup.js' %}"></script>
+<script  src="{% static 'js/carousel.js' %}"></script>
+<script  src="{% static 'js/menu.js' %}"></script>
+{% endblock %}
