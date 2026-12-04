@@ -91,6 +91,28 @@
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
 }
 
+/* Sello Oficial IRAM */
+.iram-cert-block {
+    margin-top: 1.5rem;
+}
+
+.iram-seal-img {
+    display: block;
+    width: 210px;
+    max-width: 100%;
+    height: auto;
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.22));
+}
+
+.iram-cert-text {
+    font-size: 11px;
+    line-height: 1.35;
+    max-width: 320px;
+    margin-top: 10px;
+    margin-bottom: 0;
+    color: rgba(255, 255, 255, 0.92);
+}
+
 /* Links Section */
 .footer-links h5,
 .footer-contact h5 {
@@ -246,6 +268,17 @@
     
     .social-links {
         justify-content: center;
+    }
+
+    .iram-seal-img {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .iram-cert-text {
+        margin-left: auto;
+        margin-right: auto;
+        text-align: center;
     }
 }
 

@@ -1,12 +1,28 @@
 {% load static %}
 <footer class="footer-estilo1">
-    <div class="fila-footer-1">
-        <h3>Portal de Empleo Municipal</h3>
-        <p>El portal del empleo de Malagueño conecta empresas y candidatos,
-facilitando la publicación de ofertas y la aplicación a empleos locales de manera eficiente.
-Podrás crear tu currículum agregando tus datos personales y experiencia profesional..</p>
-    </div>
-    <div class="fila-footer-2">
-        <img src="{% static 'IMG/logo_muni_blanco.png' %}">
+    <div class="footer-estilo1-container">
+        <div class="footer-info-col">
+            <div class="fila-footer-2">
+                <img src="{% static 'IMG/logo_muni_blanco.png' %}" alt="Municipalidad de Malagueño">
+            </div>
+            <div class="fila-footer-1">
+                <h3>Portal de Empleo Municipal</h3>
+                <p>El portal del empleo de Malagueño conecta empresas y candidatos,
+                facilitando la publicación de ofertas y la aplicación a empleos locales de manera eficiente.
+                Podrás crear tu currículum agregando tus datos personales y experiencia profesional.</p>
+            </div>
+        </div>
+
+        <!-- Sello Oficial de Certificación IRAM -->
+        <div class="iram-cert-block">
+            <img
+                src="{% static 'IMG/certificado_iram_horizontal.png' %}"
+                alt="Sello Oficial IRAM - Gestión de la Calidad - RI 9000-17714 - IRAM-ISO 9001:2015"
+                class="iram-seal-img"
+            >
+            <p class="iram-cert-text">
+                La Municipalidad de Malagueño posee certificado su sistema de gestión de la calidad según la norma IRAM-ISO 9001:2015 con número de registro RI 9000-17714 por el IRAM para el siguiente alcance: Provisión de servicios y adquisición de bienes destinados a la Municipalidad de Malagueño.
+            </p>
+        </div>
     </div>
 </footer>
